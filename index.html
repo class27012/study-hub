@@ -298,7 +298,7 @@ if(m==='progress')renderProg();if(m==='quiz')renderQSet();if(m==='sort')renderPo
 addEventListener('hashchange',route);
 
 /* ===== Hub ===== */
-function renderHub(){$('v-hub').innerHTML=`<div class="hero"><h1>Know it cold.</h1><p>Pick a deck, sort each item where it belongs, quiz yourself, drill the ones you miss with flashcards, then race the clock in Stamp It. <span class="where"></span></p></div>
+function renderHub(){$('v-hub').innerHTML=`<div class="hero"><h1>Recruiting Study Guide.</h1><p>Pick a deck, sort each item where it belongs, quiz yourself, drill the ones you miss with flashcards, then race the clock in Stamp It. <span class="where"></span></p></div>
 <div class="decks">${DECKS.map(d=>{const p=prog(d.id),m=mastered(d).length,last=p.q[p.q.length-1];return `<div class="card deck"><h3>${esc(d.title)}</h3><p>${esc(d.sub)}</p>
 <div class="spectrum">${d.cats.map(c=>`<span style="--c:${c.c}" title="${esc(c.n)}">${esc(c.l)}</span>`).join('')}</div>
 <div class="kv"><div><b>${m} / ${d.items.length}</b>mastered</div><div><b>${last?Math.round(last.sc/last.n*100)+'%':'—'}</b>last quiz</div><div><b>${weak(d).length}</b>need work</div><div><b>${p.hi?p.hi.toLocaleString():'—'}</b>game high score</div></div>
