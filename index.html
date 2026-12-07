@@ -84,6 +84,9 @@ h2{font-size:15px;color:var(--muted);margin:28px 0 10px;font-weight:800}
 .tag{display:inline-flex;align-items:center;gap:8px;margin:0 auto;padding:5px 12px;border-radius:999px;font-weight:800;font-size:14px;color:var(--c);background:color-mix(in srgb,var(--c) 15%,transparent)}
 .fc .def{font-size:16px;line-height:1.55;max-width:56ch;margin:0 auto;color:var(--text);opacity:.92}
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.subt{font-size:15px;font-weight:700;color:var(--c)}.fc ul.sublist{list-style:none;margin:0;padding:0;font-size:16px;line-height:1.4}.fc ul.sublist li{padding:5px 0}
+.col li.subh{color:var(--c);font-weight:800;font-size:12px;border:0;padding:10px 0 2px}#subq{outline:none;margin:0 0 14px}
+.blr li.subh{font-weight:800;padding-top:14px}.blr li.it{padding-left:18px}
 /* Blank sheet */
 .blintro{margin:4px 0 16px;color:var(--muted);max-width:70ch}.blgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
 .blc{--c:var(--text);padding:16px}.blh{display:flex;align-items:center;gap:10px;margin:0 0 12px}.blh>div{flex:1;line-height:1.3}.blh small{display:block;font-size:13px;overflow-wrap:anywhere}.blh small.ok{color:var(--ok)}.blh small.no{color:#f2b84b}
@@ -144,7 +147,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 <script>
 {
 /* ===== Decks: add a new deck by adding an object to this array ===== */
-const DECKS=[{id:"stamps",title:"STAMPS Pillars",sub:"48 Air Force benefits sorted into six pillars.",
+const DECKS=[{id:"stamps",title:"STAMPS Pillars",sub:"48 Air Force benefits in six pillars and 19 sub-categories.",
 ask:t=>`Which STAMPS pillar does “${t}” fall under?`,
 cats:[
 {k:"A",l:"S",n:"Security",c:"#8b9cff",items:[
@@ -514,7 +517,16 @@ n:[["Everyday Savings with participating civilian businesses","Discounts from th
 b:["30 Days of Paid Leave Annually","They earn 30 days of paid leave a year, so approved time off doesn't cost them pay."],
 n:[["Space Available Travel on AF aircraft","Might save on a flight there, but doesn't pay them for the week."],["Base & Drill Pay","It's their regular pay. Leave is what lets them take time off and keep it."]]}
 ];
-DECKS.forEach(d=>{d.items=d.cats.flatMap(c=>c.items.map(([t,x])=>({t,k:c.k,d:x})));d.byK=Object.fromEntries(d.cats.map(c=>[c.k,c]));d.grad=`linear-gradient(90deg,${d.cats.map(c=>c.c).join(',')})`});
+/* Sub-categories, in sheet order: [name, how many of the pillar's items it holds]. Optional for other decks */
+DECKS[0].subs={A:[["Job Security",2],["Health & Dental Care",4],["Post Service Benefits",2]],
+B:[["Career Training",3],["Enlisted Education Opportunities",5],["Long-Term Education Benefits",3]],
+C:[["Promotions",1],["Enlisted-to-Officer Pathways",5]],
+D:[["Monthly Income",2],["Pay Growth",1],["Financial Support",4]],
+E:[["Family & Personal Support",3],["Recognition & Service",3],["Shared Mission",1]],
+F:[["Duty Locations and Movement",3],["Duty-Related Travel",1],["Space Available Travel",1],["Recreation Opportunities",3],["Paid Time Off",1]]};
+/* Every item gets its sub-category in s. d.subIt holds the sub-categories as study items of their own (sub:true) */
+DECKS.forEach(d=>{d.subIt=[];d.items=d.cats.flatMap(c=>{const of=(d.subs&&d.subs[c.k]||[]).flatMap(([n,q])=>Array(q).fill(n));c.subs=[...new Set(of)];
+const its=c.items.map(([t,x],i)=>({t,k:c.k,d:x,s:of[i]}));c.subs.forEach(n=>{const list=its.filter(x=>x.s===n).map(x=>x.t);d.subIt.push({t:n,k:c.k,sub:true,list,d:`Includes ${list.join('; ')}.`})});return its});d.every=[...d.items,...d.subIt];d.byK=Object.fromEntries(d.cats.map(c=>[c.k,c]));d.grad=`linear-gradient(90deg,${d.cats.map(c=>c.c).join(',')})`});
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -551,7 +563,7 @@ const modes=d=>MODES.filter(m=>m[0]!=='scenarios'||d.scen);
 let D=null,view='hub',stDeck=null;
 function route(){const h=decodeURIComponent(location.hash.slice(1));const i=h.lastIndexOf('-');let id=h,m='sort';if(i>0){id=h.slice(0,i);m=h.slice(i+1)}
 const d=DECKS.find(x=>x.id===id);if(!d||!modes(d).some(x=>x[0]===m)){show('hub');return}
-D=d;if(stDeck!==d){stDeck=d;sortStart();startQuiz(d.items,'All');startCards('all');blankStart();scenStart();gameReset()}show(m)}
+D=d;if(stDeck!==d){stDeck=d;sortStart();startQuiz(d.every,'All');startCards('all');blankStart();scenStart();gameReset()}show(m)}
 function show(m){if(m!=='game')gamePause();view=m;['hub','sort','quiz','cards','blank','scenarios','game','progress'].forEach(v=>$('v-'+v).hidden=v!==m);
 $('main').className=(m==='quiz'||m==='cards'||m==='scenarios'||m==='game')?'narrow':'';const tabs=$('tabs');
 if(m==='hub'){tabs.hidden=true;$('crumb').textContent='';renderHub();document.title='Study Hub'}
@@ -585,11 +597,13 @@ if(pool.length){el.className='pool';el.innerHTML=pool.map((x,n)=>`<button class=
 else{const p=prog(d.id);el.className='pool done';el.innerHTML=`<div class="big">All ${total} sorted</div><p class="hint" style="font-size:16px">${wrong===0?'No mistakes. Perfect run.':`${wrong} wrong ${wrong===1?'drop':'drops'} along the way.`}${p.best!==null?` Your best: ${p.best} wrong.`:''}</p><button class="btn" id="again">Shuffle and go again</button>`;$('again').onclick=sortStart}
 $('sstats').innerHTML=`Sorted <b>${total-pool.length}</b> / ${total} &nbsp;·&nbsp; Wrong drops <b>${wrong}</b>`;
 S.querySelectorAll('.zone').forEach(z=>{const k=z.dataset.k,n=d.cats.find(c=>c.k===k).items.length,h=placed[k].length;z.querySelector('.C').textContent=`${h} / ${n}`;z.querySelector('.pg i').style.width=(h/n*100)+'%';z.classList.toggle('armed',!!sel);z.classList.toggle('full',h===n)})}
-function renderBoard(){$('board').innerHTML=D.cats.map(c=>`<div class="col" style="--c:${c.c}"><h3>${esc(c.l)} · ${esc(c.n)}</h3><ul>${placed[c.k].length?placed[c.k].map(t=>`<li${t===lastT?' class="new"':''}>${esc(t)}</li>`).join(''):'<li class="empty">Nothing yet</li>'}</ul></div>`).join('')}
+function boardList(c){const li=t=>`<li${t===lastT?' class="new"':''}>${esc(t)}</li>`,p=placed[c.k];if(!c.subs.length)return p.map(li).join('');
+return c.subs.map(n=>{const h=D.items.filter(x=>x.s===n&&x.k===c.k&&p.includes(x.t));return h.length?`<li class="subh">${esc(n)}</li>${h.map(x=>li(x.t)).join('')}`:''}).join('')}
+function renderBoard(){$('board').innerHTML=D.cats.map(c=>`<div class="col" style="--c:${c.c}"><h3>${esc(c.l)} · ${esc(c.n)}</h3><ul>${placed[c.k].length?boardList(c):'<li class="empty">Nothing yet</li>'}</ul></div>`).join('')}
 function msg(t,c,html){const m=$('msg');if(html)m.innerHTML=t;else m.textContent=t;m.className='msg '+(c||'')}
 function flash(k,c){const z=S.querySelector(`.zone[data-k="${k}"]`);z.classList.remove('flash-ok','flash-bad');void z.offsetWidth;z.classList.add(c);setTimeout(()=>z.classList.remove(c),600)}
 function drop(item,k){sel=null;const d=D,c=d.byK[k],right=item.k===k;
-if(right){if(!firstTry.has(item.t))rec(d,item.t,true);pool.splice(pool.indexOf(item),1);placed[k].push(item.t);lastT=item.t;flash(k,'flash-ok');buzz(15);msg(`Correct. “${item.t}” is ${c.l} · ${c.n}.`,'ok');
+if(right){if(!firstTry.has(item.t))rec(d,item.t,true);pool.splice(pool.indexOf(item),1);placed[k].push(item.t);lastT=item.t;flash(k,'flash-ok');buzz(15);msg(`Correct. “${item.t}” is ${c.l} · ${c.n}${item.s?`, under ${item.s}`:''}.`,'ok');
 if(!pool.length){const p=prog(d.id);if(p.best===null||wrong<p.best){p.best=wrong;save(d.id)}}renderPool();renderBoard()}
 else{wrong++;if(!firstTry.has(item.t)){firstTry.add(item.t);rec(d,item.t,false)}flash(k,'flash-bad');buzz([40,60,40]);msg(`Not ${c.n}. Try another pillar for “${item.t}”.`,'bad');renderPool();const ch=document.querySelector(`.chip[data-i="${pool.indexOf(item)}"]`);if(ch){ch.classList.add('bad');setTimeout(()=>ch.classList.remove('bad'),400)}}}
 function selectChip(item){sel=sel===item?null:item;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('sel',pool[+x.dataset.i]===sel));S.querySelectorAll('.zone').forEach(z=>z.classList.toggle('armed',!!sel));if(sel)msg(`Selected “${item.t}”. Now tap a pillar or press 1–${D.cats.length}.`);else idleMsg()}
@@ -612,51 +626,57 @@ c.addEventListener('contextmenu',e=>e.preventDefault());
 c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();sel=item;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('sel',x===c));S.querySelectorAll('.zone').forEach(z=>z.classList.add('armed'));msg(`Selected “${item.t}”. Press 1–${D.cats.length} or choose a pillar.`)}})}
 
 /* ===== Quiz ===== */
-let qz={deck:[],i:0,score:0,missed:[],answered:false,label:'All'};const app=$('app');
+let qz={deck:[],i:0,score:0,missed:[],answered:false,label:'All'},qzMissed=[];const app=$('app');
 function renderQSet(){const d=D,w=weak(d),nm=d.items.filter(x=>status(stat(d,x.t))!=='m');
-const sets=[['All',`All ${d.items.length}`,d.items],['Needs work',`Needs work (${w.length})`,w],['Not mastered',`Not mastered (${nm.length})`,nm]];
+const sets=[['All',`All ${d.every.length}`,d.every],...(d.subIt.length?[['Sub-categories',`Sub-categories (${d.subIt.length})`,d.subIt]]:[]),['Needs work',`Needs work (${w.length})`,w],['Not mastered',`Not mastered (${nm.length})`,nm]];
 $('qset').innerHTML=sets.map(([k,l,a],i)=>`<button class="pill" data-i="${i}" aria-pressed="${qz.label===k}"${a.length?'':' disabled'}>${l}</button>`).join('');
 $('qset').querySelectorAll('.pill').forEach(b=>b.onclick=()=>{const s=sets[+b.dataset.i];startQuiz(s[2],s[0]);renderQSet()})}
 function startQuiz(list,label){qz={deck:shuf(list.slice()),i:0,score:0,missed:[],answered:false,label};$('qlabel').textContent=label==='All'?'':`Practising: ${label}`;showQ()}
 function qstats(){const{deck,i,answered,score}=qz;$('stats').innerHTML=`Score <b>${score}</b> / ${i+(answered?1:0)} &nbsp;·&nbsp; Question <b>${Math.min(i+1,deck.length)}</b> of ${deck.length}`;$('bar').style.width=((i+(answered?1:0))/deck.length*100)+'%'}
-function showQ(){qz.answered=false;const d=D,q=qz.deck[qz.i],n=d.cats.length;
-app.innerHTML=`<div class="card"><div class="qn">Question ${qz.i+1}</div><div class="q">${esc(d.ask(q.t))}</div>
-<div class="opts">${d.cats.map(c=>`<button class="opt" data-k="${c.k}" style="--c:${c.c}" aria-label="${esc(c.l)}, ${esc(c.n)}"><span class="ltr">${esc(c.l)}</span>${esc(c.n)}</button>`).join('')}</div>
+/* A sub-category question asks for its pillar. An item question asks for the pillar, then the sub-category; both must be right to score */
+function showQ(){qz.answered=false;qz.you=null;const d=D,q=qz.deck[qz.i],n=d.cats.length;
+app.innerHTML=`<div class="card"><div class="qn">Question ${qz.i+1}</div><div class="q">${q.sub?`Which pillar is the “${esc(q.t)}” sub-category in?`:esc(d.ask(q.t))}</div>
+<div id="qbody"><div class="opts">${d.cats.map(c=>`<button class="opt" data-k="${c.k}" style="--c:${c.c}" aria-label="${esc(c.l)}, ${esc(c.n)}"><span class="ltr">${esc(c.l)}</span>${esc(c.n)}</button>`).join('')}</div></div>
 <div class="fb" id="fb" aria-live="polite"></div>
-<div class="row"><span class="hint mouse">Tip: press 1–${n} to answer, Enter for next</span><span></span><button class="btn" id="next" disabled>${qz.i+1<qz.deck.length?'Next question':'See results'}</button></div></div>`;
+<div class="row"><span class="hint mouse" id="qtip">Tip: press 1–${n} to answer, Enter for next</span><span></span><button class="btn" id="next" disabled>${qz.i+1<qz.deck.length?'Next question':'See results'}</button></div></div>`;
 app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(b.dataset.k));$('next').onclick=nextQ;qstats()}
-function pick(k){if(qz.answered)return;qz.answered=true;const d=D,q=qz.deck[qz.i],ok=k===q.k;if(ok)qz.score++;else qz.missed.push({...q,you:k});rec(d,q.t,ok);
-app.querySelectorAll('.opt').forEach(b=>{b.disabled=true;const bk=b.dataset.k;b.classList.add(bk===q.k?'correct':bk===k?'wrong':'dim')});
-const c=d.byK[q.k];buzz(ok?15:[40,60,40]);const fb=$('fb');fb.className='fb '+(ok?'ok':'bad');
-fb.innerHTML=`${ok?'Correct. It falls under':'Not quite. The answer is'} ${esc(c.l)} · ${esc(c.n)}.<p class="why">${esc(q.d)}</p>`;
-const nx=$('next');nx.disabled=false;nx.focus();qstats()}
+function markOpts(right,you){app.querySelectorAll('.opt').forEach(b=>{b.disabled=true;const v=b.dataset.k;b.classList.add(v===right?'correct':v===you?'wrong':'dim')})}
+function pick(k){if(qz.answered||qz.you)return;const d=D,q=qz.deck[qz.i],c=d.byK[q.k],ok=k===q.k;qz.you=k;
+if(!q.s){markOpts(q.k,k);endQ(ok,ok?`Correct. It falls under ${c.l} · ${c.n}.`:`Not quite. The answer is ${c.l} · ${c.n}.`);return}
+buzz(ok?15:[40,60,40]);$('qbody').innerHTML=`<div id="subq" tabindex="-1"><div class="fb ${ok?'ok':'bad'}" style="margin:0 0 4px">${ok?'Right, it’s':'Not quite. It’s'} ${esc(c.l)} · ${esc(c.n)}.</div>Now, which sub-category is it in?</div><div class="opts">${c.subs.map(n=>`<button class="opt" data-k="${esc(n)}" style="--c:${c.c}">${esc(n)}</button>`).join('')}</div>`;
+$('qtip').textContent=`Tip: press 1–${c.subs.length} to answer, Enter for next`;app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pickSub(b.dataset.k));$('subq').focus({preventScroll:true})}
+function pickSub(n){if(qz.answered||!qz.you)return;const q=qz.deck[qz.i],c=D.byK[q.k],p=qz.you===q.k,s=n===q.s;markOpts(q.s,n);qz.yous=n;
+endQ(p&&s,p&&s?`Correct. It’s under ${q.s}.`:s?`Right sub-category, but you missed the pillar: ${c.l} · ${c.n}.`:p?`Right pillar, but it’s under ${q.s}.`:`Not quite. It’s under ${q.s}.`)}
+function endQ(ok,text){const d=D,q=qz.deck[qz.i];qz.answered=true;if(ok)qz.score++;else qz.missed.push({q,you:qz.you,yous:q.s?qz.yous:null});if(!q.sub)rec(d,q.t,ok);
+buzz(ok?15:[40,60,40]);const fb=$('fb');fb.className='fb '+(ok?'ok':'bad');fb.innerHTML=`${esc(text)}<p class="why">${esc(q.d)}</p>`;const nx=$('next');nx.disabled=false;nx.focus();qstats()}
 function nextQ(){if(!qz.answered)return;qz.i++;if(qz.i<qz.deck.length)showQ();else doneQ()}
 function doneQ(){qz.answered=false;const d=D,{score,deck,missed}=qz,pct=Math.round(score/deck.length*100);
 const p=prog(d.id);p.q.push({at:today(),sc:score,n:deck.length,set:qz.label});p.q=p.q.slice(-30);save(d.id);
 $('stats').textContent='Finished';$('bar').style.width='100%';
 app.innerHTML=`<div class="card"><div class="qn">Your result</div><div class="big">${score} / ${deck.length}</div><div class="hint" style="font-size:16px">${pct}% correct</div>
 <div class="row" style="justify-content:flex-start">${missed.length?'<button class="btn" id="retry">Retry the ones I missed</button><button class="btn ghost" id="drill">Drill them as flashcards</button>':''}<button class="btn ghost" id="again2">Start over</button></div>
-${missed.length?`<ul class="miss">${missed.map(m=>`<li>${esc(m.t)}<small>Answer: ${esc(d.byK[m.k].l)} · ${esc(d.byK[m.k].n)}, you chose ${esc(d.byK[m.you].n)}. ${esc(m.d)}</small></li>`).join('')}</ul>`:'<p>Perfect score.</p>'}</div>`;
-const r=$('retry');if(r){r.onclick=()=>{startQuiz(missed.map(({t,k,d})=>({t,k,d})),'Missed');renderQSet()};$('drill').onclick=()=>{startCards('weak');location.hash=d.id+'-cards'}}
-$('again2').onclick=()=>{startQuiz(d.items,'All');renderQSet()}}
+${missed.length?`<ul class="miss">${missed.map(({q,you,yous})=>`<li>${esc(q.t)}${q.sub?' (sub-category)':''}<small>Answer: ${esc(d.byK[q.k].l)} · ${esc(d.byK[q.k].n)}${q.s?`, ${esc(q.s)}`:''}. You chose ${[you!==q.k&&d.byK[you].n,yous&&yous!==q.s&&yous].filter(Boolean).map(esc).join(', then ')}. ${esc(q.d)}</small></li>`).join('')}</ul>`:'<p>Perfect score.</p>'}</div>`;
+const r=$('retry');if(r){r.onclick=()=>{startQuiz(missed.map(m=>m.q),'Missed');renderQSet()};$('drill').onclick=()=>{qzMissed=missed.map(m=>m.q);startCards('quiz');location.hash=d.id+'-cards'}}
+$('again2').onclick=()=>{startQuiz(d.every,'All');renderQSet()}}
 
 /* ===== Flashcards ===== */
 const C=$('v-cards');let cs={queue:[],shown:false,known:0,total:0,filter:'all'};
-function cardList(f){const d=D;if(f==='all')return d.items;if(f==='blank')return blMissed;if(f==='weak')return weak(d).length?weak(d):d.items.filter(x=>status(stat(d,x.t))!=='m');return d.items.filter(x=>x.k===f)}
+function cardList(f){const d=D;if(f==='all')return d.every;if(f==='subs')return d.subIt;if(f==='blank')return blMissed;if(f==='quiz')return qzMissed;if(f==='weak')return weak(d).length?weak(d):d.items.filter(x=>status(stat(d,x.t))!=='m');return d.every.filter(x=>x.k===f)}
 function startCards(f){cs={queue:shuf(cardList(f).slice()),shown:false,known:0,filter:f,total:0};cs.total=cs.queue.length;renderCards()}
+const whereTag=(c,s)=>`<span class="tag" style="--c:${c.c}">${esc(c.l)} · ${esc(c.n)}</span>${s?`<div class="subt" style="--c:${c.c}">${esc(s)}</div>`:''}`;
 function renderCards(){const d=D,f=cs.filter,wn=weak(d).length;
-const pills=[['all','All'],['weak',wn?`Needs work (${wn})`:'Not mastered'],...d.cats.map(c=>[c.k,c.n])];
+const pills=[['all','All'],...(d.subIt.length?[['subs','Sub-categories']]:[]),['weak',wn?`Needs work (${wn})`:'Not mastered'],...d.cats.map(c=>[c.k,c.n])];
 let body;const it=cs.queue[0];
 if(!it)body=`<div class="card" style="text-align:center"><div class="big">Deck cleared</div><p class="hint" style="font-size:16px">You marked all ${cs.total} as known this round.</p><div class="row" style="justify-content:center"><button class="btn" id="cagain">Shuffle and go again</button><a class="btn ghost" href="#${d.id}-quiz">Take the quiz</a></div></div>`;
 else{const c=d.byK[it.k];body=`<div class="row" style="margin:0 0 10px"><span class="hint">Space to flip · 1 still learning · 2 got it</span><span class="stats"><b>${cs.queue.length}</b> left · <b>${cs.known}</b> known</span></div>
 <div class="bar"><i style="width:${cs.known/cs.total*100}%"></i></div>
-<div class="card fc" style="--c:${cs.shown?c.c:'var(--line)'}"><div class="term">${esc(it.t)}</div>${cs.shown?`<span class="tag" style="--c:${c.c}">${esc(c.l)} · ${esc(c.n)}</span><p class="def">${esc(it.d)}</p>`:`<p class="hint">Which pillar, and what is it?</p>`}</div>
+<div class="card fc" style="--c:${cs.shown?c.c:'var(--line)'}">${it.sub?'<div class="qn">Sub-category</div>':''}<div class="term">${esc(it.t)}</div>${cs.shown?whereTag(c,it.s)+(it.sub?`<ul class="sublist">${it.list.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:`<p class="def">${esc(it.d)}</p>`):`<p class="hint">${it.sub?'Which pillar is it in, and what does it include?':it.s?'Which pillar and sub-category, and what is it?':'Which pillar, and what is it?'}</p>`}</div>
 ${cs.shown?`<div class="acts"><button class="btn ghost" id="cno">Still learning</button><button class="btn" id="cyes">Got it</button></div>`:`<div class="acts" style="grid-template-columns:1fr"><button class="btn" id="cflip">Show answer</button></div>`}`}
 C.innerHTML=`<div class="pills">${pills.map(([k,l])=>`<button class="pill" data-f="${k}" aria-pressed="${f===k}">${esc(l)}</button>`).join('')}</div>${body}`;
 C.querySelectorAll('.pill').forEach(b=>b.onclick=()=>startCards(b.dataset.f));
 const on=(id,fn)=>{const e=$(id);if(e)e.onclick=fn};on('cflip',flip);on('cyes',()=>grade(true));on('cno',()=>grade(false));on('cagain',()=>startCards(cs.filter))}
 function flip(){if(!cs.queue.length||cs.shown)return;cs.shown=true;renderCards();const b=$('cyes');b&&b.focus()}
-function grade(ok){if(!cs.shown)return;const it=cs.queue.shift();rec(D,it.t,ok);buzz(ok?15:30);if(ok)cs.known++;else cs.queue.splice(Math.min(3,cs.queue.length),0,it);cs.shown=false;renderCards();const b=$('cflip');b&&b.focus()}
+function grade(ok){if(!cs.shown)return;const it=cs.queue.shift();if(!it.sub)rec(D,it.t,ok);buzz(ok?15:30);if(ok)cs.known++;else cs.queue.splice(Math.min(3,cs.queue.length),0,it);cs.shown=false;renderCards();const b=$('cflip');b&&b.focus()}
 
 /* ===== Blank sheet: write the whole deck from memory. Nothing is shown until it is checked ===== */
 /* Other names that count as right. Full names, capital-letter short names in the title and small typos already count */
@@ -665,7 +685,8 @@ DECKS[0].also={"Basic Military Training":["BMT","basic training"],"Technical Tra
 "Enlisted Force Structure":["force structure"],"AFROTC Enlisted Commissioning Program (ASCP, SOAR, POC-ERP)":["AFROTC","ROTC"],"Medical Commissioning Programs (IPAP, NECP, EMDP2)":["medical commissioning"],
 "Base & Drill Pay":["base pay","drill pay"],"Allowances (BAH, BAS, COLA, Clothing)":["allowances"],"Pay increases with Promotion, TIS, and CoL":["pay increases","pay raises"],"VA Home Loans":["VA loan","home loans"],"Base Exchange & Commissary":["BX","commissary","BX and commissary","exchange and commissary"],"Everyday Savings with participating civilian businesses":["everyday savings"],
 "Financial & Tax Guidance":["financial guidance","tax guidance"],"Legal & Citizenship Support":["legal support","citizenship support"],"Awards and Decorations":["awards","decorations"],"Wearing the Uniform":["uniform"],"Pride and Patriotism":["pride","patriotism"],"Teamwork & Camaraderie":["teamwork","camaraderie"],
-"Assignments in the US and Overseas":["assignments","overseas assignments"],"Authorized Relocation Support":["relocation support","relocation"],"Space Available Travel on AF aircraft":["space a","space a travel","space available","space available travel"],"Fitness and Gym Facilities":["fitness","gym","gym facilities","fitness facilities"],"Outdoor and Leisure Recreation Options":["outdoor recreation","leisure recreation","recreation"],"Information, Tickets & Travel Office":["ITT","tickets and travel"],"30 Days of Paid Leave Annually":["paid leave","30 days leave"]};
+"Assignments in the US and Overseas":["assignments","overseas assignments"],"Authorized Relocation Support":["relocation support","relocation"],"Space Available Travel on AF aircraft":["opportunity to travel on AF aircraft when space is available","travel on AF aircraft when space is available","travel on AF aircraft","space a","space a travel","space available","space available travel"],"Fitness and Gym Facilities":["fitness","gym","gym facilities","fitness facilities"],"Outdoor and Leisure Recreation Options":["outdoor recreation","leisure recreation","recreation"],"Information, Tickets & Travel Office":["ITT","tickets and travel"],"30 Days of Paid Leave Annually":["paid leave","30 days leave"],
+"Health & Dental Care":["health and dental"],"Enlisted Education Opportunities":["education opportunities","enlisted education"],"Long-Term Education Benefits":["long term education"],"Enlisted-to-Officer Pathways":["enlisted to officer","officer pathways"],"Family & Personal Support":["family support","personal support"],"Duty Locations and Movement":["duty locations"],"Duty-Related Travel":["duty travel"],"Recreation Opportunities":["recreation options"],"Paid Time Off":["PTO"]};
 const BV=$('v-blank'),BLK='studyhub-blank';let bl={n:[],t:[],res:null,ok:new Set(),base:0},blMissed=[];
 const blStop=new Set('the a an of and in on for with to program programs'.split(' '));
 const blTok=s=>s.toLowerCase().replace(/9\s*\/\s*11/g,'911').replace(/['’]/g,'').split(/[^a-z0-9]+/).filter(w=>w&&!blStop.has(w));
@@ -679,6 +700,7 @@ const ac=(x.t.match(/\([^)]*\)/g)||[]).join(' ').match(/\b[A-Z][A-Z0-9]*(?:-[A-Z
 if(long.some(a=>line.trim().toLowerCase()===a.toLowerCase()||line.split(/[^A-Za-z0-9-]+/).includes(a)))return .95;
 const w=blTok(x.t.replace(/\([^)]*\)/g,' ').replace(/Chapter 33/,'')),h=blHits(u,w),all=blHits(u,blTok(x.t));return h/w.length>=.7&&all/u.length>=.6?.9*(h/w.length+all/u.length)/2:0}
 function blFind(line,k){const u=blTok(line);let best=null,bs=0;D.items.forEach(x=>{let s=blScore(line,u,x);if(s&&x.k===k)s+=.01;if(s>bs){bs=s;best=x}});return best}
+const blSub=line=>{const u=blTok(line);return u.length?D.subIt.find(x=>[x.t,...(D.also&&D.also[x.t]||[])].some(a=>{const w=blTok(a);return w.length===u.length&&blHits(u,w)===w.length})):null};
 function blLines(text,k){return text.split(/\n|;/).map(s=>s.replace(/^\s*(?:\d+[.)]\s+|[-•*]\s*)/,'').trim()).filter(Boolean).flatMap(s=>{const ps=s.split(',').map(p=>p.trim()).filter(Boolean);
 if(ps.length>1&&new Set(ps.map(p=>blFind(p,k)).filter(Boolean)).size>1)return ps;return [s]}).map(s=>({s,x:blFind(s,k)}))}
 const blStore=()=>{try{const a=JSON.parse(localStorage.getItem(BLK)||'{}')||{};a[D.id]={n:bl.n,t:bl.t};localStorage.setItem(BLK,JSON.stringify(a))}catch(e){}};
@@ -686,7 +708,7 @@ const blEmpty=()=>({n:D.cats.map(()=>''),t:D.cats.map(()=>''),res:null,ok:new Se
 function blankStart(){bl=blEmpty();try{const v=(JSON.parse(localStorage.getItem(BLK)||'{}')||{})[D.id];if(v)D.cats.forEach((c,i)=>{bl.n[i]=String(v.n[i]||'');bl.t[i]=String(v.t[i]||'')})}catch(e){}renderBlank()}
 const blGrow=t=>{t.style.height='auto';if(t.scrollHeight)t.style.height=t.scrollHeight+2+'px'};
 function renderBlank(){if(bl.res){renderBlankRes();return}
-BV.innerHTML=`<p class="blintro">Write every pillar and everything in it from memory. Put one on each line. Nothing is marked until you check it.</p>
+BV.innerHTML=`<p class="blintro">${D.subIt.length?'Write every pillar, its sub-categories and the benefits in them from memory. Put each sub-category and each benefit on its own line.':'Write every pillar and everything in it from memory. Put one on each line.'} Nothing is marked until you check it.</p>
 <div class="blgrid">${D.cats.map((c,i)=>`<div class="card blc"><div class="blh"><span class="ltr">${esc(c.l)}</span><input data-n="${i}" maxlength="60" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Name of pillar ${i+1}, ${esc(c.l)}" value="${esc(bl.n[i])}"></div><textarea data-t="${i}" rows="7" maxlength="3000" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Everything in pillar ${i+1}, ${esc(c.l)}, one per line">${esc(bl.t[i])}</textarea></div>`).join('')}</div>
 <div class="row"><button class="btn ghost" id="blclr">Clear sheet</button><button class="btn" id="blgo">Check my sheet</button></div>
 <div class="confirm" id="blconf" role="status"><span id="blq"></span><button class="btn" id="blyes"></button><button class="btn ghost" id="blno">Keep writing</button></div>`;
@@ -697,14 +719,14 @@ $('blno').onclick=()=>$('blconf').classList.remove('on');
 $('blclr').onclick=()=>ask('Erase everything you wrote?','Erase it',blankNew);
 $('blgo').onclick=()=>{const e=D.cats.filter((c,i)=>!bl.t[i].trim()||!bl.n[i].trim()).length;if(e)ask(`${e} of ${D.cats.length} pillars ${e===1?'isn’t':'aren’t'} filled in. Checking shows every answer.`,'Check anyway',blankCheck);else blankCheck()}}
 function blankNew(){bl=blEmpty();blStore();renderBlank();scrollTo(0,0)}
-function blankCheck(){const found=new Set();bl.res=D.cats.map((c,i)=>{const extra=[];blLines(bl.t[i],c.k).forEach(({s,x})=>{if(x&&x.k===c.k)found.add(x.t);else extra.push({s,x})});
+function blankCheck(){const found=new Set();bl.res=D.cats.map((c,i)=>{const extra=[];blLines(bl.t[i],c.k).forEach(({s,x})=>{const b=blSub(s),fit=x&&x.k===c.k&&(!b||blScore(s,blTok(s),x)===1);if(fit)found.add(x.t);if(b&&b.k===c.k)found.add(b.t);else if(!fit)extra.push({s,x:b||x})});
 const u=blTok(bl.n[i]),w=blTok(c.n);return{name:u.length===w.length&&blHits(u,w)===w.length,extra}});
 bl.ok=found;bl.auto=new Set(found);bl.base=prog(D.id).bl||0;renderBlankRes();$('blsum').focus({preventScroll:true});scrollTo(0,0)}
-function renderBlankRes(){const d=D,n=bl.ok.size,N=d.items.length,names=bl.res.filter(r=>r.name).length,p=prog(d.id),b=Math.max(bl.base,n);blMissed=d.items.filter(x=>!bl.ok.has(x.t));if((p.bl||0)!==b){p.bl=b;save(d.id)}
-BV.innerHTML=`<div class="card" id="blsum" tabindex="-1"><div class="qn">From memory</div><div class="big">${n} / ${N}</div><p class="hint" style="font-size:16px;margin:0">Pillar names: ${names} of ${d.cats.length}. Your best sheet: ${b} of ${N}.</p>
+function renderBlankRes(){const d=D,n=d.items.filter(x=>bl.ok.has(x.t)).length,N=d.items.length,sn=d.subIt.filter(x=>bl.ok.has(x.t)).length,names=bl.res.filter(r=>r.name).length,p=prog(d.id),b=Math.max(bl.base,n);blMissed=d.every.filter(x=>!bl.ok.has(x.t));if((p.bl||0)!==b){p.bl=b;save(d.id)}
+BV.innerHTML=`<div class="card" id="blsum" tabindex="-1"><div class="qn">Benefits from memory</div><div class="big">${n} / ${N}</div><p class="hint" style="font-size:16px;margin:0">Pillar names: ${names} of ${d.cats.length}.${d.subIt.length?` Sub-categories: ${sn} of ${d.subIt.length}.`:''} Your best sheet: ${b} of ${N}.</p>
 <div class="row" style="justify-content:flex-start"><button class="btn" id="blnew">Start a new blank sheet</button>${blMissed.length?`<button class="btn ghost" id="bldrill">Drill the ${blMissed.length} I missed</button>`:''}</div></div>
 <div class="blgrid" style="margin-top:14px">${d.cats.map((c,i)=>{const r=bl.res[i],un=r.extra.some(e=>!e.x);return `<div class="card blc" style="--c:${c.c}"><div class="blh"><span class="ltr">${esc(c.l)}</span><div><b>${esc(c.n)}</b><small class="${r.name?'ok':'no'}">${r.name?'Name right':bl.n[i].trim()?`You wrote “${esc(bl.n[i].trim())}”`:'Name left blank'}</small></div><span class="stats"><b>${c.items.filter(([t])=>bl.ok.has(t)).length}</b> / ${c.items.length}</span></div>
-<ul class="blr">${c.items.map(([t])=>{const ok=bl.ok.has(t),man=ok&&!bl.auto.has(t);return `<li class="${ok?'ok':'no'}"><span><span class="vh">${ok?'Got it: ':'Missed: '}</span>${esc(t)}</span>${man||(!ok&&un)?`<button class="pill" data-t="${esc(t)}" aria-label="${man?'Undo':'Count'} ${esc(t)}">${man?'Undo':'I had this'}</button>`:''}</li>`}).join('')}</ul>
+<ul class="blr">${(c.subs.length?c.subs.flatMap(n=>[[n,1],...d.items.filter(x=>x.k===c.k&&x.s===n).map(x=>[x.t,0])]):c.items.map(([t])=>[t,0])).map(([t,h])=>{const ok=bl.ok.has(t),man=ok&&!bl.auto.has(t);return `<li class="${ok?'ok':'no'}${h?' subh':c.subs.length?' it':''}"><span><span class="vh">${ok?'Got it: ':'Missed: '}${h?'sub-category ':''}</span>${esc(t)}</span>${man||(!ok&&un)?`<button class="pill" data-t="${esc(t)}" aria-label="${man?'Undo':'Count'} ${esc(t)}">${man?'Undo':'I had this'}</button>`:''}</li>`}).join('')}</ul>
 ${r.extra.length?`<div class="blx"><b>Didn’t count</b>${r.extra.map(({s,x})=>`<p>“${esc(s)}” ${x?`goes under ${esc(d.byK[x.k].n)}`:'doesn’t match anything here'}</p>`).join('')}</div>`:''}</div>`}).join('')}</div>`;
 $('blnew').onclick=blankNew;const dr=$('bldrill');if(dr)dr.onclick=()=>{startCards('blank');location.hash=d.id+'-cards'};
 BV.querySelectorAll('.blr .pill').forEach(e=>e.onclick=()=>{const t=e.dataset.t;if(bl.ok.has(t))bl.ok.delete(t);else bl.ok.add(t);renderBlankRes();const f=[...BV.querySelectorAll('.blr .pill')].find(q=>q.dataset.t===t);f&&f.focus({preventScroll:true})})}
@@ -718,10 +740,10 @@ function scenStart(fresh){if(!D.scen)return;const S=D.scen,N=S.length,v=fresh?nu
 const keep=v&&v.t===N&&good(v.q)&&v.q.length&&good(v.m),q=keep?v.q.map(i=>S[i]):shuf(S.slice());sc={queue:q,shown:false,known:N-q.length,total:N,miss:new Set(keep?v.m.map(i=>S[i]):[])};if(fresh)scStore();renderScen()}
 function renderScen(){const s=sc.queue[0],on=(id,fn)=>{const e=$(id);if(e)e.onclick=fn};
 if(!s){SV.innerHTML=`<div class="card" style="text-align:center"><div class="big">All done</div><p class="hint" style="font-size:16px">You knew ${sc.total-sc.miss.size} of ${sc.total} the first time.</p><div class="row" style="justify-content:center"><button class="btn" id="sagain">Shuffle and go again</button></div></div>`;on('sagain',()=>{scenStart(true);scrollTo(0,0)});return}
-const c=D.byK[D.items.find(x=>x.t===s.b[0]).k];
+const it=D.items.find(x=>x.t===s.b[0]),c=D.byK[it.k];
 SV.innerHTML=`<div class="row" style="margin:0 0 10px"><span class="hint mouse">Space to show · 1 still learning · 2 got it</span><span class="stats" style="margin-left:auto"><b>${sc.queue.length}</b> left · <b>${sc.known}</b> known</span></div><div class="bar"><i style="width:${sc.known/sc.total*100}%"></i></div>
 <div class="card fc" id="scard" style="--c:${sc.shown?c.c:'var(--line)'}"><div class="qn">${esc(s.w)}</div><blockquote class="say">“${esc(s.q)}”</blockquote>
-${sc.shown?`<div class="sans" role="status"><div class="term">${esc(s.b[0])}</div><span class="tag" style="--c:${c.c}">${esc(c.l)} · ${esc(c.n)}</span><p class="def">${esc(s.b[1])}</p></div><div class="snear"><b>Close, but not the best</b>${s.n.map(([t,y])=>`<p><b>${esc(t)}:</b> ${esc(y)}</p>`).join('')}</div>`:'<p class="hint">Which benefit fits best?</p>'}</div>
+${sc.shown?`<div class="sans" role="status"><div class="term">${esc(s.b[0])}</div>${whereTag(c,it.s)}<p class="def">${esc(s.b[1])}</p></div><div class="snear"><b>Close, but not the best</b>${s.n.map(([t,y])=>`<p><b>${esc(t)}:</b> ${esc(y)}</p>`).join('')}</div>`:`<p class="hint">Which benefit fits best? Name its pillar${it.s?' and sub-category':''} too.</p>`}</div>
 ${sc.shown?'<div class="acts"><button class="btn ghost" id="sno">Still learning</button><button class="btn" id="syes">Got it</button></div>':'<div class="acts" style="grid-template-columns:1fr"><button class="btn" id="sshow">Show answer</button></div>'}${sc.known||sc.miss.size?'<div class="row" style="justify-content:center"><button class="pill" id="sreset">Start over</button></div><div class="confirm" id="sconf"><span class="hint">Shuffle all the scenarios and start over?</span><button class="btn" id="sryes">Start over</button><button class="btn ghost" id="srno">Keep going</button></div>':''}`;
 on('sshow',scenShow);on('sreset',()=>{$('sconf').classList.add('on');$('srno').focus()});on('srno',()=>$('sconf').classList.remove('on'));on('sryes',()=>{scenStart(true);scrollTo(0,0)});on('syes',()=>scenGrade(true));on('sno',()=>scenGrade(false));if(!sc.shown){$('scard').style.cursor='pointer';$('scard').onclick=scenShow}}
 function scenShow(){if(!sc.queue.length||sc.shown)return;sc.shown=true;renderScen();$('syes').focus({preventScroll:true})}
@@ -833,7 +855,7 @@ const onCtl=e.target.closest&&e.target.closest('button,a');
 if(view==='scenarios'){if((e.key===' '||e.key==='Enter')&&!onCtl){e.preventDefault();scenShow()}else if(sc.shown&&num===1)scenGrade(false);else if(sc.shown&&num===2)scenGrade(true);return}
 if(view==='game'){gameKey(e,num,onCtl);return}
 if(view==='sort'&&sel&&isNum&&num<=n)drop(sel,D.cats[num-1].k);
-else if(view==='quiz'&&qz.i<qz.deck.length){if(!qz.answered&&isNum&&num<=n)pick(D.cats[num-1].k);else if(qz.answered&&e.key==='Enter'&&!onCtl)nextQ()}
+else if(view==='quiz'&&qz.i<qz.deck.length){if(!qz.answered&&isNum){const b=app.querySelectorAll('.opt')[num-1];b&&b.click()}else if(qz.answered&&e.key==='Enter'&&!onCtl)nextQ()}
 else if(view==='cards'&&cs.queue.length){if((e.key===' '||e.key==='Enter')&&!onCtl){e.preventDefault();flip()}else if(cs.shown&&num===1)grade(false);else if(cs.shown&&num===2)grade(true)}});
 
 /* ===== Carry-over: the old address sends saved progress in the link. Only fills in what this browser lacks, and every value is checked ===== */
