@@ -111,6 +111,13 @@ h2{font-size:15px;color:var(--muted);margin:28px 0 10px;font-weight:800}
 .jchip{padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--tc);font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}.jchip b{margin-left:4px}
 .jset{max-width:560px;margin:0 auto}.jnames{display:grid;gap:8px}.jnames label{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;color:var(--muted)}
 .jnames label span{width:62px;flex:none;border-left:5px solid var(--tc);padding-left:8px}.jnames input{flex:1;min-width:0;font:inherit;font-size:16px;color:var(--text);background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+.jsub{margin:18px 0 10px;font-size:18px}.jrules{margin:14px 0;padding-left:20px;color:var(--muted);font-size:14px;line-height:1.5}.jrules li{margin:3px 0}.jrules b{color:var(--text)}
+.jdd{text-align:center}.jddt{font-size:clamp(30px,8vw,46px);font-weight:900;color:#f2b84b;letter-spacing:.5px}.jdd .pill[aria-pressed=true],.jmiss .pill{border-color:var(--tc)}
+.jwg{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:0 0 10px}.jwg input,.jnames input[type=number]{font:inherit;font-size:18px;color:var(--text);background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:9px 12px}.jwg input{width:150px}
+.jerr{color:var(--bad);font-weight:700;min-height:1.2em;margin:4px 0 10px;font-size:14px}
+.jsteal{background:var(--card2);border:1px solid #f2b84b;border-radius:12px;padding:10px 14px;margin:0 0 12px;text-align:center}.jsteal b{color:#f2b84b}
+.jfmark{display:grid;gap:8px;margin:0 0 6px}.jfrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--card2);border-left:5px solid var(--tc);border-radius:10px;padding:8px 10px}.jfrow>span{flex:1;min-width:120px;font-weight:700}.jfrow em{font-style:normal;color:var(--muted);font-weight:500;font-size:13px;margin-left:6px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
 .jteams{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}.jtm{background:var(--tc);border-color:var(--tc);color:#10131c}.jtm span{opacity:.75;margin-left:4px}
 .jwho{font-size:12px;font-weight:800;line-height:1.1;padding:0 3px;text-align:center;overflow-wrap:anywhere}.jend{margin:0 auto 14px;max-width:980px;outline:none}
 @media(max-width:520px){.jb{gap:4px}.jh{min-height:58px;padding:6px 2px}.jh span{font-size:9.5px;overflow-wrap:normal;hyphens:manual;-webkit-hyphens:manual}.jt{border-radius:8px}}
@@ -313,9 +320,9 @@ n:[["Active Duty Dental Program","For members on active duty, not part-timers be
 {w:"Applicant unsure about a career",q:"I'll probably do eight years and move on. Everybody says you need 20 to get anything. Would I leave empty-handed?",
 b:["Blended Retirement System","The TSP contributions can go with them once they're vested, even without 20 years."],
 n:[["Legacy Retirement (Prior Service Only)","Its pension takes 20 years, and new recruits can't get it."],["Financial & Tax Guidance","Helps them plan their savings, but doesn't add retirement money."]]},
-{w:"Prior service member",q:"I first joined in 2003 and got out in 2015. I never signed up for the matching thing when it came out. So which plan am I under now?",
-b:["Legacy Retirement (Prior Service Only)","Members from before 2018 who never opted in to the new system can still have this one."],
-n:[["Blended Retirement System","The newer plan with TSP matching, which they never switched to."],["Financial & Tax Guidance","A counselor can explain their options, but it isn't a retirement plan."]]},
+{w:"Prior service member",q:"I joined in 2002 and got out in 2015 with 13 years in. Now I'm thinking of coming back. Which retirement plan would I be under?",
+b:["Legacy Retirement (Prior Service Only)","Members who already had 12 or more years before 2018 stay under this older pension."],
+n:[["Blended Retirement System","The newer plan with TSP matching, but 12 or more years before 2018 kept them out of it."],["Financial & Tax Guidance","A counselor can explain their options, but it isn't a retirement plan."]]},
 {w:"Prior service member",q:"I had 13 years in when everything changed in 2018, so I couldn't switch. What happens once I hit 20?",
 b:["Legacy Retirement (Prior Service Only)","The older pension stays with prior service members like this one."],
 n:[["Blended Retirement System","The new plan, which they said they couldn't switch to."],["Pay increases with Promotion, TIS, and CoL","Covers raises while they serve, not their pension."]]},
@@ -343,7 +350,7 @@ n:[["Tuition Assistance Program (Federal/State)","Pays for college courses, not 
 {w:"Applicant who wants to study",q:"I'd like to take a class or two at night while I'm in. But I want to keep my big education benefit untouched for later.",
 b:["Tuition Assistance Program (Federal/State)","Helps pay for off-duty courses without using the GI Bill."],
 n:[["Post 9/11 GI Bill Chapter 33","Could pay for school, but they want to save it."],["Community College of the Air Force (CCAF)","Can award their degree, but isn't what pays for classes at other colleges."]]},
-{w:"College student",q:"I'm a sophomore at our state university, and I'm staying enrolled. Could part-time service make this semester cheaper, not years from now?",
+{w:"College student",q:"I'm a sophomore at our state university, and I'm staying enrolled. Could part-time service help pay for school while I'm still a student, not years from now?",
 b:["Tuition Assistance Program (Federal/State)","Guard members may get state tuition benefits on top of federal help."],
 n:[["Montgomery GI Bill (AD-Chapter 30)(SR-Chapter 1606)","Sends eligible members a monthly payment. They asked about tuition help."],["Post 9/11 GI Bill Chapter 33","Depends on qualifying active duty, which they don't have yet."]]},
 {w:"Applicant who wants credit",q:"I'll spend months in training before I ever do the job. It would feel like a waste if none of it counted toward a degree.",
@@ -909,7 +916,7 @@ on('sshow',scenShow);on('sreset',()=>{$('sconf').classList.add('on');$('srno').f
 function scenShow(){if(!sc.queue.length||sc.shown)return;sc.shown=true;renderScen();$('syes').focus({preventScroll:true})}
 function scenGrade(ok){if(!sc.shown)return;const s=sc.queue.shift();buzz(ok?15:30);if(ok)sc.known++;else{sc.miss.add(s);sc.queue.splice(Math.min(3,sc.queue.length),0,s)}sc.shown=false;scStore();renderScen();const b=$('sshow')||$('sagain');b.focus({preventScroll:true});scrollTo(0,0)}
 
-/* ===== Jeopardy: pillars are the categories, scenarios are the clues. Rows run from easy ($200) to hardest ($1,000). Each new board uses scenarios not on an earlier board, until the deck runs out. One to four teams ===== */
+/* ===== Jeopardy: pillars are the categories, scenarios are the clues. Rows run from easy ($200) to hardest ($1,000). Each new board uses scenarios not on an earlier board, until the deck runs out. One to four teams, a hidden Daily Double, steals and a final round ===== */
 /* Difficulty tier of each scenario, by its number in scenario-review.md: 5 per pillar in each tier */
 DECKS[0].lvl=(()=>{const T=[
 [142,137,135,18,19,32,33,38,35,34,58,111,114,106,104,72,133,128,129,75,79,80,78,121,81,97,98,148,89,100],
@@ -923,66 +930,136 @@ function jStore(){try{const a=jAll();a[D.id]=jz;localStorage.setItem(JK,JSON.str
 const jBest=s=>D.items.find(x=>x.t===s.b[0]);
 const jSolo=()=>jz.teams.length===1;
 const jLeft=()=>jz.board.reduce((n,col,c)=>n+col.filter((x,r)=>x!==null&&!((c+'-'+r) in jz.res)).length,0);
-const jMoney=v=>'$'+v.toLocaleString();
+const jMoney=v=>(v<0?'−$':'$')+Math.abs(v).toLocaleString();
+const jDDMax=t=>Math.max(jz.teams[t].s,1000);
+/* Starts a countdown on o (the open clue, or the final round). No timer when secs is 0 */
+function jStart(o,secs){o.end=secs?Date.now()+secs*1000:0;o.dur=secs*1000;o.up=false}
 function jNew(){const S=D.scen,N=S.length,L=D.lvl,same=jz&&jz.N===N;let used=new Set(same?jz.used:[]),wrap=false;
 const free=(k,t)=>S.map((s,i)=>i).filter(i=>!used.has(i)&&L[i]===t&&jBest(S[i]).k===k);
 if(D.cats.some(c=>JVAL.some((v,t)=>!free(c.k,t).length))){used=new Set();wrap=true}
 const board=D.cats.map(c=>JVAL.map((v,t)=>{const f=free(c.k,t);return f.length?f[Math.floor(Math.random()*f.length)]:null}));board.flat().forEach(i=>i!==null&&used.add(i));
+const spots=[];board.forEach((col,c)=>col.forEach((x,r)=>{if(x!==null&&r>0)spots.push(c+'-'+r)}));
 const teams=(jz&&jz.teams||[{n:'You'}]).map(t=>({n:t.n,s:0}));
-jz={N,used:[...used],board,res:{},open:null,shown:false,wrap,num:(same?jz.num||0:0)+1,teams,setup:true,last:null,time:jz&&JTIMES.includes(jz.time)?jz.time:30,end:0,up:false};jStore();renderJ()}
+jz={N,used:[...used],board,res:{},open:null,shown:false,wrap,num:(same?jz.num||0:0)+1,teams,setup:true,last:null,time:jz&&JTIMES.includes(jz.time)?jz.time:30,neg:!!(jz&&jz.neg),
+end:0,dur:0,up:false,dd:spots[Math.floor(Math.random()*spots.length)]||null,ddw:null,miss:[],steal:false,fin:null};jStore();renderJ()}
 /* Picks up a saved board. A board saved for a different set of scenarios, or a damaged one, is replaced */
-function jeoStart(){if(!D.scen)return;const v=jAll()[D.id],N=D.scen.length,ix=i=>Number.isInteger(i)&&i>=0&&i<N,key=k=>typeof k==='string'&&/^\d+-\d+$/.test(k);
+function jeoStart(){if(!D.scen)return;const v=jAll()[D.id],N=D.scen.length,ix=i=>Number.isInteger(i)&&i>=0&&i<N,key=k=>typeof k==='string'&&/^\d+-\d+$/.test(k),num=x=>Number.isFinite(x);
+const n=v&&Array.isArray(v.teams)?v.teams.length:0,team=t=>Number.isInteger(t)&&t>=0&&t<n,arr=(a,f)=>Array.isArray(a)&&a.length===n&&a.every(f);
 const ok=v&&v.N===N&&Array.isArray(v.used)&&v.used.every(ix)&&Array.isArray(v.board)&&v.board.length===D.cats.length&&v.board.every(c=>Array.isArray(c)&&c.length===JVAL.length&&c.every(i=>i===null||ix(i)))
-&&Array.isArray(v.teams)&&v.teams.length>=1&&v.teams.length<=4&&v.teams.every(t=>t&&typeof t.n==='string'&&Number.isFinite(t.s))
-&&v.res&&typeof v.res==='object'&&Object.entries(v.res).every(([k,x])=>key(k)&&Number.isInteger(x)&&x>=-1&&x<v.teams.length)&&(v.open===null||key(v.open))&&(v.last===null||v.last&&key(v.last.k))&&JTIMES.includes(v.time)&&Number.isFinite(v.end);
-if(ok){jz={...v,shown:!!v.shown,setup:!!v.setup,up:!!v.up,num:+v.num||1,teams:v.teams.map((t,i)=>({n:t.n.slice(0,20)||'Team '+(i+1),s:t.s}))};renderJ()}else{jz=null;jNew()}}
+&&n>=1&&n<=4&&v.teams.every(t=>t&&typeof t.n==='string'&&num(t.s))
+&&v.res&&typeof v.res==='object'&&Object.entries(v.res).every(([k,x])=>key(k)&&Number.isInteger(x)&&x>=-1&&x<n)&&(v.open===null||key(v.open))
+&&(v.last===null||v.last&&key(v.last.k)&&arr(v.last.d,num))&&JTIMES.includes(v.time)&&num(v.end)&&(v.dd===null||key(v.dd))
+&&(v.ddw===null||v.ddw&&(v.ddw.t===-1||team(v.ddw.t))&&(v.ddw.w===null||num(v.ddw.w)))&&Array.isArray(v.miss)&&v.miss.every(team)
+&&(v.fin===null||v.fin&&ix(v.fin.i)&&['wager','clue','shown','done'].includes(v.fin.st)&&arr(v.fin.w,x=>x===null||num(x))&&arr(v.fin.ok,x=>x===null||typeof x==='boolean')&&num(v.fin.end));
+if(ok){jz={...v,shown:!!v.shown,setup:!!v.setup,up:!!v.up,neg:!!v.neg,steal:!!v.steal,dur:num(v.dur)?v.dur:v.time*1000,num:+v.num||1,teams:v.teams.map((t,i)=>({n:t.n.slice(0,20)||'Team '+(i+1),s:t.s}))};
+if(jz.fin&&!num(jz.fin.dur))jz.fin.dur=Math.max(jz.time,30)*1000;renderJ()}else{jz=null;jNew()}}
 function jSetTeams(n){const old=jz.teams;jz.teams=Array.from({length:n},(_,i)=>({n:n===1?'You':(old[i]&&old[i].n!=='You'?old[i].n:'Team '+(i+1)),s:0}));jStore();renderJ()}
-function renderJ(){if(!jz)return;clearInterval(jT);const S=D.scen,b=jz.board,left=jLeft(),on=(id,fn)=>{const e=$(id);if(e)e.onclick=fn},T=jz.teams,solo=jSolo();
+const jTimer=o=>o.end?'<div class="jtimer"><div class="jbar"><i id="jbar"></i></div><b id="jsec"></b></div>':'';
+const jAnswer=(s,it,bc)=>`<div class="sans" role="status"><div class="qn">What is…</div><div class="term">${esc(s.b[0])}?</div>${whereTag(bc,it.s)}<p class="def">${esc(s.b[1])}</p></div><div class="snear"><b>Close, but not the best</b>${s.n.map(([t,y])=>`<p><b>${esc(t)}:</b> ${esc(y)}</p>`).join('')}</div>`;
+function renderJ(){if(!jz)return;clearInterval(jT);const S=D.scen,b=jz.board,left=jLeft(),on=(id,fn)=>{const e=$(id);if(e)e.onclick=fn},T=jz.teams,solo=jSolo(),go=()=>{jTick();jT=setInterval(jTick,200)};
 if(jz.setup){JV.innerHTML=`<div class="card jset"><div class="qn">Board ${jz.num}${jz.wrap?' · You’ve played every scenario, so they start over':''}</div><h2 style="margin:4px 0 12px">Who’s playing?</h2>
 <div class="row" style="justify-content:flex-start;margin:0 0 14px" role="group" aria-label="Number of teams">${[1,2,3,4].map(n=>`<button class="pill" data-n="${n}" aria-pressed="${T.length===n}">${n===1?'Just me':n+' teams'}</button>`).join('')}</div>
 ${solo?'':`<div class="jnames">${T.map((t,i)=>`<label style="--tc:${JCOL[i]}"><span>Team ${i+1}</span><input id="jname${i}" maxlength="20" value="${esc(t.n)}" autocomplete="off"></label>`).join('')}</div>`}
-<h2 style="margin:18px 0 10px;font-size:18px">Time to answer</h2><div class="row" style="justify-content:flex-start;margin:0" role="group" aria-label="Time to answer">${JTIMES.map(t=>`<button class="pill" data-s="${t}" aria-pressed="${jz.time===t}">${t?t+' seconds':'No timer'}</button>`).join('')}</div>
-<p class="hint" style="margin:14px 0">Rows go from easy (${jMoney(200)}) to the hardest (${jMoney(1000)}). ${solo?'Mark whether you got each one.':'After the answer shows, tap the team that got it right. That team gets the points.'}${jz.time?' When the '+jz.time+' seconds run out, the answer shows.':''}</p>
+<h2 class="jsub">Time to answer</h2><div class="row" style="justify-content:flex-start;margin:0" role="group" aria-label="Time to answer">${JTIMES.map(t=>`<button class="pill" data-s="${t}" aria-pressed="${jz.time===t}">${t?t+' seconds':'No timer'}</button>`).join('')}</div>
+<h2 class="jsub">Wrong answers</h2><div class="row" style="justify-content:flex-start;margin:0" role="group" aria-label="Wrong answers">${[[0,'No penalty'],[1,'Lose the points']].map(([x,l])=>`<button class="pill" data-g="${x}" aria-pressed="${jz.neg===!!x}">${l}</button>`).join('')}</div>
+<ul class="jrules"><li>Rows go from easy (${jMoney(200)}) to the hardest (${jMoney(1000)}).</li>
+<li>${solo?'Mark whether you got each one.':'After the answer shows, tap the team that got it right. That team gets the points.'}${jz.time?' When the time runs out, the answer shows.':''}</li>
+${solo?'':'<li><b>Steals:</b> if a team answers wrong, tap its name before showing the answer. The other teams get a shorter clock to steal it.</li>'}
+<li><b>Daily Double:</b> one hidden square. Whoever picks it bets ${solo?'':'their '}points first.</li><li><b>Final round:</b> after the board, ${solo?'bet':'every team bets'} on one last hard scenario.</li></ul>
 <button class="btn" id="jgo">Start board</button></div>`;
 JV.querySelectorAll('.pill[data-n]').forEach(p=>p.onclick=()=>jSetTeams(+p.dataset.n));JV.querySelectorAll('.pill[data-s]').forEach(p=>p.onclick=()=>{jz.time=+p.dataset.s;jStore();renderJ()});
+JV.querySelectorAll('.pill[data-g]').forEach(p=>p.onclick=()=>{jz.neg=p.dataset.g==='1';jStore();renderJ()});
 T.forEach((t,i)=>{const e=$('jname'+i);if(e)e.oninput=()=>{t.n=e.value.trim().slice(0,20)||'Team '+(i+1);jStore()}});
 on('jgo',()=>{jz.setup=false;jStore();renderJ();const t=JV.querySelector('button.jt');t&&t.focus({preventScroll:true})});return}
 const board=`<div class="jsc">${T.map((t,i)=>`<span class="jchip" style="--tc:${solo?'var(--line)':JCOL[i]}">${solo?'Score':esc(t.n)} <b>${t.s.toLocaleString()}</b></span>`).join('')}</div>`;
-if(jz.open){const[c,r]=jz.open.split('-').map(Number),s=S[b[c][r]],cat=D.cats[c],v=JVAL[r],it=jBest(s),bc=D.byK[it.k];
-JV.innerHTML=`<div class="jq"><div class="row" style="margin:0 0 10px"><span class="hint"><b style="color:${cat.c}">${esc(cat.n)}</b> for ${jMoney(v)} · ${JLVL[r]}</span></div>${board}
-<div class="card fc" id="jcard" style="--c:${jz.shown?bc.c:'var(--line)'}">${jz.shown?(jz.up?'<div class="jup" role="status">Time&rsquo;s up!</div>':''):(jz.end?'<div class="jtimer"><div class="jbar"><i id="jbar"></i></div><b id="jsec"></b></div>':'')}<div class="qn">${esc(s.w)}</div><blockquote class="say">“${esc(s.q)}”</blockquote>
-${jz.shown?`<div class="sans" role="status"><div class="qn">What is…</div><div class="term">${esc(s.b[0])}?</div>${whereTag(bc,it.s)}<p class="def">${esc(s.b[1])}</p></div><div class="snear"><b>Close, but not the best</b>${s.n.map(([t,y])=>`<p><b>${esc(t)}:</b> ${esc(y)}</p>`).join('')}</div>`:`<p class="hint">Name the benefit${it.s?' and its sub-category':''}.</p>`}</div>
-${!jz.shown?'<div class="acts" style="grid-template-columns:1fr"><button class="btn" id="jshow">Show answer</button></div>'
-:solo?`<div class="acts"><button class="btn ghost" data-t="-1">I missed it</button><button class="btn" data-t="0">I got it (+${v.toLocaleString()})</button></div>`
-:`<p class="hint" style="text-align:center;margin:14px 0 0">Who got it right?</p><div class="acts jteams">${T.map((t,i)=>`<button class="btn jtm" data-t="${i}" style="--tc:${JCOL[i]}">${esc(t.n)} <span>+${v.toLocaleString()}</span></button>`).join('')}<button class="btn ghost" data-t="-1">No one</button></div>`}
-<p class="hint mouse" style="text-align:center">${jz.shown?(solo?'1 missed it · 2 got it':T.map((t,i)=>(i+1)+' '+esc(t.n)).join(' · ')+' · 0 no one'):'Space to show the answer'}</p></div>`;
-on('jshow',jShow);JV.querySelectorAll('[data-t]').forEach(x=>x.onclick=()=>jGrade(+x.dataset.t));if(!jz.shown){$('jcard').style.cursor='pointer';$('jcard').onclick=jShow;if(jz.end){jTick();jT=setInterval(jTick,200)}}return}
+/* Final round */
+const F=jz.fin;if(F&&F.st!=='done'){const s=S[F.i],it=jBest(s),bc=D.byK[it.k];
+const head=`<div class="row" style="margin:0 0 10px"><span class="hint"><b style="color:#f2b84b">Final round</b> · Category: <b style="color:${bc.c}">${esc(bc.n)}</b></span></div>${board}`;
+if(F.st==='wager'){JV.innerHTML=`<div class="jq">${head}<div class="card"><div class="qn">Final round</div><h2 style="margin:4px 0 6px">Place your bets</h2><p class="hint" style="margin:0 0 12px">The scenario is about <b>${esc(bc.n)}</b>. ${solo?'Bet':'Each team bets'} up to ${solo?'your':'its'} score. Right adds the bet, wrong takes it away.</p>
+<div class="jnames">${T.map((t,i)=>`<label style="--tc:${solo?'var(--line)':JCOL[i]}"><span>${esc(t.n)}</span>${t.s>0?`<input id="jfw${i}" type="number" inputmode="numeric" min="0" max="${t.s}" step="100" value="${F.w[i]??''}" placeholder="0 to ${t.s.toLocaleString()}">`:'<em class="hint">No points to bet</em>'}</label>`).join('')}</div>
+<p class="jerr" id="jferr" role="alert"></p><button class="btn" id="jflock">Lock in ${solo?'my bet':'bets'}</button></div></div>`;
+T.forEach((t,i)=>{const e=$('jfw'+i);if(e){e.oninput=()=>{F.w[i]=e.value===''?null:+e.value;jStore()};e.onkeydown=x=>{if(x.key==='Enter')jFinLock()}}});on('jflock',jFinLock);return}
+const marked=F.ok.every(x=>x!==null);
+JV.innerHTML=`<div class="jq">${head}<div class="card fc" id="jcard" style="--c:${F.st==='shown'?bc.c:'#f2b84b'}">${F.st==='shown'?(F.up?'<div class="jup" role="status">Time&rsquo;s up!</div>':''):jTimer(F)}<div class="qn">${esc(s.w)}</div><blockquote class="say">“${esc(s.q)}”</blockquote>
+${F.st==='shown'?jAnswer(s,it,bc):`<p class="hint">Name the benefit${it.s?' and its sub-category':''}.</p>`}</div>
+${F.st==='clue'?'<div class="acts" style="grid-template-columns:1fr"><button class="btn" id="jfshow">Show answer</button></div>'
+:`<p class="hint" style="text-align:center;margin:14px 0 6px">${solo?'Did you get it?':'Mark each team'}</p><div class="jfmark">${T.map((t,i)=>`<div class="jfrow" style="--tc:${solo?'var(--line)':JCOL[i]}"><span>${esc(t.n)} <em>bet ${jMoney(F.w[i]||0)}</em></span><button class="pill" data-f="${i}-1" aria-pressed="${F.ok[i]===true}">Right</button><button class="pill" data-f="${i}-0" aria-pressed="${F.ok[i]===false}">Wrong</button></div>`).join('')}</div>
+<div class="acts" style="grid-template-columns:1fr"><button class="btn" id="jfdone" ${marked?'':'disabled'}>See final scores</button></div>`}</div>`;
+on('jfshow',jFinShow);JV.querySelectorAll('[data-f]').forEach(x=>x.onclick=()=>{const[i,r]=x.dataset.f.split('-').map(Number);F.ok[i]=r===1;jStore();renderJ()});on('jfdone',jFinDone);
+if(F.st==='clue'){$('jcard').style.cursor='pointer';$('jcard').onclick=jFinShow;if(F.end)go()}return}
+/* An open clue */
+if(jz.open){const[c,r]=jz.open.split('-').map(Number),s=S[b[c][r]],cat=D.cats[c],v=JVAL[r],it=jBest(s),bc=D.byK[it.k],dd=jz.ddw,mx=dd&&dd.t>=0?jDDMax(dd.t):1000;
+const head=`<div class="row" style="margin:0 0 10px"><span class="hint">${dd?'<b style="color:#f2b84b">Daily Double</b> · ':''}<b style="color:${cat.c}">${esc(cat.n)}</b> for ${jMoney(v)} · ${JLVL[r]}</span></div>${board}`;
+if(dd&&dd.w===null){JV.innerHTML=`<div class="jq">${head}<div class="card jdd"><div class="jddt">Daily Double!</div>
+${solo?'':`<p class="hint" style="margin:10px 0 8px">Which team picked it?</p><div class="row" style="justify-content:center;margin:0" role="group" aria-label="Team">${T.map((t,i)=>`<button class="pill" data-d="${i}" style="--tc:${JCOL[i]}" aria-pressed="${dd.t===i}">${esc(t.n)}</button>`).join('')}</div>`}
+${dd.t>=0?`<p class="hint" style="margin:14px 0 8px">${solo?'Your':esc(T[dd.t].n)+'’s'} bet, up to ${jMoney(mx)}. Right adds it, wrong takes it away.</p>
+<div class="jwg"><input id="jddw" type="number" inputmode="numeric" min="0" max="${mx}" step="100" placeholder="0 to ${mx.toLocaleString()}" aria-label="Bet"><button class="pill" data-q="500">$500</button><button class="pill" data-q="1000">$1,000</button><button class="pill" data-q="${mx}">All in</button></div>
+<p class="jerr" id="jdderr" role="alert"></p><button class="btn" id="jddlock">Lock in bet</button>`:''}</div></div>`;
+JV.querySelectorAll('[data-d]').forEach(x=>x.onclick=()=>{dd.t=+x.dataset.d;jStore();renderJ()});JV.querySelectorAll('[data-q]').forEach(x=>x.onclick=()=>{$('jddw').value=Math.min(+x.dataset.q,mx)});on('jddlock',jDDLock);
+const w=$('jddw');if(w){w.onkeydown=x=>{if(x.key==='Enter')jDDLock()};w.focus({preventScroll:true})}return}
+const others=T.map((t,i)=>i).filter(i=>!jz.miss.includes(i));
+JV.innerHTML=`<div class="jq">${head}${dd?`<p class="hint" style="text-align:center;margin:-2px 0 10px">${solo?'You bet':esc(T[dd.t].n)+' bet'} <b>${jMoney(dd.w)}</b></p>`:''}
+${jz.miss.length&&!jz.shown?`<div class="jsteal" role="status"><b>Steal!</b> ${others.map(i=>esc(T[i].n)).join(', ')} can answer. <span class="hint">Missed: ${jz.miss.map(i=>esc(T[i].n)).join(', ')}</span></div>`:''}
+<div class="card fc" id="jcard" style="--c:${jz.shown?bc.c:'var(--line)'}">${jz.shown?(jz.up?'<div class="jup" role="status">Time&rsquo;s up!</div>':''):jTimer(jz)}<div class="qn">${esc(s.w)}</div><blockquote class="say">“${esc(s.q)}”</blockquote>
+${jz.shown?jAnswer(s,it,bc):`<p class="hint">Name the benefit${it.s?' and its sub-category':''}.</p>`}</div>
+${!jz.shown?`<div class="acts" style="grid-template-columns:1fr"><button class="btn" id="jshow">Show answer</button></div>${!solo&&!dd&&others.length>1?`<p class="hint" style="text-align:center;margin:12px 0 6px">Answered wrong? Tap the team to open a steal.</p><div class="row jmiss" style="justify-content:center;margin:0">${others.map(i=>`<button class="pill" data-m="${i}" style="--tc:${JCOL[i]}">${esc(T[i].n)} missed</button>`).join('')}</div>`:''}`
+:dd?`<div class="acts"><button class="btn ghost" data-dd="0">${solo?'I missed it':'Wrong'} (−${dd.w.toLocaleString()})</button><button class="btn" data-dd="1">${solo?'I got it':'Right'} (+${dd.w.toLocaleString()})</button></div>`
+:solo?`<div class="acts"><button class="btn ghost" data-t="-1">I missed it${jz.neg?' (−'+v.toLocaleString()+')':''}</button><button class="btn" data-t="0">I got it (+${v.toLocaleString()})</button></div>`
+:`<p class="hint" style="text-align:center;margin:14px 0 0">Who got it right?${jz.neg&&jz.miss.length?` ${jz.miss.map(i=>esc(T[i].n)).join(' and ')} lose${jz.miss.length>1?'':'s'} ${jMoney(v)}.`:''}</p><div class="acts jteams">${others.map(i=>`<button class="btn jtm" data-t="${i}" style="--tc:${JCOL[i]}">${esc(T[i].n)} <span>+${v.toLocaleString()}</span></button>`).join('')}<button class="btn ghost" data-t="-1">No one</button></div>`}
+<p class="hint mouse" style="text-align:center">${jz.shown?(dd?'1 wrong · 2 right':solo?'1 missed it · 2 got it':others.map(i=>(i+1)+' '+esc(T[i].n)).join(' · ')+' · 0 no one'):'Space to show the answer'}</p></div>`;
+on('jshow',jShow);JV.querySelectorAll('[data-t]').forEach(x=>x.onclick=()=>jGrade(+x.dataset.t));JV.querySelectorAll('[data-dd]').forEach(x=>x.onclick=()=>jGradeDD(x.dataset.dd==='1'));
+JV.querySelectorAll('[data-m]').forEach(x=>x.onclick=()=>jMiss(+x.dataset.m));
+if(!jz.shown){$('jcard').style.cursor='pointer';$('jcard').onclick=jShow;if(jz.end)go()}return}
+/* The board */
 const p=prog(D.id),rank=[...T].sort((a,b)=>b.s-a.s),tie=rank.filter(t=>t.s===rank[0].s);
 const end=solo?`<div class="big">${T[0].s.toLocaleString()}</div><p class="hint" style="font-size:16px;margin:0">Your best board: ${(p.jb||0).toLocaleString()}</p>`
 :`<div class="big">${tie.length>1?tie.map(t=>esc(t.n)).join(' and ')+' tie':esc(rank[0].n)+' wins'}</div><p class="hint" style="font-size:16px;margin:0">${rank.map(t=>`${esc(t.n)}: ${t.s.toLocaleString()}`).join(' · ')}</p>`;
-const tile=(k,ci,r)=>{const x=jz.res[k],t=T[x];return x>=0?(solo?'✓<span class="vh"> got it</span>':`<span class="jwho" style="color:${JCOL[x]}">${esc(t.n)}</span>`):'✗<span class="vh"> no one</span>'};
-const last=jz.last&&jz.last.k in jz.res?jz.last:null,lv=last&&JVAL[+last.k.split('-')[1]];
+const tile=k=>{const x=jz.res[k],t=T[x];return x>=0?(solo?'✓<span class="vh"> got it</span>':`<span class="jwho" style="color:${JCOL[x]}">${esc(t.n)}</span>`):'✗<span class="vh"> no one</span>'};
+const last=jz.last&&jz.last.k in jz.res&&!F?jz.last:null,ld=last&&last.d.map((x,i)=>x?(solo?'':esc(T[i].n)+' ')+(x>0?'+':'−')+Math.abs(x).toLocaleString():'').filter(Boolean).join(', ');
 JV.innerHTML=`<div class="row" style="margin:0 0 10px"><span class="hint">Board ${jz.num}${jz.wrap?' · You’ve played every scenario, so they start over':''}</span><span class="stats"><b>${left}</b> left</span></div>${board}
-${left?'':`<div class="card jend" id="jend" tabindex="-1"><div class="qn">Board cleared</div>${end}<div class="row" style="justify-content:flex-start"><button class="btn" id="jnext">New board with new scenarios</button></div></div>`}
+${left?'':F?`<div class="card jend" id="jend" tabindex="-1"><div class="qn">Final scores</div>${end}<div class="row" style="justify-content:flex-start"><button class="btn" id="jnext">New board with new scenarios</button></div></div>`
+:`<div class="card jend" id="jend" tabindex="-1"><div class="qn">Board cleared</div><h2 style="margin:4px 0 8px">Ready for the final round?</h2><p class="hint" style="margin:0">${solo?'Bet':'Each team bets'} on one last hard scenario.</p><div class="row" style="justify-content:flex-start"><button class="btn" id="jfin">Play the final round</button><button class="btn ghost" id="jskip">Skip to results</button></div></div>`}
 <div class="jb" style="--n:${D.cats.length}">${D.cats.map(c=>`<div class="jh" style="--c:${c.c}"><b>${esc(c.l)}</b><span>${esc(c.n).replace(/(\w{5,})(ment|ship|tion)\b/g,'$1&shy;$2')}</span></div>`).join('')}
-${JVAL.map((v,r)=>D.cats.map((c,ci)=>{const k=ci+'-'+r,done=k in jz.res;return b[ci][r]!==null&&!done?`<button class="jt" data-k="${k}" aria-label="${esc(c.n)} for ${v}, ${JLVL[r]}">${jMoney(v)}</button>`:`<div class="jt off${done?(jz.res[k]>=0?' won':' lost'):''}">${done?`<span class="vh">${esc(c.n)} for ${v}: </span>${tile(k,ci,r)}`:''}</div>`}).join('')).join('')}</div>
-<div class="row" style="justify-content:center">${last?`<button class="pill" id="jundo">Undo last (${jz.last.t>=0?(solo?'+':esc(T[jz.last.t].n)+' +')+lv.toLocaleString():'no one'})</button>`:''}${Object.keys(jz.res).length&&left?'<button class="pill" id="jreset">New board</button>':''}</div>
+${JVAL.map((v,r)=>D.cats.map((c,ci)=>{const k=ci+'-'+r,done=k in jz.res;return b[ci][r]!==null&&!done?`<button class="jt" data-k="${k}" aria-label="${esc(c.n)} for ${v}, ${JLVL[r]}">${jMoney(v)}</button>`:`<div class="jt off${done?(jz.res[k]>=0?' won':' lost'):''}">${done?`<span class="vh">${esc(c.n)} for ${v}: </span>${tile(k)}`:''}</div>`}).join('')).join('')}</div>
+<div class="row" style="justify-content:center">${last?`<button class="pill" id="jundo">Undo last${ld?' ('+ld+')':' (no points)'}</button>`:''}${Object.keys(jz.res).length&&left?'<button class="pill" id="jreset">New board</button>':''}</div>
 <div class="confirm" id="jconf"><span class="hint">Skip the rest of this board and get new scenarios?</span><button class="btn" id="jryes">New board</button><button class="btn ghost" id="jrno">Keep playing</button></div>`;
-JV.querySelectorAll('button.jt').forEach(t=>t.onclick=()=>jOpen(t.dataset.k));on('jnext',()=>{jNew();scrollTo(0,0)});on('jundo',jUndo);
+JV.querySelectorAll('button.jt').forEach(t=>t.onclick=()=>jOpen(t.dataset.k));on('jnext',()=>{jNew();scrollTo(0,0)});on('jundo',jUndo);on('jfin',jFinStart);on('jskip',()=>{jz.fin={i:0,st:'done',w:T.map(()=>null),ok:T.map(()=>null),end:0,dur:0,up:false};jBestSave();jStore();renderJ()});
 on('jreset',()=>{$('jconf').classList.add('on');$('jrno').focus()});on('jrno',()=>$('jconf').classList.remove('on'));on('jryes',()=>{jNew();scrollTo(0,0)})}
-function jOpen(k){if(!jz||jz.setup||jz.open||k in jz.res)return;jz.open=k;jz.shown=false;jz.up=false;jz.end=jz.time?Date.now()+jz.time*1000:0;jBeep(0);jStore();renderJ();scrollTo(0,0);$('jshow').focus({preventScroll:true})}
-function jShow(){if(!jz||!jz.open||jz.shown)return;clearInterval(jT);jz.shown=true;jStore();renderJ();const f=JV.querySelector('[data-t]');f&&f.focus({preventScroll:true})}
-/* Counts down while the clue is open. At zero the answer shows, and teams can still be given the points */
-function jTick(){if(!jz||!jz.open||jz.shown||!jz.end){clearInterval(jT);return}const rem=jz.end-Date.now(),bar=$('jbar'),sec=$('jsec');
-if(rem<=0){clearInterval(jT);jz.up=true;jBeep(1);buzz(200);jShow();return}
-if(bar){bar.style.width=Math.min(100,rem/(jz.time*1000)*100)+'%';bar.parentNode.classList.toggle('low',rem<=5000)}if(sec)sec.textContent=Math.ceil(rem/1000)+'s'}
+function jOpen(k){if(!jz||jz.setup||jz.open||jz.fin||k in jz.res)return;jz.open=k;jz.shown=false;jz.miss=[];jz.steal=false;
+if(k===jz.dd){jz.ddw={t:jSolo()?0:-1,w:null};jStart(jz,0)}else{jz.ddw=null;jStart(jz,jz.time)}jBeep(0);jStore();renderJ();scrollTo(0,0);const f=$('jshow')||JV.querySelector('[data-d]');f&&f.focus({preventScroll:true})}
+function jDDLock(){const dd=jz.ddw,e=$('jddw'),mx=jDDMax(dd.t),w=e&&e.value!==''?Math.floor(+e.value):NaN;
+if(!(w>=0&&w<=mx)){$('jdderr').textContent='Enter a bet from 0 to '+mx.toLocaleString()+'.';e&&e.focus();return}
+dd.w=w;jStart(jz,jz.time);jStore();renderJ();$('jshow').focus({preventScroll:true})}
+function jShow(){if(!jz||!jz.open||jz.shown||jz.ddw&&jz.ddw.w===null)return;clearInterval(jT);jz.shown=true;jStore();renderJ();const f=JV.querySelector('[data-t],[data-dd]');f&&f.focus({preventScroll:true})}
+/* A team answered wrong before the answer showed: the others get a shorter clock to steal */
+function jMiss(t){if(!jz||!jz.open||jz.shown||jz.ddw||jz.miss.includes(t))return;jz.miss.push(t);buzz(30);
+if(jz.miss.length>=jz.teams.length){jStore();jShow();return}jz.steal=true;jStart(jz,jz.time?Math.max(10,Math.round(jz.time/2)):0);jStore();renderJ()}
+/* Counts down while a clue is open. At zero the answer shows, and points can still be given */
+function jTick(){const F=jz&&jz.fin&&jz.fin.st==='clue'?jz.fin:null,o=F||(jz&&jz.open&&!jz.shown?jz:null);if(!o||!o.end){clearInterval(jT);return}
+const rem=o.end-Date.now(),bar=$('jbar'),sec=$('jsec');
+if(rem<=0){clearInterval(jT);o.up=true;jBeep(1);buzz(200);F?jFinShow():jShow();return}
+if(bar){bar.style.width=Math.min(100,rem/(o.dur||1)*100)+'%';bar.parentNode.classList.toggle('low',rem<=5000)}if(sec)sec.textContent=Math.ceil(rem/1000)+'s'}
 function jBeep(on){try{jAC=jAC||new(window.AudioContext||window.webkitAudioContext)();if(jAC.state==='suspended')jAC.resume();if(!on)return;const o=jAC.createOscillator(),g=jAC.createGain(),t=jAC.currentTime;o.type='square';o.frequency.value=440;g.gain.setValueAtTime(.08,t);g.gain.exponentialRampToValueAtTime(.001,t+.6);o.connect(g);g.connect(jAC.destination);o.start(t);o.stop(t+.6)}catch(e){}}
-/* t is the team that got it right, or -1 for no one. Only a right answer scores: nothing is taken away */
-function jGrade(t){if(!jz||!jz.open||!jz.shown||!(t===-1||t>=0&&t<jz.teams.length))return;const k=jz.open,v=JVAL[+k.split('-')[1]];jz.res[k]=t;if(t>=0)jz.teams[t].s+=v;jz.last={k,t};jz.open=null;jz.shown=false;jz.end=0;jz.up=false;buzz(t>=0?15:30);
-if(!jLeft()&&jSolo()){const p=prog(D.id);if(jz.teams[0].s>(p.jb||0)){p.jb=jz.teams[0].s;save(D.id)}}jStore();renderJ();
+/* Records a finished clue: who won it (-1 for no one) and each team's change in score, so Undo can reverse it */
+function jDone(t,d){const k=jz.open;jz.res[k]=t;d.forEach((x,i)=>jz.teams[i].s+=x);jz.last={k,d};jz.open=null;jz.shown=false;jz.ddw=null;jz.miss=[];jz.steal=false;jStart(jz,0);buzz(t>=0?15:30);jStore();renderJ();
 const f=JV.querySelector(`button.jt[data-k="${k.split('-')[0]}-${+k.split('-')[1]+1}"]`)||JV.querySelector('button.jt')||$('jend');f&&f.focus({preventScroll:true});scrollTo(0,0)}
-function jUndo(){const l=jz&&jz.last;if(!l||!(l.k in jz.res)||jz.open)return;const t=jz.res[l.k];if(t>=0)jz.teams[t].s-=JVAL[+l.k.split('-')[1]];delete jz.res[l.k];jz.last=null;jStore();renderJ();const f=JV.querySelector(`button.jt[data-k="${l.k}"]`);f&&f.focus({preventScroll:true})}
-function jKey(key){if(!jz||!jz.open||!jz.shown)return;const n=+key;if(jSolo()){if(key==='1')jGrade(-1);else if(key==='2')jGrade(0)}else if(key==='0')jGrade(-1);else if(n>=1&&n<=jz.teams.length)jGrade(n-1)}
+function jGrade(t){if(!jz||!jz.open||!jz.shown||jz.ddw||!(t===-1||t>=0&&t<jz.teams.length&&!jz.miss.includes(t)))return;const v=JVAL[+jz.open.split('-')[1]],d=jz.teams.map(()=>0);
+if(t>=0)d[t]+=v;if(jz.neg){jz.miss.forEach(m=>d[m]-=v);if(jSolo()&&t===-1)d[0]-=v}jDone(t,d)}
+function jGradeDD(ok){const dd=jz&&jz.ddw;if(!jz.open||!jz.shown||!dd||dd.w===null)return;const d=jz.teams.map(()=>0);d[dd.t]=ok?dd.w:-dd.w;jDone(ok?dd.t:-1,d)}
+function jUndo(){const l=jz&&jz.last;if(!l||!(l.k in jz.res)||jz.open||jz.fin)return;l.d.forEach((x,i)=>jz.teams[i].s-=x);delete jz.res[l.k];jz.last=null;jStore();renderJ();const f=JV.querySelector(`button.jt[data-k="${l.k}"]`);f&&f.focus({preventScroll:true})}
+function jBestSave(){if(!jSolo())return;const p=prog(D.id);if(jz.teams[0].s>(p.jb||0)){p.jb=jz.teams[0].s;save(D.id)}}
+/* Final round: a hard scenario that isn't on this board, fresh if any are left */
+function jFinStart(){if(!jz||jLeft()||jz.fin)return;const S=D.scen,L=D.lvl,on=new Set(jz.board.flat()),used=new Set(jz.used),pool=S.map((s,i)=>i).filter(i=>!on.has(i));
+const pick=[pool.filter(i=>L[i]>=3&&!used.has(i)),pool.filter(i=>L[i]===4),pool].find(a=>a.length);
+jz.fin={i:pick[Math.floor(Math.random()*pick.length)],st:'wager',w:jz.teams.map(t=>t.s>0?null:0),ok:jz.teams.map(()=>null),end:0,dur:0,up:false};jStore();renderJ();scrollTo(0,0);const e=JV.querySelector('input');e&&e.focus({preventScroll:true})}
+function jFinLock(){const F=jz.fin,bad=jz.teams.findIndex((t,i)=>{const w=F.w[i];return t.s>0&&!(Number.isFinite(w)&&w>=0&&w<=t.s)});
+if(bad>=0){$('jferr').textContent=(jSolo()?'Enter a bet':'Enter a bet for '+jz.teams[bad].n)+' from 0 to '+jz.teams[bad].s.toLocaleString()+'.';const e=$('jfw'+bad);e&&e.focus();return}
+F.w=F.w.map(w=>Math.floor(w||0));F.st='clue';jStart(F,jz.time?Math.max(jz.time,30):0);jBeep(0);jStore();renderJ();$('jfshow').focus({preventScroll:true})}
+function jFinShow(){const F=jz&&jz.fin;if(!F||F.st!=='clue')return;clearInterval(jT);F.st='shown';jStore();renderJ();const f=JV.querySelector('[data-f]');f&&f.focus({preventScroll:true})}
+function jFinDone(){const F=jz.fin;if(F.st!=='shown'||F.ok.some(x=>x===null))return;jz.teams.forEach((t,i)=>t.s+=F.ok[i]?F.w[i]:-F.w[i]);F.st='done';jz.last=null;jBestSave();jStore();renderJ();scrollTo(0,0);const e=$('jend');e&&e.focus({preventScroll:true})}
+function jSpace(){if(!jz)return;if(jz.fin&&jz.fin.st==='clue')jFinShow();else if(jz.open)jShow()}
+function jKey(key){if(!jz||!jz.open||!jz.shown)return;const n=+key;if(jz.ddw){if(key==='1')jGradeDD(false);else if(key==='2')jGradeDD(true);return}
+if(jSolo()){if(key==='1')jGrade(-1);else if(key==='2')jGrade(0)}else if(key==='0')jGrade(-1);else if(n>=1&&n<=jz.teams.length)jGrade(n-1)}
 
 /* ===== Game: Stamp It. One benefit falls at a time; postmark it with its pillar before it lands ===== */
 const G=$('v-game'),LIVES=3,still=matchMedia('(prefers-reduced-motion:reduce)');
@@ -1088,7 +1165,7 @@ $('pyes').onclick=()=>{PR[d.id]=clean();save(d.id);scenStart(true);jz=null;jNew(
 document.addEventListener('keydown',e=>{if(view==='hub'||/^(INPUT|TEXTAREA)$/.test(e.target.tagName)||e.metaKey||e.ctrlKey||e.altKey)return;const n=D.cats.length,num=+e.key,isNum=num>=1&&num<=9;
 const onCtl=e.target.closest&&e.target.closest('button,a');
 if(view==='scenarios'){if((e.key===' '||e.key==='Enter')&&!onCtl){e.preventDefault();scenShow()}else if(sc.shown&&num===1)scenGrade(false);else if(sc.shown&&num===2)scenGrade(true);return}
-if(view==='jeopardy'){if(jz&&jz.open){if((e.key===' '||e.key==='Enter')&&!onCtl){e.preventDefault();jShow()}else jKey(e.key)}return}
+if(view==='jeopardy'){if(jz&&(jz.open||jz.fin&&jz.fin.st==='clue')){if((e.key===' '||e.key==='Enter')&&!onCtl){e.preventDefault();jSpace()}else jKey(e.key)}return}
 if(view==='game'){gameKey(e,num,onCtl);return}
 if(view==='sort'&&sel&&isNum&&num<=n)drop(sel,D.cats[num-1].k);
 else if(view==='quiz'&&qz.i<qz.deck.length){if(!qz.answered&&isNum){const b=app.querySelectorAll('.opt')[num-1];b&&b.click()}else if(qz.answered&&e.key==='Enter'&&!onCtl)nextQ()}
