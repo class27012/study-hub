@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Study Hub</title>
-<meta name="description" content="Study decks with sorting, quizzes, flashcards and a game.">
+<meta name="description" content="Learn all 48 Air Force benefits across the six STAMPS pillars with five study modes, Jeopardy and Stamp It.">
 <meta name="theme-color" content="#111722">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -157,6 +157,63 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 .confirm{display:none;margin-top:12px;gap:8px;align-items:center;flex-wrap:wrap}.confirm.on{display:flex}
 @media(max-width:900px){.zones,.board{grid-template-columns:repeat(var(--n3),minmax(0,1fr))}.grid2{grid-template-columns:1fr}}
 @media(max-width:600px){.opts{grid-template-columns:1fr}.q{font-size:19px}.zones{gap:6px;padding:6px 0 8px}.zone{padding:7px 8px;min-height:0;border-radius:10px}.zone .L{font-size:20px}.zone .N{font-size:10px;margin-top:3px}.zone .C{margin-top:2px;font-size:11px}.zone .pg{margin-top:5px;height:3px}.brand span{display:none}header{margin-bottom:10px}.tabs{margin-left:0;width:100%}.tabs:not([hidden]){display:grid;grid-template-columns:repeat(4,auto)}.tabs a{text-align:center;padding:8px 2px;font-size:12.5px;white-space:nowrap}.board{grid-template-columns:1fr 1fr}main{padding:16px 12px 40px}.card{padding:18px}.mrow{grid-template-columns:minmax(0,1fr) 54px}.mrow .pg{grid-column:1/-1;grid-row:2}.hide-s{display:none}}
+/* Home page */
+#v-hub{position:relative}
+#v-hub:before{content:"";position:absolute;inset:-120px -40px auto;height:560px;z-index:-1;pointer-events:none;background:radial-gradient(600px 300px at 78% 30%,rgba(139,156,255,.16),transparent 70%),radial-gradient(500px 280px at 12% 10%,rgba(56,208,240,.10),transparent 70%),radial-gradient(400px 240px at 60% 80%,rgba(244,114,182,.08),transparent 70%)}
+.hx{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:center;padding:18px 0 34px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.eyebrow i{width:34px;height:4px;border-radius:4px}
+.hx h1{font-size:clamp(36px,6vw,64px);line-height:1.02;letter-spacing:-.02em;margin:14px 0 16px;text-wrap:balance}
+.hx h1 em{font-style:normal;background:linear-gradient(90deg,#8b9cff,#b38bff 30%,#f472b6 60%,#f2b84b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(16px,1.8vw,19px);color:var(--muted);max-width:52ch;margin:0 0 24px;line-height:1.55}
+.hx-cta{display:flex;gap:10px;flex-wrap:wrap}.hbig{padding:14px 22px;font-size:16px;text-decoration:none;border-radius:12px;transition:transform .15s,box-shadow .15s}
+.hbig:not(.ghost){box-shadow:0 8px 30px rgba(232,237,245,.12)}.hbig:hover{transform:translateY(-2px)}.hbig.ghost:hover{border-color:var(--muted)}
+.hx .where{margin:16px 0 0;font-size:13px}
+.hx-art{position:relative;margin-bottom:40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:440px;justify-self:center;width:100%}
+.hstamp{--m:linear-gradient(#000 0 0) center/calc(100% - 10px) calc(100% - 10px) no-repeat,radial-gradient(circle 4px,#0000 96%,#000) -7px -7px/14px 14px round;position:relative;aspect-ratio:4/5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:12px 6px;text-align:center;
+background:linear-gradient(160deg,color-mix(in srgb,var(--c) 30%,#1a2230),color-mix(in srgb,var(--c) 12%,#141b27));-webkit-mask:var(--m);mask:var(--m);transform:rotate(var(--r));animation:hin .6s cubic-bezier(.2,.9,.3,1.3) backwards;animation-delay:var(--d);transition:transform .25s}
+.hstamp:after{content:"";position:absolute;inset:11px;border:1.5px solid color-mix(in srgb,var(--c) 55%,transparent);border-radius:3px}
+.hstamp b{font-size:clamp(38px,6vw,56px);line-height:1;color:var(--c);font-weight:800}.hstamp span{font-size:11px;font-weight:800;line-height:1.2;color:var(--text);max-width:12ch}.hstamp small{position:absolute;top:15px;right:17px;font-size:11px;font-weight:800;color:var(--c)}
+.hx-art:hover .hstamp{transform:rotate(0) scale(.97)}.hx-art .hstamp:hover{transform:rotate(0) scale(1.06)}
+.hpm{position:absolute;right:-30px;bottom:-74px;width:100px;height:100px;border-radius:50%;border:3px solid rgba(232,237,245,.55);display:grid;place-content:center;text-align:center;font-size:10px;font-weight:800;letter-spacing:.12em;color:rgba(232,237,245,.7);transform:rotate(-14deg);pointer-events:none;line-height:1.5;
+box-shadow:inset 0 0 0 5px var(--bg),inset 0 0 0 7px rgba(232,237,245,.35);background:rgba(17,23,34,.25);animation:hpm .5s .55s cubic-bezier(.2,.9,.3,1.4) backwards}.hpm b{font-size:12px;color:var(--text)}
+@keyframes hin{from{opacity:0;transform:translateY(24px) rotate(0) scale(.9)}}@keyframes hpm{from{opacity:0;transform:rotate(-14deg) scale(1.8)}}
+.hprog{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,300px);gap:24px;align-items:center;padding:22px 24px;background:linear-gradient(135deg,var(--card),var(--card2))}
+.hring{--p:0;width:112px;height:112px;border-radius:50%;background:conic-gradient(var(--ok) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center}
+.hring>div{width:90px;height:90px;border-radius:50%;background:var(--card);display:grid;place-content:center;text-align:center}.hring b{font-size:24px;line-height:1}.hring span{font-size:11px;color:var(--muted);font-weight:700}
+.hkv{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:14px 18px}.hkv div{font-size:13px;color:var(--muted);line-height:1.3}.hkv b{display:block;font-size:26px;color:var(--text);font-variant-numeric:tabular-nums;margin-bottom:2px}.hkv small{font-size:14px;color:var(--muted)}
+.hnext{position:relative;display:block;text-decoration:none;padding:16px 44px 16px 18px;border-radius:12px;background:var(--bg);border:1px solid var(--line);transition:border-color .15s,transform .15s}
+.hnext:hover{border-color:var(--ok);transform:translateY(-2px)}.hnext b{display:block;font-size:16px;margin:2px 0 4px}.hnext>span:not(.hnk):not(.harr){font-size:13px;color:var(--muted);display:block;line-height:1.4}
+.hnk{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ok)}.harr{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:20px;color:var(--ok)}
+.hsec{display:flex;align-items:baseline;gap:6px 14px;flex-wrap:wrap;margin:40px 0 14px}.hsec h2{margin:0;font-size:24px;color:var(--text)}.hsec span{color:var(--muted);font-size:14px}
+.hplay{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.hgame{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:18px;align-items:center;padding:24px;border-radius:18px;text-decoration:none;min-height:240px;
+background:radial-gradient(420px 240px at 100% 0,color-mix(in srgb,var(--c) 18%,transparent),transparent 70%),var(--card);border:1px solid color-mix(in srgb,var(--c) 30%,var(--line));transition:transform .2s,border-color .2s,box-shadow .2s}
+.hgame:hover{transform:translateY(-3px);border-color:var(--c);box-shadow:0 14px 40px color-mix(in srgb,var(--c) 14%,transparent)}
+.hgame .hnk{color:var(--c)}.hgame h3{font-size:30px;margin:4px 0 8px;line-height:1.1}.hgame p{margin:0 0 16px;color:var(--muted);font-size:14.5px;line-height:1.5}.hgo{font-weight:800;color:var(--c);font-size:15px}
+.hmini{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:4px;transform:perspective(600px) rotateY(-12deg) rotateX(4deg);transition:transform .3s}.hgame:hover .hmini{transform:none}
+.hmini b{display:grid;place-items:center;height:26px;border-radius:5px;font-size:13px;color:var(--c);background:color-mix(in srgb,var(--c) 20%,var(--card2));border-bottom:2px solid var(--c)}
+.hmini i{display:grid;place-items:center;height:30px;border-radius:5px;background:#1c2846;border:1px solid #2c3d66;color:#f2b84b;font-style:normal;font-weight:800;font-size:clamp(8px,.9vw,11px)}
+.hfall{position:relative;height:190px}
+.hfs{position:absolute;left:50%;top:14px;width:150px;margin-left:-75px;padding:16px 10px 12px;text-align:center;color:#141b27;background:#e8edf5;font-weight:800;font-size:14px;line-height:1.2;transform:rotate(-5deg);
+-webkit-mask:linear-gradient(#000 0 0) center/calc(100% - 10px) calc(100% - 10px) no-repeat,radial-gradient(circle 4px,#0000 96%,#000) -7px -7px/14px 14px round;mask:linear-gradient(#000 0 0) center/calc(100% - 10px) calc(100% - 10px) no-repeat,radial-gradient(circle 4px,#0000 96%,#000) -7px -7px/14px 14px round;animation:hfall 3.2s ease-in-out infinite}
+.hfs em{display:block;width:max-content;margin:8px auto 0;font-style:normal;padding:1px 12px;border:3px solid color-mix(in srgb,var(--c) 50%,#000);color:color-mix(in srgb,var(--c) 50%,#000);border-radius:6px;transform:rotate(-4deg);font-size:15px}
+.hfs2{top:118px;margin-left:-40px;transform:rotate(6deg);opacity:.85;animation-delay:-1.6s}
+@keyframes hfall{0%,100%{translate:0 -6px}50%{translate:0 8px}}
+.hmodes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.hmode{position:relative;display:block;text-decoration:none;padding:20px;border-radius:16px;background:var(--card);border:1px solid var(--line);transition:transform .18s,border-color .18s,background .18s}
+.hmode:hover{transform:translateY(-3px);border-color:#4a5870;background:#1d2636}
+.hico{width:40px;height:40px;padding:8px;border-radius:11px;fill:none;stroke:var(--hi);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;background:rgba(56,208,240,.1);margin-bottom:12px}
+.hmode h3{margin:0 0 4px;font-size:18px}.hmode p{margin:0 0 14px;color:var(--muted);font-size:14px;line-height:1.5}
+.hstat{display:inline-block;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;background:var(--card2);border:1px solid var(--line);color:var(--text)}
+.hpil{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hp{display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:14px;background:color-mix(in srgb,var(--c) 8%,var(--card));border:1px solid color-mix(in srgb,var(--c) 22%,var(--line))}
+.hp>b{flex:none;width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font-size:26px;color:var(--c);background:color-mix(in srgb,var(--c) 18%,transparent)}
+.hp>div{flex:1}.hp h3{margin:0;font-size:15px}.hp span{font-size:12px;color:var(--muted)}.hp .pg{margin-top:7px;height:5px}
+.hfoot{margin:36px 0 0;text-align:center;color:var(--muted);font-size:13px}
+.hmode:focus-visible,.hgame:focus-visible,.hnext:focus-visible,.hbig:focus-visible{outline:2px solid var(--hi);outline-offset:3px}
+@media(max-width:960px){.hplay{grid-template-columns:1fr}.hprog{grid-template-columns:auto minmax(0,1fr)}.hnext{grid-column:1/-1}.hmodes,.hpil{grid-template-columns:1fr 1fr}}
+@media(max-width:720px){.hx{grid-template-columns:1fr;padding-top:4px;gap:30px}.hx-art{max-width:340px;gap:10px}.hx-art{margin-bottom:34px}.hpm{width:84px;height:84px;font-size:7.5px;right:-8px;bottom:-62px}.hpm b{font-size:9.5px}.hgame{grid-template-columns:1fr;min-height:0}.hfall{height:132px}.hfs2{top:82px}.hmini{max-width:360px}}
+@media(max-width:520px){.hmodes{grid-template-columns:1fr;gap:10px}.hmode{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:14px;padding:14px 16px}.hmode .hico{grid-row:span 3;margin:0}.hmode p{margin:0 0 8px;font-size:13.5px}.hmode h3{font-size:17px}.hmode .hstat{justify-self:start}.hpil{grid-template-columns:1fr 1fr;gap:8px}.hp{flex-direction:column;align-items:flex-start;gap:8px;padding:12px}.hp>b{width:38px;height:38px;font-size:21px}.hp>div{width:100%}.hp h3{font-size:14px;line-height:1.25}.hprog{grid-template-columns:1fr;justify-items:start;padding:18px}.hring{justify-self:center}.hkv{width:100%;grid-template-columns:1fr 1fr}.hkv div:last-child{grid-column:1/-1}.hx-cta .hbig{flex:1 1 100%;text-align:center}.hsec{margin-top:32px}.hsec h2{font-size:21px}.hgame{padding:20px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body><main id="main">
 <header><a class="brand" href="#home">Study Hub</a><span class="crumb" id="crumb"></span><nav class="tabs" id="tabs" role="tablist" hidden></nav></header>
@@ -734,20 +791,62 @@ D=d;if(stDeck!==d){stDeck=d;sortStart();startQuiz(d.every,'All');startCards('all
 function show(m){if(m!=='game')gamePause();view=m;['hub','sort','quiz','cards','blank','scenarios','jeopardy','game','progress'].forEach(v=>$('v-'+v).hidden=v!==m);
 $('main').className=(m==='quiz'||m==='cards'||m==='scenarios'||m==='game')?'narrow':'';const tabs=$('tabs');
 if(m==='hub'){tabs.hidden=true;$('crumb').textContent='';renderHub();document.title='Study Hub'}
-else{tabs.hidden=false;$('crumb').textContent='/ '+D.title;document.title=D.title+' · Study Hub';
+else{tabs.hidden=false;$('crumb').textContent='/ '+D.title;if(m!=='progress')try{localStorage.setItem(HUBLAST,D.id+'-'+m)}catch(e){}document.title=D.title+' · Study Hub';
 document.documentElement.style.setProperty('--grad',D.grad);
 tabs.innerHTML=modes(D).map(([k,l])=>`<a role="tab" href="#${D.id}-${k}" aria-selected="${k===m}">${l}</a>`).join('');
 if(m==='progress')renderProg();if(m==='quiz')renderQSet();if(m==='sort')renderPool();if(m==='blank')BV.querySelectorAll('textarea').forEach(blGrow);if(m==='game'){if(gm.st==='idle')gameIntro();else if(gm.st==='over')lbShow()}}scrollTo(0,0)}
 addEventListener('hashchange',route);
 
-/* ===== Hub ===== */
-function renderHub(){$('v-hub').innerHTML=`<div class="hero"><h1>Recruiting Study Guide</h1><p>Pick a deck, sort each item where it belongs, quiz yourself, drill the ones you miss with flashcards, fill in a blank sheet from memory, play Jeopardy with real-world scenarios, then race the clock in Stamp It. <span class="where"></span></p></div>
-<div class="decks">${DECKS.map(d=>{const p=prog(d.id),m=mastered(d).length,last=p.q[p.q.length-1];return `<div class="card deck"><h3>${esc(d.title)}</h3><p>${esc(d.sub)}</p>
-<div class="spectrum">${d.cats.map(c=>`<span style="--c:${c.c}" title="${esc(c.n)}">${esc(c.l)}</span>`).join('')}</div>
-<div class="kv"><div><b>${m} / ${d.items.length}</b>mastered</div><div><b>${last?Math.round(last.sc/last.n*100)+'%':'—'}</b>last quiz</div><div><b>${weak(d).length}</b>need work</div><div><b>${p.hi?p.hi.toLocaleString():'—'}</b>game high score</div></div>
-<div class="pg" style="--c:var(--ok);margin:0 0 16px;height:6px"><i style="width:${m/d.items.length*100}%"></i></div>
-<div class="btns"><a class="btn" href="#${d.id}-sort">Drag &amp; Drop</a><a class="btn ghost" href="#${d.id}-quiz">Quiz</a><a class="btn ghost" href="#${d.id}-cards">Flashcards</a><a class="btn ghost" href="#${d.id}-blank">Blank Sheet</a>${d.scen?`<a class="btn ghost" href="#${d.id}-scenarios">Scenarios</a><a class="btn ghost" href="#${d.id}-jeopardy">Jeopardy</a>`:''}<a class="btn ghost" href="#${d.id}-game">Game</a><a class="btn ghost" href="#${d.id}-progress">Progress</a></div></div>`}).join('')}
-<div class="card add">More decks are on the way. Each new topic gets its own card here with the same study modes and game.</div></div>`;setWhere()}
+/* ===== Hub: the home page. A hero of six pillar stamps, your progress, then every study mode and game ===== */
+const HUBLAST='studyhub-last';
+const HICO={sort:'<path d="M4 6h7v5H4zM13 13h7v5h-7z"/><path d="M11 8.5h4a3 3 0 0 1 3 3V13"/><path d="m16 11 2 2 2-2"/>',
+quiz:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.3 2.4c-.5.2-.8.6-.8 1.1v.5"/><path d="M12 16.5h.01"/>',
+cards:'<rect x="3" y="7" width="14" height="12" rx="2"/><path d="M7 7V5.5A1.5 1.5 0 0 1 8.5 4h11A1.5 1.5 0 0 1 21 5.5v9a1.5 1.5 0 0 1-1.5 1.5H17"/>',
+blank:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',
+scenarios:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4"/>',
+jeopardy:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14.5h18M9 4v16M15 4v16"/>',
+game:'<path d="M5 4h14v16H5z" stroke-dasharray="2 2"/><circle cx="12" cy="12" r="4"/><path d="M9 12h6"/>',
+progress:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'};
+const hIcon=k=>`<svg class="hico" viewBox="0 0 24 24" aria-hidden="true">${HICO[k]}</svg>`;
+function renderHub(){const d=DECKS[0],p=prog(d.id),N=d.items.length,ms=mastered(d),m=ms.length,wk=weak(d).length,last=p.q[p.q.length-1],pct=Math.round(m/N*100),id=d.id;
+let lastM=null;try{lastM=localStorage.getItem(HUBLAST)}catch(e){}const lm=lastM&&MODES.find(x=>lastM===id+'-'+x[0]);
+const started=Object.keys(p.it).length||p.q.length||p.hi||p.jb||p.bl;
+const next=!started?['sort','Start with Drag & Drop','Sort all 48 benefits into their pillars. It is the fastest way to see the whole picture.']
+:wk?['cards',`Drill the ${wk} you keep missing`,'Flashcards has a Needs work set built from your misses.']
+:m<N?['quiz','Push toward mastery',`${N-m} benefits are not mastered yet. A quick quiz moves them along.`]
+:['jeopardy','You know them all. Now apply them','Jeopardy scenarios test whether you can match a real person to the right benefit.'];
+const study=[['sort','Drag & Drop','Sort each benefit into its pillar by dragging or tapping.',`${N} benefits`],
+['quiz','Quiz','Pick the right pillar and sub-category, with instant feedback.',last?`Last: ${Math.round(last.sc/last.n*100)}%`:'Not taken yet'],
+['cards','Flashcards','Flip through every benefit, or only the ones you miss.',wk?`${wk} need work`:'All 48 + sub-categories'],
+['blank','Blank Sheet','Write every benefit from memory, then check what you left out.',p.bl?`Best: ${p.bl} / ${N}`:'Test your recall'],
+['scenarios','Scenarios','Read what a recruit says and name the benefit that fits best.',`${d.scen?d.scen.length:0} scenarios`]];
+const mini=[200,400,600].map(v=>d.cats.map(()=>`<i>$${v}</i>`).join('')).join('');
+$('v-hub').innerHTML=`<section class="hx">
+<div class="hx-txt"><span class="eyebrow"><i style="background:${d.grad}"></i>Air Force recruiting study guide</span>
+<h1>Know every benefit.<br><em>Explain it like a pro.</em></h1>
+<p class="lead">All ${N} Air Force benefits across the six STAMPS pillars. Learn them with five study modes, then prove it with Jeopardy and Stamp It.</p>
+<div class="hx-cta">${lm?`<a class="btn hbig" href="#${lastM}">Continue: ${esc(lm[1])} <span aria-hidden="true">→</span></a><a class="btn ghost hbig" href="#${id}-jeopardy">Play Jeopardy</a>`
+:`<a class="btn hbig" href="#${id}-sort">Start studying <span aria-hidden="true">→</span></a><a class="btn ghost hbig" href="#${id}-jeopardy">Play Jeopardy</a>`}</div>
+<p class="where"></p></div>
+<div class="hx-art" aria-hidden="true">${d.cats.map((c,i)=>`<div class="hstamp" style="--c:${c.c};--r:${[-6,4,-3,5,-5,3][i]}deg;--d:${i*70}ms"><b>${esc(c.l)}</b><span>${esc(c.n)}</span><small>${c.items.length}</small></div>`).join('')}<div class="hpm">STUDY HUB<br><b>★ STAMPS ★</b><br>USAF</div></div>
+</section>
+<section class="hprog card" aria-label="Your progress">
+<div class="hring" style="--p:${pct}"><div><b>${pct}%</b><span>mastered</span></div></div>
+<div class="hkv"><div><b>${m}<small> / ${N}</small></b>benefits mastered</div><div><b>${last?Math.round(last.sc/last.n*100)+'%':'—'}</b>last quiz</div><div><b>${wk}</b>need work</div><div><b>${p.jb?p.jb.toLocaleString():'—'}</b>best Jeopardy board</div><div><b>${p.hi?p.hi.toLocaleString():'—'}</b>Stamp It high score</div></div>
+<a class="hnext" href="#${id}-${next[0]}"><span class="hnk">Up next</span><b>${next[1]}</b><span>${next[2]}</span><span class="harr" aria-hidden="true">→</span></a>
+</section>
+<div class="hsec"><h2>Play</h2><span>Two games for a room full of people, or just you</span></div>
+<div class="hplay">
+<a class="hgame" href="#${id}-jeopardy" style="--c:#f2b84b"><div class="hgtxt"><span class="hnk">Team game</span><h3>Jeopardy</h3><p>Six pillars, five rows from easy to hardest, 150 real-world scenarios. Teams, a timer, steals, a Daily Double and a final round.</p><span class="hgo">Set up a board →</span></div><div class="hmini" style="--n:${d.cats.length}">${d.cats.map(c=>`<b style="--c:${c.c}">${esc(c.l)}</b>`).join('')}${mini}</div></a>
+<a class="hgame" href="#${id}-game" style="--c:#38d0f0"><div class="hgtxt"><span class="hnk">Arcade</span><h3>Stamp It</h3><p>Benefits fall like postage stamps. Postmark each with its pillar before it lands. It speeds up as you go.</p><span class="hgo">${p.hi?`Beat ${p.hi.toLocaleString()} →`:'Play →'}</span></div><div class="hfall"><div class="hfs" style="--c:${d.cats[3].c}">VA Home Loans<em>M</em></div><div class="hfs hfs2" style="--c:${d.cats[1].c}">Tuition Assistance</div></div></a>
+</div>
+<div class="hsec"><h2>Study</h2><span>Five ways to learn the same ${N} benefits</span></div>
+<div class="hmodes">${study.map(([k,t,x,s])=>`<a class="hmode" href="#${id}-${k}">${hIcon(k)}<h3>${t}</h3><p>${x}</p><span class="hstat">${s}</span></a>`).join('')}
+<a class="hmode" href="#${id}-progress">${hIcon('progress')}<h3>Progress</h3><p>See which benefits you have mastered and which still need work.</p><span class="hstat">${pct}% mastered</span></a></div>
+<div class="hsec"><h2>The six pillars</h2><span>Your mastery in each</span></div>
+<div class="hpil">${d.cats.map(c=>{const n=c.items.length,k=ms.filter(x=>x.k===c.k).length;return `<div class="hp" style="--c:${c.c}"><b>${esc(c.l)}</b><div><h3>${esc(c.n)}</h3><span>${k} of ${n} mastered</span><div class="pg"><i style="width:${k/n*100}%"></i></div></div></div>`}).join('')}</div>
+${DECKS.length>1?`<div class="hsec"><h2>More decks</h2></div><div class="decks">${DECKS.slice(1).map(x=>`<a class="card deck hmode" href="#${x.id}-sort"><h3>${esc(x.title)}</h3><p>${esc(x.sub)}</p></a>`).join('')}</div>`:''}
+<p class="hfoot">More decks are on the way. Each new topic gets the same study modes and games.</p>`;setWhere()}
 
 /* ===== Sort ===== */
 const S=$('v-sort');let pool=[],placed={},wrong=0,sel=null,lastT=null,firstTry=new Set();
