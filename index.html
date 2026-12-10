@@ -1033,10 +1033,15 @@ const jMoney=v=>(v<0?'−$':'$')+Math.abs(v).toLocaleString();
 const jDDMax=t=>Math.max(jz.teams[t].s,1000);
 /* Starts a countdown on o (the open clue, or the final round). No timer when secs is 0 */
 function jStart(o,secs){o.end=secs?Date.now()+secs*1000:0;o.dur=secs*1000;o.up=false}
-function jNew(){const S=D.scen,N=S.length,L=D.lvl,same=jz&&jz.N===N;let used=new Set(same?jz.used:[]),wrap=false;
-const free=(k,t)=>S.map((s,i)=>i).filter(i=>!used.has(i)&&L[i]===t&&jBest(S[i]).k===k);
-if(D.cats.some(c=>JVAL.some((v,t)=>!free(c.k,t).length))){used=new Set();wrap=true}
-const board=D.cats.map(c=>JVAL.map((v,t)=>{const f=free(c.k,t);return f.length?f[Math.floor(Math.random()*f.length)]:null}));board.flat().forEach(i=>i!==null&&used.add(i));
+/* Deals one pillar's column: an unused scenario per row, each with a different answer. A benefit with as many scenarios left as there are boards left has to go on this one, so later boards can avoid repeats too */
+function jCol(k,used){const S=D.scen,L=D.lvl,F=JVAL.map((v,t)=>shuf(S.map((s,i)=>i).filter(i=>!used.has(i)&&L[i]===t&&jBest(S[i]).k===k))),rem=Math.min(...F.map(f=>f.length)),cnt={};
+F.flat().forEach(i=>{const b=S[i].b[0];cnt[b]=(cnt[b]||0)+1});const must=Object.keys(cnt).filter(b=>cnt[b]>=rem);let any=null;
+const go=(t,p,h)=>{if(t===F.length){if(must.every(b=>h.includes(b)))return p;any=any||p;return null}
+for(const i of F[t]){const b=S[i].b[0];if(!h.includes(b)){const x=go(t+1,[...p,i],[...h,b]);if(x)return x}}return null};return go(0,[],[])||any}
+const jDup=b=>b.some(col=>{const a=col.filter(i=>i!==null).map(i=>D.scen[i].b[0]);return new Set(a).size<a.length});
+function jNew(){const S=D.scen,N=S.length,same=jz&&jz.N===N;let used=new Set(same?jz.used:[]),wrap=false;
+let board=D.cats.map(c=>jCol(c.k,used));if(board.some(c=>!c)){used=new Set();wrap=true;board=D.cats.map(c=>jCol(c.k,used)||JVAL.map(()=>null))}
+board.flat().forEach(i=>i!==null&&used.add(i));
 const spots=[];board.forEach((col,c)=>col.forEach((x,r)=>{if(x!==null&&r>0)spots.push(c+'-'+r)}));
 const teams=(jz&&jz.teams||[{n:'You'}]).map(t=>({n:t.n,s:0}));
 jz={N,used:[...used],board,res:{},open:null,shown:false,wrap,num:(same?jz.num||0:0)+1,teams,setup:true,last:null,time:jz&&JTIMES.includes(jz.time)?jz.time:30,neg:!!(jz&&jz.neg),
@@ -1051,7 +1056,9 @@ const ok=v&&v.N===N&&Array.isArray(v.used)&&v.used.every(ix)&&Array.isArray(v.bo
 &&(v.ddw===null||v.ddw&&(v.ddw.t===-1||team(v.ddw.t))&&(v.ddw.w===null||num(v.ddw.w)))&&Array.isArray(v.miss)&&v.miss.every(team)
 &&(v.fin===null||v.fin&&ix(v.fin.i)&&['wager','clue','shown','done'].includes(v.fin.st)&&arr(v.fin.w,x=>x===null||num(x))&&arr(v.fin.ok,x=>x===null||typeof x==='boolean')&&num(v.fin.end));
 if(ok){jz={...v,shown:!!v.shown,setup:!!v.setup,up:!!v.up,neg:!!v.neg,steal:!!v.steal,dur:num(v.dur)?v.dur:v.time*1000,num:+v.num||1,teams:v.teams.map((t,i)=>({n:t.n.slice(0,20)||'Team '+(i+1),s:t.s}))};
-if(jz.fin&&!num(jz.fin.dur))jz.fin.dur=Math.max(jz.time,30)*1000;renderJ()}else{jz=null;jNew()}}
+if(jz.fin&&!num(jz.fin.dur))jz.fin.dur=Math.max(jz.time,30)*1000;
+/* A board saved before answers were kept unique is dealt again, with the same teams */
+if(jDup(jz.board)){const old=new Set(jz.board.flat());jz.used=jz.used.filter(i=>!old.has(i));jz.num--;jNew()}else renderJ()}else{jz=null;jNew()}}
 function jSetTeams(n){const old=jz.teams;jz.teams=Array.from({length:n},(_,i)=>({n:n===1?'You':(old[i]&&old[i].n!=='You'?old[i].n:'Team '+(i+1)),s:0}));jStore();renderJ()}
 const jTimer=o=>o.end?'<div class="jtimer"><div class="jbar"><i id="jbar"></i></div><b id="jsec"></b></div>':'';
 const jAnswer=(s,it,bc)=>`<div class="sans" role="status"><div class="qn">What is…</div><div class="term">${esc(s.b[0])}?</div>${whereTag(bc,it.s)}<p class="def">${esc(s.b[1])}</p></div><div class="snear"><b>Close, but not the best</b>${s.n.map(([t,y])=>`<p><b>${esc(t)}:</b> ${esc(y)}</p>`).join('')}</div>`;
@@ -1147,9 +1154,9 @@ if(t>=0)d[t]+=v;if(jz.neg){jz.miss.forEach(m=>d[m]-=v);if(jSolo()&&t===-1)d[0]-=
 function jGradeDD(ok){const dd=jz&&jz.ddw;if(!jz.open||!jz.shown||!dd||dd.w===null)return;const d=jz.teams.map(()=>0);d[dd.t]=ok?dd.w:-dd.w;jDone(ok?dd.t:-1,d)}
 function jUndo(){const l=jz&&jz.last;if(!l||!(l.k in jz.res)||jz.open||jz.fin)return;l.d.forEach((x,i)=>jz.teams[i].s-=x);delete jz.res[l.k];jz.last=null;jStore();renderJ();const f=JV.querySelector(`button.jt[data-k="${l.k}"]`);f&&f.focus({preventScroll:true})}
 function jBestSave(){if(!jSolo())return;const p=prog(D.id);if(jz.teams[0].s>(p.jb||0)){p.jb=jz.teams[0].s;save(D.id)}}
-/* Final round: a hard scenario that isn't on this board, fresh if any are left */
-function jFinStart(){if(!jz||jLeft()||jz.fin)return;const S=D.scen,L=D.lvl,on=new Set(jz.board.flat()),used=new Set(jz.used),pool=S.map((s,i)=>i).filter(i=>!on.has(i));
-const pick=[pool.filter(i=>L[i]>=3&&!used.has(i)),pool.filter(i=>L[i]===4),pool].find(a=>a.length);
+/* Final round: a hard scenario whose answer isn't on this board, fresh if any are left */
+function jFinStart(){if(!jz||jLeft()||jz.fin)return;const S=D.scen,L=D.lvl,on=new Set(jz.board.flat()),used=new Set(jz.used),had=new Set([...on].filter(i=>i!==null).map(i=>S[i].b[0])),pool=S.map((s,i)=>i).filter(i=>!on.has(i)),fresh=pool.filter(i=>!had.has(S[i].b[0]));
+const pick=[fresh.filter(i=>L[i]>=3&&!used.has(i)),fresh.filter(i=>L[i]>=3),pool.filter(i=>L[i]>=3&&!used.has(i)),pool.filter(i=>L[i]===4),pool].find(a=>a.length);
 jz.fin={i:pick[Math.floor(Math.random()*pick.length)],st:'wager',w:jz.teams.map(t=>t.s>0?null:0),ok:jz.teams.map(()=>null),end:0,dur:0,up:false};jStore();renderJ();scrollTo(0,0);const e=JV.querySelector('input');e&&e.focus({preventScroll:true})}
 function jFinLock(){const F=jz.fin,bad=jz.teams.findIndex((t,i)=>{const w=F.w[i];return t.s>0&&!(Number.isFinite(w)&&w>=0&&w<=t.s)});
 if(bad>=0){$('jferr').textContent=(jSolo()?'Enter a bet':'Enter a bet for '+jz.teams[bad].n)+' from 0 to '+jz.teams[bad].s.toLocaleString()+'.';const e=$('jfw'+bad);e&&e.focus();return}
