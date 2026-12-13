@@ -220,6 +220,10 @@ background:radial-gradient(420px 240px at 100% 0,color-mix(in srgb,var(--c) 18%,
 .ghero h1{font-size:clamp(38px,6.5vw,68px);line-height:1.02;letter-spacing:-.02em;margin:14px 0 16px}
 .ghero h1 em{font-style:normal;background:linear-gradient(90deg,#8b9cff,#b38bff 30%,#f472b6 60%,#f2b84b);-webkit-background-clip:text;background-clip:text;color:transparent}
 .ghero .lead{margin:0}
+.afsc{display:flex;width:fit-content;align-items:center;gap:10px;margin:16px 0 0;padding:6px 14px 6px 6px;border-radius:999px;border:1px solid color-mix(in srgb,var(--hi) 40%,var(--line));background:color-mix(in srgb,var(--hi) 8%,var(--card))}
+.afsc span{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.afsc span:first-child{background:var(--hi);color:var(--bg);padding:4px 9px;border-radius:999px;letter-spacing:.08em}
+.afsc b{font-size:20px;font-weight:800;letter-spacing:.06em;font-variant-numeric:tabular-nums}
 .gguides{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:18px;margin-top:28px}
 .gcard{position:relative;overflow:hidden;padding:26px;border-radius:20px;border:1px solid var(--line);background:radial-gradient(520px 260px at 100% 0,color-mix(in srgb,var(--c) 16%,transparent),transparent 70%),var(--card);display:flex;flex-direction:column;gap:14px}
 .gcard:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--g)}
@@ -4300,6 +4304,7 @@ return `<article class="gcard" style="--g:${d.grad};--c:${d.cats[0].c}"><span cl
 <div class="hx-cta"><a class="btn hbig" href="#${d.id}">Open ${esc(d.short||d.title)} <span aria-hidden="true">→</span></a>${lmd?`<a class="btn ghost hbig" href="#${lm}">Continue: ${esc(lmd[1])}</a>`:''}</div></article>`};
 const S=DECKS.find(d=>d.id==='stamps'),B=DECKS.find(d=>d.wb),I=DECKS.find(d=>d.im),jump=[[S,'jeopardy','Jeopardy','STAMPS team game with real-world scenarios'],[S,'scenarios','Scenarios','Name the benefit a recruit needs'],[B,'notes','Workbook Notes','Read and search every unit'],[B,'facts','Fact Quiz',`${B.wb.facts.length} questions from the workbook`],[I,'match','IMPACT Match','Match each step to its definition'],[I,'steps','The six steps','Each IMPACT step’s purpose and principles']];
 $('v-hub').innerHTML=`<section class="ghero"><span class="eyebrow"><i style="background:linear-gradient(90deg,${[...S.cats,...B.cats].map(c=>c.c).join(',')})"></i>Air Force recruiting study guides</span>
+<div class="afsc"><span>AFSC</span><b>8R000</b><span>Air Force Recruiter</span></div>
 <h1>Study Hub.<br><em>Pick a guide.</em></h1>
 <p class="lead">${['One','One','Two','Three','Four','Five'][DECKS.length]||DECKS.length} study guides, each with its own home page, flashcards, quizzes and games. Progress saves separately for each one.</p></section>
 <div class="gguides">${guide(S,'Study guide 1','All 48 Air Force benefits across the six STAMPS pillars. Learn them, then match real recruits to the right benefit.',`<div><b>${S.scen?S.scen.length:0}</b>scenarios</div>`)}
