@@ -375,6 +375,27 @@ span.ochip{cursor:default}
 .btig strong{display:block;color:var(--c);font-size:15px;letter-spacing:.04em;text-transform:uppercase;filter:brightness(1.25)}
 .bti:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
 @media(max-width:760px){.btig{grid-template-columns:1fr}}
+/* MUST KNOW: five characteristics + BTI page */
+.hql{display:block;text-decoration:none;color:inherit;border:1px solid color-mix(in srgb,#e0393e 45%,var(--line))}
+.hql h3{margin:0 0 14px;font-size:22px}
+.hqlg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.hqlg li{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:12px;background:var(--card2);border:1px solid var(--line)}
+.hqlg li>b{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#e0393e;color:#fff;font-size:17px;font-weight:900}
+.hqlg strong{display:block;font-size:17px;color:var(--text);margin-bottom:2px}
+.hqlg div{font-size:14px;line-height:1.4;color:var(--muted)}
+.hqlg small{display:block;margin-top:6px;font-size:12.5px;color:var(--muted);opacity:.85;font-style:italic}
+.hqlf{margin:14px 0 0;font-weight:700;font-size:15px}
+.hqlf em{color:#ff6b6f;font-style:normal}
+.btilink{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:12px;text-decoration:none;color:inherit}
+.btilink .mustk{margin:0}
+.btilink b{font-size:17px}
+.btilink span:last-child{color:var(--muted)}
+.btilink:focus-visible,.hql:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
+.btipage{margin-bottom:16px}
+.btipage h2{margin:0 0 16px;font-size:24px;color:var(--text)}
+.btimem{margin:16px 0 0;font-size:15px;font-weight:700}
+.wsb.btib{width:auto;padding:0 12px;font-size:14px}
+@media(max-width:900px){.hqlg{grid-template-columns:1fr}.hqlg li{flex-direction:row;align-items:flex-start}}
 </style></head><body><main id="main">
 <header><a class="brand" href="#home">Study Hub</a><nav class="dsw" id="dsw" aria-label="Study guides"><a href="#stamps" data-d="stamps">STAMPS</a><a href="#workbook" data-d="workbook"><span class="dl">Recruiter </span>Workbook</a><a href="#impact" data-d="impact">IMPACT</a></nav><span class="crumb" id="crumb"></span><nav class="tabs" id="tabs" role="tablist" hidden></nav></header>
 <section id="v-hub"></section>
@@ -385,7 +406,7 @@ span.ochip{cursor:default}
 <section id="v-scenarios" hidden></section>
 <section id="v-jeopardy" hidden></section>
 <section id="v-game" hidden></section>
-<section id="v-steps" hidden></section><section id="v-guide" hidden></section><section id="v-match" hidden></section><section id="v-notes" hidden></section><section id="v-facts" hidden></section><section id="v-progress" hidden></section>
+<section id="v-steps" hidden></section><section id="v-guide" hidden></section><section id="v-bti" hidden></section><section id="v-match" hidden></section><section id="v-notes" hidden></section><section id="v-facts" hidden></section><section id="v-progress" hidden></section>
 </main>
 <script>
 {
@@ -3789,10 +3810,9 @@ T:[['Ask as a question or a statement','“When do you want to get started?” o
 IM.steps.forEach(s=>(IM.tools[s.k]||[]).forEach(t=>s.pts.push([t[0],t[1],2])));
 IM.guide=[
 {k:'F',n:'Fundamentals',sec:[
-['MUST KNOW: The Brooks Talent Index measures',['The HOW: Behaviors|How a person approaches problems, people, pace and procedure.','The WHY: Motivators|Why a person will do something.','The WILL: Personal skills|Whether a person will do something, based on mental clarity and focus.'],1],
+['MUST KNOW: Five characteristics of a high-quality lead',['1. Need|They have a need and are aware of it. Ask: what is the trigger event?','2. Ability and authority|They are legitimately able and allowed to qualify. Ask: can you reach the decision makers?','3. Urgency|They feel urgency about the decision. Ask: is there a set time frame?','4. Trust|They trust you and the Air Force. Ask: do you have credibility with them?','5. Will listen|They will listen to you. Ask: can you get in the door?','The more of the five a lead has, the higher the quality. Most recruiters fail because they settle for #5 alone.'],1],
 ['Trust and value',['Trust|The lead believes you are credible, dependable, and put their best interest ahead of your own.','Value|Built on trust. The lead sees how much you matter to the process and looks to you as the expert.','To raise trust|Know your field. Back your words with dependable actions. Keep the lead’s information private. Put the lead first.']],
 ['Quality leads','The goal is to be in front of high-quality leads when they are ready to commit, not when you need a commitment.'],
-['Five characteristics of a high-quality lead',['1. Need|They have a need and are aware of it. Ask: what is the trigger event?','2. Ability and authority|They are legitimately able and allowed to qualify. Ask: can you reach the decision makers?','3. Urgency|They feel urgency about the decision. Ask: is there a set time frame?','4. Trust|They trust you and the Air Force. Ask: do you have credibility with them?','5. Will listen|They will listen to you. Ask: can you get in the door?','The more of the five a lead has, the higher the quality. Most recruiters fail because they settle for #5 alone.']],
 ['The IMPACT system',['Niche|People interested in the Air Force.','Segments|High school students, high school grads, student athletes, college and trade school students, prior service.','The wall|Apathy and resistance stand between the lead and the recruiter.']],
 ['Breaking down the wall',['Who resists|Leads, influencers, schools and colleges, recruiters, spouses and significant others.','Resistant toward|Recruiters, the military, the Air Force, or you.','Why|False perceptions of the Air Force, or past experiences.','How to respond|Position yourself well, build trust and rapport, and don’t be afraid to walk away.']],
 ['The six steps, workbook version',['Investigate|Use positioning, prospecting and pre-call planning to find and attract leads who need and want the Air Force.','Meet|Engage high-quality leads, develop rapport and build trust.','Probe|Ask the right questions to find the right solution.','Apply|Recommend a solution that addresses the lead’s needs and wants.','Convince|Offer proof for your claims so the lead believes and accepts them.','Tie-It-Up|Ask for the commitment, negotiate, then finalize and reinforce it.']],
@@ -3901,11 +3921,15 @@ IM.quiz=[
 ['Which is the statement form of asking for the commitment?','“My recommendation is that we go ahead and get started.”',['“When do you want to get started?”','“Does that resolve your concern?”','“May I ask you a few questions?”'],'You can ask as a question or a statement.'],
 ['After the lead commits, the first thing to do is:','Congratulate them and reinforce the value that matters to them',['Move straight to the next lead','Review every objection again','Ask for a written endorsement right away'],'Then assure satisfaction and give service beyond expectations.'],
 ['In the threes of IMPACT, IMP is about ___ and ACT is about ___.','Understanding; persuading',['Investigating; acting','Meeting; closing','Persuading; understanding'],'Investigate, Meet and Probe understand the lead. Apply, Convince and Tie-It-Up persuade.'],
-['MUST KNOW: The Brooks Talent Index measures which three things?','Behaviors, motivators and personal skills',['Needs, wants and urgency','Trust, value and credibility','Positioning, prospecting and planning'],'The HOW is behaviors, the WHY is motivators, the WILL is personal skills.'],
-['MUST KNOW: In the Brooks Talent Index, “the HOW” is:','Behaviors: how a person approaches problems, people, pace and procedure',['Motivators: why a person will do something','Personal skills: whether a person will do something','Prospecting: how a recruiter finds leads'],'Behaviors are the HOW.'],
-['MUST KNOW: In the Brooks Talent Index, “the WHY” is:','Motivators: why a person will do something',['Behaviors: how a person approaches problems, people, pace and procedure','Personal skills: whether a person will do something','Wants: what a lead hopes to get'],'Motivators are the WHY.'],
-['MUST KNOW: In the Brooks Talent Index, “the WILL” is:','Personal skills: whether a person will do something, based on mental clarity and focus',['Motivators: why a person will do something','Behaviors: how a person approaches problems, people, pace and procedure','Urgency: how soon a lead must decide'],'Personal skills are the WILL.'],
-['Behaviors (the HOW) cover how a person approaches which four things?','Problems, people, pace and procedure',['Planning, prospecting, pace and proof','People, price, product and place','Problems, priorities, pay and promotion'],'These four map to D (problems), I (people), S (pace) and C (procedure).'],
+['MUST KNOW: Characteristic #1 of a high-quality lead is:','They have a need and are aware of it',['They already have a college plan','They like their recruiter','They have a high ASVAB score'],'#1 Need: they have a need and know it. Ask: what is the trigger event?'],
+['MUST KNOW: Characteristic #2 of a high-quality lead is:','They have the legitimate ability and authority to qualify',['They have a parent in the military','They live close to the office','They answered your first call'],'#2 Ability and authority. Ask: can you reach the decision makers?'],
+['MUST KNOW: Characteristic #3 of a high-quality lead is:','They feel a sense of urgency about the decision',['They want the biggest bonus','They have talked to every branch','They have finished high school'],'#3 Urgency. Ask: is there a set time frame?'],
+['MUST KNOW: Characteristic #4 of a high-quality lead is:','They trust you and the Air Force',['They trust the Army recruiter','They have read the website','They know a current Airman'],'#4 Trust. Ask: do you have credibility with them?'],
+['MUST KNOW: Characteristic #5 of a high-quality lead is:','They will listen to you',['They will sign on the first visit','They will bring a friend','They will take the ASVAB this week'],'#5 Will listen. Ask: can you get in the door? Most recruiters fail by settling for #5 alone.'],
+['MUST KNOW: “Is there a set time frame?” checks which characteristic?','Urgency',['Need','Trust','Will listen'],'Urgency is about the timeline for the decision.'],
+['MUST KNOW: “Can you get in the door?” checks which characteristic?','Will listen',['Ability and authority','Need','Urgency'],'Will listen is #5. Getting in the door alone isn’t enough.'],
+['MUST KNOW: “Can you reach the decision makers?” checks which characteristic?','Ability and authority',['Trust','Urgency','Need'],'#2: do they have the legitimate ability and authority to qualify?'],
+['MUST KNOW: The more of the five characteristics a lead has…','The higher the quality of the lead',['The longer the sale will take','The less you need to probe','The more objections they will raise'],'Aim for leads with all five.'],
 ['Which is one of the three IMPACT rules?','Don’t leave a step until you’ve completed it',['Finish in one meeting','Skip steps for warm leads','Let the lead set the pace for every step'],'Also: don’t skip a step, and stay in the same step as your lead.']];
 DECKS[0].short='STAMPS';
 DECKS.push({id:'impact',title:'IMPACT Sales Model',short:'IMPACT',sub:'The six steps of the recruiter sales process, from Investigate to Tie-It-Up.',blurb:'The six steps, the workbook, IMPACT Match, flashcards and Stamp It.',im:IM,
@@ -3948,7 +3972,7 @@ if(view==='hub')renderHome();else if(view==='home'){if(D.wb)wbHome();else if(D.i
 /* ===== Routing: #home, #<deck>-sort, #<deck>-quiz, #<deck>-cards, #<deck>-game, #<deck>-progress ===== */
 const MODES=[['sort','Drag & Drop'],['quiz','Quiz'],['cards','Flashcards'],['blank','Blank Sheet'],['scenarios','Scenarios'],['jeopardy','Jeopardy'],['game','Game'],['progress','Progress']];
 /* The workbook has its own home page, Notes and a Fact Quiz in place of Scenarios and Jeopardy */
-const IMMODES=[['steps','Steps'],['guide','Workbook'],['match','Match'],['cards','Flashcards'],['quiz','Quiz'],['sort','Drag & Drop'],['blank','Blank Sheet'],['game','Game'],['progress','Progress']];
+const IMMODES=[['steps','Steps'],['guide','Workbook'],['bti','Talent Index'],['match','Match'],['cards','Flashcards'],['quiz','Quiz'],['sort','Drag & Drop'],['blank','Blank Sheet'],['game','Game'],['progress','Progress']];
 const WBMODES=[['notes','Notes'],['facts','Fact Quiz'],['cards','Flashcards'],['quiz','Unit Quiz'],['sort','Drag & Drop'],['blank','Blank Sheet'],['game','Game'],['progress','Progress']];
 const modes=d=>d.wb?WBMODES:d.im?IMMODES:MODES.filter(m=>(m[0]!=='scenarios'&&m[0]!=='jeopardy')||d.scen);
 /* Words for each study guide: pillar and benefit for STAMPS, unit and topic for the workbook */
@@ -3957,13 +3981,13 @@ let D=null,view='hub',stDeck=null;
 function route(){const h=decodeURIComponent(location.hash.slice(1));const i=h.lastIndexOf('-');let id=h,m=null;if(i>0){id=h.slice(0,i);m=h.slice(i+1)}
 const d=DECKS.find(x=>x.id===id);if(d&&!m)m='home';if(!d||!(modes(d).some(x=>x[0]===m)||m==='home')){show('hub');return}
 D=d;if(stDeck!==d){stDeck=d;sortStart();startQuiz(d.every,'All');startCards('all');blankStart();scenStart();jeoStart();gameReset();factsStart();matchStart()}show(m)}
-function show(m){if(m!=='game')gamePause();view=m;const vv=m==='home'?'hub':m;['hub','sort','quiz','cards','blank','scenarios','jeopardy','game','progress','notes','facts','steps','match','guide'].forEach(v=>$('v-'+v).hidden=v!==vv);deckSw(m==='hub'?'':D.id);
+function show(m){if(m!=='game')gamePause();view=m;const vv=m==='home'?'hub':m;['hub','sort','quiz','cards','blank','scenarios','jeopardy','game','progress','notes','facts','steps','match','guide','bti'].forEach(v=>$('v-'+v).hidden=v!==vv);deckSw(m==='hub'?'':D.id);
 $('main').className=(m==='quiz'||m==='cards'||m==='scenarios'||m==='game'||m==='facts'||m==='match')?'narrow':'';const tabs=$('tabs');
 if(m==='hub'){tabs.hidden=true;$('crumb').textContent='';renderHome();document.title='Study Hub'}
 else{tabs.hidden=false;$('crumb').textContent='/ '+D.title;if(m!=='progress'&&m!=='home')try{localStorage.setItem(D.id==='stamps'?HUBLAST:HUBLAST+'-'+D.id,D.id+'-'+m)}catch(e){}document.title=D.title+' · Study Hub';
 document.documentElement.style.setProperty('--grad',D.grad);
 tabs.innerHTML=modes(D).map(([k,l])=>`<a role="tab" href="#${D.id}-${k}" aria-selected="${k===m}">${l}</a>`).join('');
-if(m==='progress')renderProg();if(m==='home'){if(D.wb)wbHome();else if(D.im)imHome();else renderHub()}if(m==='steps')renderSteps();if(m==='guide')renderGuide();if(m==='match')renderMatch();if(m==='notes')renderNotes();if(m==='facts')renderFacts();if(m==='quiz')renderQSet();if(m==='sort')renderPool();if(m==='blank')BV.querySelectorAll('textarea').forEach(blGrow);if(m==='game'){if(gm.st==='idle')gameIntro();else if(gm.st==='over')lbShow()}}scrollTo(0,0)}
+if(m==='progress')renderProg();if(m==='home'){if(D.wb)wbHome();else if(D.im)imHome();else renderHub()}if(m==='steps')renderSteps();if(m==='guide')renderGuide();if(m==='bti')renderBti();if(m==='match')renderMatch();if(m==='notes')renderNotes();if(m==='facts')renderFacts();if(m==='quiz')renderQSet();if(m==='sort')renderPool();if(m==='blank')BV.querySelectorAll('textarea').forEach(blGrow);if(m==='game'){if(gm.st==='idle')gameIntro();else if(gm.st==='over')lbShow()}}scrollTo(0,0)}
 addEventListener('hashchange',route);
 
 /* ===== Hub: the home page. A hero of six pillar stamps, your progress, then every study mode and game ===== */
@@ -3977,6 +4001,7 @@ jeopardy:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14
 game:'<path d="M5 4h14v16H5z" stroke-dasharray="2 2"/><circle cx="12" cy="12" r="4"/><path d="M9 12h6"/>',
 progress:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
 notes:'<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/>',
+bti:'<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8-4.3-4.1 5.9-.9z"/>',
 guide:'<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/>',
 steps:'<path d="M3 18h4v-4h4v-4h4V6h6"/><path d="M3 18v2M21 6V4"/>',
 match:'<circle cx="6" cy="7" r="2.5"/><circle cx="6" cy="17" r="2.5"/><path d="M14 4.5h6v5h-6zM14 14.5h6v5h-6zM8.5 7c3 0 3 10 5.5 10M8.5 17c3 0 3-10 5.5-10"/>',
@@ -4462,7 +4487,7 @@ return `<article class="gcard" style="--g:${d.grad};--c:${d.cats[0].c}"><span cl
 <div class="gnums"><div><b>${N}</b>${WD(d).is}</div><div><b>${d.cats.length}</b>${WD(d).cs}</div>${extra}<div><b>${pct}%</b>mastered</div></div>
 <div class="pg gpg"><i style="width:${pct}%"></i></div>
 <div class="hx-cta"><a class="btn hbig" href="#${d.id}">Open ${esc(d.short||d.title)} <span aria-hidden="true">→</span></a>${lmd?`<a class="btn ghost hbig" href="#${lm}">Continue: ${esc(lmd[1])}</a>`:''}</div></article>`};
-const S=DECKS.find(d=>d.id==='stamps'),B=DECKS.find(d=>d.wb),I=DECKS.find(d=>d.im),jump=[[S,'jeopardy','Jeopardy','STAMPS team game with real-world scenarios'],[S,'scenarios','Scenarios','Name the benefit a recruit needs'],[B,'notes','Workbook Notes','Read and search every unit'],[B,'facts','Fact Quiz',`${B.wb.facts.length} questions from the workbook`],[I,'match','IMPACT Match','Match each step to its definition'],[I,'steps','The six steps','Each IMPACT step’s purpose and principles']];
+const S=DECKS.find(d=>d.id==='stamps'),B=DECKS.find(d=>d.wb),I=DECKS.find(d=>d.im),jump=[[S,'jeopardy','Jeopardy','STAMPS team game with real-world scenarios'],[S,'scenarios','Scenarios','Name the benefit a recruit needs'],[B,'notes','Workbook Notes','Read and search every unit'],[B,'facts','Fact Quiz',`${B.wb.facts.length} questions from the workbook`],[I,'match','IMPACT Match','Match each step to its definition'],[I,'steps','The six steps','Each IMPACT step’s purpose and principles'],[I,'bti','Talent Index','Must know: the HOW, the WHY and the WILL']];
 $('v-hub').innerHTML=`<section class="ghero"><span class="eyebrow"><i style="background:linear-gradient(90deg,${[...S.cats,...B.cats].map(c=>c.c).join(',')})"></i>Air Force recruiting study guides</span>
 <div class="afsc"><span>AFSC</span><b>8R000</b><span>Air Force Recruiter</span></div>
 <h1>Study Hub.<br><em>Pick a guide.</em></h1>
@@ -4615,11 +4640,9 @@ $('v-hub').innerHTML=`<section class="hx">
 <div class="hkv"><div><b>${m}<small> / ${N}</small></b>key points mastered</div><div><b>${a.ws?a.ws+'<small> / 6</small>':'—'}</b>best worksheet</div><div><b>${a.sit?a.sit+'<small> / '+S+'</small>':'—'}</b>best Which step?</div><div><b>${a.wq?a.wq+'<small> / '+IM.quiz.length+'</small>':'—'}</b>best workbook quiz</div><div><b>${wk}</b>need work</div><div><b>${p.hi?p.hi.toLocaleString():'—'}</b>Stamp It high score</div></div>
 <a class="hnext" href="#${id}-${next[0]}"><span class="hnk">Up next</span><b>${next[1]}</b><span>${next[2]}</span><span class="harr" aria-hidden="true">→</span></a>
 </section>
-<div class="hsec"><h2>Must know</h2><span>The Brooks Talent Index</span></div>
-<a class="card bti" href="#${id}-guide" onclick="gMod='F'"><span class="mustk">Must know</span><h3>The Brooks Talent Index measures:</h3><div class="btig">
-<div style="--c:#e0393e"><b>THE<br>HOW</b><span><strong>Behaviors</strong>How a person approaches problems, people, pace and procedure</span></div>
-<div style="--c:#4caf3e"><b>THE<br>WHY</b><span><strong>Motivators</strong>Why a person will do something</span></div>
-<div style="--c:#2f6fe0"><b>THE<br>WILL</b><span><strong>Personal skills</strong>Whether a person will do something, based on mental clarity and focus</span></div></div></a>
+<div class="hsec"><h2>Must know</h2><span>Five characteristics of a high-quality lead</span></div>
+<a class="card hql" href="#${id}-guide" onclick="gMod='F'"><span class="mustk">Must know</span><h3>The 5 characteristics of a high-quality lead</h3><ol class="hqlg">${IM.hql.map(([w,t,q],i)=>`<li><b>${i+1}</b><div><strong>${esc(w)}</strong>${esc(t)}<small>Ask: ${esc(q)}</small></div></li>`).join('')}</ol><p class="hqlf">The more of the five a lead has, the higher the quality. <em>Most recruiters fail because they settle for #5 alone.</em></p></a>
+<a class="card btilink" href="#${id}-bti"><span class="mustk">Must know</span><b>Brooks Talent Index</b><span>The HOW, the WHY and the WILL, on its own page →</span></a>
 <div class="hsec"><h2>Play</h2><span>Test yourself, or race the clock</span></div>
 <div class="hplay">
 <a class="hgame" href="#${id}-match" style="--c:#f2b84b"><div class="hgtxt"><span class="hnk">Four rounds</span><h3>IMPACT Match</h3><p>Match each definition to its step like the worksheet, put the steps in order, name the step in ${S} situations, then take the ${IM.quiz.length}-question workbook quiz.</p><span class="hgo">${a.ws?`Best worksheet: ${a.ws} / 6 →`:'Start matching →'}</span></div><div class="hmini" style="--n:6">${d.cats.map(c=>`<b style="--c:${c.c}">${esc(c.l)}</b>`).join('')}${d.cats.map((c,i)=>`<i>${i+1}</i>`).join('')}</div></a>
@@ -4713,13 +4736,29 @@ MV.innerHTML=mHead('Workbook quiz')+`<div class="card"><div class="qn">Workbook 
 ${mt.missed.length?`<ul class="miss">${mt.missed.map(i=>`<li>${esc(IM.quiz[i][0])}<small>Answer: ${esc(IM.quiz[i][1])}</small></li>`).join('')}</ul>`:''}</div>`;mBack();
 const r=$('wretry');if(r)r.onclick=()=>{mt={r:'wq',q:shuf(mt.missed.slice()),n:0,sc:0,you:null,opts:null,missed:[]};mWq();scrollTo(0,0)};$('wall').onclick=()=>mGo('wq');return}
 const [q,ans,wr,ex]=IM.quiz[mt.q[mt.n]];if(!mt.opts)mt.opts=shuf([ans,...wr]);const a=mt.you!==null,ok=a&&mt.opts[mt.you]===ans;
-MV.innerHTML=mHead('Workbook quiz')+`<div class="bar"><i style="width:${(mt.n+(a?1:0))/N*100}%"></i></div><div class="card"><div class="qn">Question ${mt.n+1} of ${N} · Score ${mt.sc}</div><p class="q">${esc(q)}</p>
+MV.innerHTML=mHead('Workbook quiz')+`<div class="bar"><i style="width:${(mt.n+(a?1:0))/N*100}%"></i></div><div class="card"><div class="qn">Question ${mt.n+1} of ${N} · Score ${mt.sc}</div>${q.startsWith('MUST KNOW: ')?'<span class="mustk">Must know</span>':''}<p class="q">${esc(q.replace(/^MUST KNOW: /,''))}</p>
 <div class="opts wqopts">${mt.opts.map((o,j)=>`<button class="opt${a?(o===ans?' correct':j===mt.you?' wrong':' dim'):''}" data-j="${j}"${a?' disabled':''}><span class="ltr">${'ABCD'[j]}</span>${esc(o)}</button>`).join('')}</div>
 ${a?`<div class="fb ${ok?'ok':'bad'}" role="status">${ok?'Correct.':'Not quite. The answer is: '+esc(ans)}</div><p class="fxe">${esc(ex)}</p>`:''}
 <div class="row"><span class="hint mouse">Press 1–4 to answer, Enter for next</span><span></span><button class="btn" id="wnext"${a?'':' disabled'}>${mt.n+1<N?'Next question':'See results'}</button></div></div>`;
 mBack();MV.querySelectorAll('.wqopts .opt').forEach(b=>b.onclick=()=>wqPick(+b.dataset.j));$('wnext').onclick=wqNext;if(a)$('wnext').focus({preventScroll:true})}
 function wqPick(j){if(mt.r!=='wq'||mt.you!==null||mt.n>=mt.q.length||!mt.opts)return;mt.you=j;const ok=mt.opts[j]===IM.quiz[mt.q[mt.n]][1];if(ok)mt.sc++;else mt.missed.push(mt.q[mt.n]);buzz(ok?15:[40,60,40]);mWq()}
 function wqNext(){if(mt.r!=='wq'||mt.you===null)return;mt.n++;mt.you=null;mt.opts=null;mWq();scrollTo(0,0)}
+
+/* ===== MUST KNOW: Brooks Talent Index page, and the five characteristics of a high-quality lead ===== */
+IM.hql=[['Need','They have a need and are aware of it.','What is the trigger event? Do they recognize the need?'],['Ability & authority','They have the legitimate ability and authority to qualify.','Can you reach the decision makers?'],['Urgency','They feel a sense of urgency about the decision.','Is there a set time frame?'],['Trust','They trust you and the Air Force.','Do you have credibility with them?'],['Will listen','They will listen to you.','Can you get in the door?']];
+IM.bti={tiles:[['HOW','Behaviors','How a person approaches problems, people, pace and procedure','#e0393e'],['WHY','Motivators','Why a person will do something','#4caf3e'],['WILL','Personal skills','Whether a person will do something, based on mental clarity and focus','#2f6fe0']],
+check:[['Behaviors','HOW'],['Motivators','WHY'],['Personal skills','WILL'],['How a person approaches problems, people, pace and procedure','HOW'],['Why a person will do something','WHY'],['Whether a person will do something, based on mental clarity and focus','WILL'],['Mental clarity and focus','WILL'],['Problems, people, pace and procedure','HOW']]};
+const BTV=$('v-bti');let btq=null;
+function renderBti(){if(!D.im)return;const B=IM.bti;if(!btq)btq={order:shuf(B.check.map((x,i)=>i)),ans:{}};
+const done=Object.keys(btq.ans).length,sc=btq.order.filter(i=>btq.ans[i]===B.check[i][1]).length,col=k=>B.tiles.find(t=>t[0]===k)[3];
+BTV.innerHTML=`<div class="card bti btipage"><span class="mustk">Must know</span><h2>The Brooks Talent Index measures:</h2><div class="btig">${B.tiles.map(([k,n,d,c])=>`<div style="--c:${c}"><b>THE<br>${k}</b><span><strong>${n}</strong>${d}</span></div>`).join('')}</div>
+<p class="btimem"><b>Memory hook:</b> <span style="color:#ff6b6f">HOW = Behaviors</span> · <span style="color:#6fd35f">WHY = Motivators</span> · <span style="color:#6f9dff">WILL = Personal skills</span></p></div>
+<div class="card"><div class="qn">Quick check · ${done} of ${B.check.length} answered${done?` · ${sc} right`:''}</div><h2 class="fxh">Is it the HOW, the WHY or the WILL?</h2>
+${btq.order.map(i=>{const [t,k]=B.check[i],a=btq.ans[i];return `<div class="wsrow${a?(a===k?' ok':' no'):''}"><p>${esc(t)}</p><div class="wsbtns">${B.tiles.map(([kk,n,d,c])=>`<button class="wsb btib" data-i="${i}" data-k="${kk}" style="--c:${c}" aria-pressed="${a===kk}"${a?' disabled':''}>THE ${kk}</button>`).join('')}</div>${a&&a!==k?`<div class="wsans">It’s THE ${k}: ${esc(B.tiles.find(x=>x[0]===k)[1])}.</div>`:''}</div>`}).join('')}
+${done===B.check.length?`<div class="fb ${sc===B.check.length?'ok':'bad'}" role="status">${sc} of ${B.check.length} right.${sc===B.check.length?' You know it cold.':''}</div>`:''}
+<div class="row"><span></span><button class="btn ghost" id="btreset">Shuffle and start over</button></div></div>`;
+BTV.querySelectorAll('.btib').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(btq.ans[i])return;btq.ans[i]=b.dataset.k;buzz(b.dataset.k===B.check[i][1]?15:[40,60,40]);const y=scrollY;renderBti();scrollTo(0,y)});
+$('btreset').onclick=()=>{btq=null;renderBti();scrollTo(0,0)}}
 
 /* ===== Carry-over: the old address sends saved progress in the link. Only fills in what this browser lacks, and every value is checked ===== */
 (()=>{const m=location.hash.match(/^#carry=([\w-]+)(?:&to=([a-z0-9-]*))?$/);if(!m)return;
