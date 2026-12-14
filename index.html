@@ -346,6 +346,23 @@ span.ochip{cursor:default}
 .ochip:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
 .opts.imopts{grid-template-columns:1fr 1fr}
 @media(max-width:600px){.dsw .dl{display:none}}
+/* IMPACT workbook notes */
+.gtabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px}
+.gtabs button{all:unset;cursor:pointer;display:flex;align-items:center;gap:7px;min-height:36px;padding:4px 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--c) 35%,var(--line));background:var(--card);font-weight:700;font-size:14px;color:var(--muted)}
+.gtabs button b{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:var(--bg);font-size:12px;margin-left:-6px}
+.gtabs button[aria-selected=true]{background:color-mix(in srgb,var(--c) 18%,var(--card));color:var(--text);border-color:var(--c)}
+.gtabs button:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
+.gmh{margin:0 0 14px;font-size:30px;line-height:1.1}
+.gmh .hnk{display:block;color:var(--c);margin-bottom:4px}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:14px;align-items:start}
+.gsec{border-left:4px solid var(--c)}
+.gsec h3{margin:0 0 8px;font-size:18px}
+.gsec p{margin:0;font-size:15px;line-height:1.55;color:var(--muted)}
+.gsec ul{margin:0;padding-left:18px;font-size:15px;line-height:1.5;color:var(--muted)}
+.gsec li{margin:6px 0}
+.gsec li b{color:var(--text)}
+.impost h4.imtool{color:var(--text)}
+.opts.wqopts{grid-template-columns:1fr}
 </style></head><body><main id="main">
 <header><a class="brand" href="#home">Study Hub</a><nav class="dsw" id="dsw" aria-label="Study guides"><a href="#stamps" data-d="stamps">STAMPS</a><a href="#workbook" data-d="workbook"><span class="dl">Recruiter </span>Workbook</a><a href="#impact" data-d="impact">IMPACT</a></nav><span class="crumb" id="crumb"></span><nav class="tabs" id="tabs" role="tablist" hidden></nav></header>
 <section id="v-hub"></section>
@@ -356,7 +373,7 @@ span.ochip{cursor:default}
 <section id="v-scenarios" hidden></section>
 <section id="v-jeopardy" hidden></section>
 <section id="v-game" hidden></section>
-<section id="v-steps" hidden></section><section id="v-match" hidden></section><section id="v-notes" hidden></section><section id="v-facts" hidden></section><section id="v-progress" hidden></section>
+<section id="v-steps" hidden></section><section id="v-guide" hidden></section><section id="v-match" hidden></section><section id="v-notes" hidden></section><section id="v-facts" hidden></section><section id="v-progress" hidden></section>
 </main>
 <script>
 {
@@ -3749,8 +3766,131 @@ sits:[
 ['T','The applicant says yes, and you go over exactly what they are agreeing to and what happens next.'],
 ['T','After the yes, you reinforce the decision so the commitment sticks.'],
 ['T','You use the one closing method you have practiced until it is second nature.']]};
+/* IMPACT Selling participant workbook, summarized in plain words. Bullets "Term|text" show the term in bold */
+IM.tools={
+I:[['Three parts of Investigate','Positioning, prospecting and pre-call planning.'],['Direct Value Statement (DVS)','Your 30-second commercial: the Air Force mission in brief, plus the value and benefits of joining.'],['Key influencer, internal advocate, buffer','The lead’s support team: who sways the decision, who speaks up for you, and who opens or blocks access to the lead.']],
+M:[['Statement of Intention (SOI)','Your purpose said out loud: who you are, why you are talking to this person, your objective, and the value you bring.'],['Match energy and pace','The best way to adapt your behavior style is to match the lead’s energy level and pace.'],['Identify, approach in neutral, adapt','Spot the lead’s DISC style, start in a neutral style, then adjust yours to fit theirs.']],
+P:[['Three-Deep strategy','Follow each question with deeper ones until you reach the emotional “why.”'],['The Stars rule','Star every challenge you can solve. Get at least three before you leave Probe.'],['Summary Statement','Sum up what the lead said matters most. It moves you from Probe to Apply.']],
+A:[['Value Formula','Perceived benefit must outweigh perceived price and emotional cost.'],['POP for objections','Probe the concern, Overcome it with verifiable facts, then Proceed by checking it is resolved.'],['Say “recommend”','The word positions you as an expert offering credible solutions. Focus on three to five benefits the lead cares about.']],
+C:[['Prove your claims','Back up what you say with proof that fits the lead’s style: articles, fact sheets, stories, testimonials.'],['Justify the commitment','Demonstrate value with endorsements from satisfied recruits and time with motivated DEPpers.'],['Relieve their fears','Address fears about combat, deployments, change, the unknown, the wrong job, or family and friends.']],
+T:[['Ask as a question or a statement','“When do you want to get started?” or “My recommendation is that we go ahead and get started.”'],['Reinforce the commitment','Congratulate them, assure their satisfaction, and give service beyond what they expect.']]};
+IM.steps.forEach(s=>(IM.tools[s.k]||[]).forEach(t=>s.pts.push([t[0],t[1],2])));
+IM.guide=[
+{k:'F',n:'Fundamentals',sec:[
+['Trust and value',['Trust|The lead believes you are credible, dependable, and put their best interest ahead of your own.','Value|Built on trust. The lead sees how much you matter to the process and looks to you as the expert.','To raise trust|Know your field. Back your words with dependable actions. Keep the lead’s information private. Put the lead first.']],
+['Quality leads','The goal is to be in front of high-quality leads when they are ready to commit, not when you need a commitment.'],
+['Five characteristics of a high-quality lead',['1. Need|They have a need and are aware of it. Ask: what is the trigger event?','2. Ability and authority|They are legitimately able and allowed to qualify. Ask: can you reach the decision makers?','3. Urgency|They feel urgency about the decision. Ask: is there a set time frame?','4. Trust|They trust you and the Air Force. Ask: do you have credibility with them?','5. Will listen|They will listen to you. Ask: can you get in the door?','The more of the five a lead has, the higher the quality. Most recruiters fail because they settle for #5 alone.']],
+['The IMPACT system',['Niche|People interested in the Air Force.','Segments|High school students, high school grads, student athletes, college and trade school students, prior service.','The wall|Apathy and resistance stand between the lead and the recruiter.']],
+['Breaking down the wall',['Who resists|Leads, influencers, schools and colleges, recruiters, spouses and significant others.','Resistant toward|Recruiters, the military, the Air Force, or you.','Why|False perceptions of the Air Force, or past experiences.','How to respond|Position yourself well, build trust and rapport, and don’t be afraid to walk away.']],
+['The six steps, workbook version',['Investigate|Use positioning, prospecting and pre-call planning to find and attract leads who need and want the Air Force.','Meet|Engage high-quality leads, develop rapport and build trust.','Probe|Ask the right questions to find the right solution.','Apply|Recommend a solution that addresses the lead’s needs and wants.','Convince|Offer proof for your claims so the lead believes and accepts them.','Tie-It-Up|Ask for the commitment, negotiate, then finalize and reinforce it.']],
+['The threes of IMPACT',['Rule 1|Don’t skip a step.','Rule 2|Don’t leave a step until you have completed it.','Rule 3|You and your lead must be in the same step at the same time.','IMP|Understand the lead (Investigate, Meet, Probe).','ACT|Persuade the lead (Apply, Convince, Tie-It-Up).']],
+['Needs and wants',['Needs|Application-based, on the surface, rational, specific to the product, based on facts.','Wants|Personal, below the surface, emotional, not tied to a product, based on perception.','The big idea|People get what they need from people who understand what they want.','Influencers want things too|Parents often want safety, financial security and support. Counselors often want the student to keep up their education.']],
+['15 immediate actions',['Investigate|1. Set objectives before the meeting. 2. Create and send an agenda. 3. Prepare 3 to 5 questions that serve your objectives.','Meet|4. Raise or lower your energy to match the lead’s. 5. Use a Statement of Intention.','Probe|6. Ask enough questions for the lead to voice their objectives, needs, issues and wants. 7. Listen actively instead of planning your next line. 8. Use a Summary Statement.','Apply|9. Build the Value Formula. 10. Use the word “recommend.” 11. Connect the recommendation to their wants. 12. Ask feedback questions.','Convince|13. Justify the commitment. 14. Prove your claims.','Tie-It-Up|15. Ask for the commitment.']]]},
+{k:'I',n:'Investigate',sec:[
+['Goals','Understand how positioning affects your success, find new leads with strong prospecting, and plan each call or meeting for the individual lead.'],
+['Part 1: Positioning',['What it is|How leads see the Air Force and you compared with other recruiters and career options.','Brand positioning|Claiming a niche in the market for a product or service.','Personal positioning|Being the one leads think of first, most and most warmly when it is time to decide.','Choice|Your segments believe you and the Air Force are their best option.','Primacy|You are the expert they hear from first, last and always.','Perception|You seem to be everywhere.','Remember|To your leads, you are the Air Force. Your personal positioning can outweigh the Air Force’s.']],
+['How are you perceived?',['Feature/benefit provider|They see a “benefits-dumper.” Your visit is an interruption. They decide you are pushy and give basic information. Result: limited access to influencers and markets.','Potential employer|They see a job or training opportunity. Your visit is an information briefing. Career options get explored. Result: you are weighed against other opportunities.','Valued resource|They see a trusted advisor and recruiting expert. Your visit is a consultative meeting. You bring compelling value. Result: full access to influencers and markets.','Become an expert at|High school visits, partnering with counselors, parents and other influencers, social media (tag schools in your events), and working with other services’ recruiters.']],
+['Part 2: Prospecting',['The link|When you position yourself as a one-of-a-kind resource, leads come to you for your expertise, and the Air Force comes along with it.','Supply|You need enough leads in your segment who meet all five characteristics.','Right questions, right person, right time|This tells you how to spend your time and resources, and how to frame your first contact.','Social media|Have a profile with a professional photo, post content, join groups. About 20 minutes a week connecting and an hour a month creating.','Referrals|Ask at a natural high point, such as after the lead clears the ASVAB and physical: who else do they know who might be interested?']],
+['Seven elements of strong prospecting',['1|A formal prospecting plan.','2|Action to carry out the plan.','3|Personal goals you set yourself, not your supervisor.','4|Regular checks that you are getting the right results.','5|Flexibility to change the plan.','6|Discipline to execute it.','7|Mastery of several prospecting methods.']],
+['Direct Value Statement','A 30-second commercial: who you are, the Air Force mission in brief, and the value of joining, such as education, training and pay.'],
+['Making prospecting stick','Commit to your plan. Schedule time on your calendar to work it. Share wins with peers. Track your activity and adjust. Reward small wins. If you get discouraged, ask whether you have given the strategy enough time.'],
+['Part 3: Pre-call planning',['What it is|Doing your research before contacting the lead. Slow down to speed up.','Know your leads|What you know, what you don’t know, and what you need to ask.','Formal and informal structure|The formal is how things are supposed to work; the informal is how they really work. Understand the informal, but never violate the formal.','Key influencer|Strongly sways the lead’s decisions and shares responsibility for them.','Internal advocate|Speaks up on your behalf.','Buffer|Allows or blocks access to the lead and has the lead’s best interest at heart.']],
+['The pre-call plan',['Perception|Do they see you as a benefit provider, potential employer or valued resource?','Quality|Which of the five characteristics do they have?','Behavior style|D, I, S or C?','Profile|Education, college plans, military experience, short- and long-term goals, others in the decision, timeline.','Approach|Type of contact, your objectives, your Statement of Intention, starter questions, and objections you expect.','Next steps|What you want to happen after the call.']],
+['Get ready for the call',['Set objectives|Clear, specific, measurable goals for every contact, like qualifying the lead or agreeing on next steps.','Confirm the appointment','Deliver an agenda|It covers both your goals and theirs, sets expectations, gives the meeting structure, and makes you look professional.']],
+['Bridge to Meet','Pre-call plan done? Move to Meet. If not, reschedule and review Investigate.']]},
+{k:'M',n:'Meet',sec:[
+['Goals','Build rapport and trust, adapt to the lead’s behavior and communication style, and move the meeting forward with a Statement of Intention.'],
+['Principles',['You have only seconds to prove your credibility and that your time together will be worth it.','Without trust you can only sell price. With trust you can sell value.','If you positioned yourself well beforehand, trust starts higher.','Leads should see you as a valued resource, not an interruption or a time-waster.']],
+['How your message comes across',['Face-to-face|About 55% body language, 38% tone of voice, 7% words.','Telephone|About 87% tone of voice, 13% words.','Email|100% words, so choose them carefully.','First impressions form in seconds, in person and on the phone.']],
+['Rapport and trust',['Match|Match your tone and pace to the lead.','Credibility|Establish it for yourself, the Air Force and your solutions.','Identify|Spot the lead’s behavior style.','Approach in neutral|Start in a neutral style.','Adapt|Adjust your style to align with theirs. The best way is to match their energy and pace.']],
+['D: Dominance',['Recognize|Fast, direct speech. Strong, impatient, wants control. Decides quickly and likes change.','Typical questions|What does it cost? Is it the best? Can I get it now?','Communicate|Give the bottom line and direct answers. Keep the pace up. Stress fast, efficient, new. Lead with benefits, not features.']],
+['I: Influence',['Recognize|Friendly, talkative and emotional. Lots of gestures. Impulsive and loose with time.','Typical questions|Are there incentives? Can I tell my friend about it? Let’s talk over coffee.','Communicate|Be friendly, not dominating. Ask for their ideas. Use testimonials and emotion. Skip the details and let them talk.']],
+['S: Steadiness',['Recognize|Patient, easygoing and reserved. Even voice. Methodical, slow to decide, dislikes change.','Typical questions|Does it have a track record? What is everyone else doing? Can you call me next week?','Communicate|Slow down and listen patiently. Explain things in logical order. Be sincere, friendly and empathetic.']],
+['C: Compliance',['Recognize|Speaks slowly, asks lots of fact and data questions. Skeptical and very slow to decide. Few gestures.','Typical questions|What are your qualifications? Is it proven? What if it doesn’t work?','Communicate|Be courteous and precise. Explain details, minimize risk, be conservative in claims. Avoid abrupt changes and too many personal questions.']],
+['Statement of Intention',['What it is|Your purpose said out loud. It lets the lead gain confidence in you and agree to go further.','Answer four questions|Who are you? Why this person? What is your objective? What value can you offer?','Example idea|“Today I’d like to ask about your goals and see whether the Air Force could be a good fit. Does that work for you?”','Checklist|Fit it to the lead, keep it lead-focused, offer to add to the agenda, show your pre-call homework, state your objective, fit their style, approach in neutral.']],
+['Bridge to Probe','Ask, “May I ask you a few questions?” Yes moves you to Probe. “Not now” means reschedule and review Meet.']]},
+{k:'P',n:'Probe',sec:[
+['Goals','Listen for what matters most to the lead, ask open-ended questions that uncover concerns, and summarize so you both understand each other.'],
+['Principles',['Put the lead’s needs, problems and issues first. That serves your interests best.','The right questions get leads to identify, feel and say their needs and problems.','See yourself first as a valued resource for the lead.','To be that resource, first discover what the lead sees as value.']],
+['Two kinds of questions',['Air Force-focused|About the Air Force, not necessarily the lead. Example: “What have you heard about the Air Force?”','Lead-focused|Uncover the lead’s needs and wants. Example: “How does working with a team help you reach your goals?”','Balance|Lean toward lead-focused questions.']],
+['Question toolbox',['Universal|Build rapport and credibility.','Feature/benefit|Find out which specific benefits matter to the lead.','Strategic|High-level talk about long-term goals and challenges.','Qualifying|Spot high-quality opportunities and head off common objections.']],
+['Three-Deep strategy','Don’t stop at one question. Follow up twice more to get to emotions and the “why.” For example: what degree do you want? How would it open doors for you? What else matters for the future you want?'],
+['Problem, Agitation, Solution',['Problem|Confirm the need: “You need money for college, right?”','Agitation|Bring up the feeling: “How would it affect you if you couldn’t pay for it?”','Solution|Plant the idea of solving it: “What have you tried so far?”']],
+['The Stars rule','Each time you uncover a challenge you can solve, put a star next to it in your notes. Get at least three before you leave Probe. Never settle for one star; more stars mean more value for the lead.'],
+['Summary Statement','Recap what the lead said is important, check you have it right, and move to Apply. Example: “So you’re trying to accomplish __ and __. Is that right?”'],
+['What an observer looks for',['Asked permission to ask questions and to take notes.','Questions that let the lead discover their own needs, conversational and not confrontational.','Did not present a solution too early.','Gave a Summary Statement and set next steps.']],
+['Bridge to Apply','Stars identified? Summarize and move to Apply. If not, probe more.']]},
+{k:'A',n:'Apply',sec:[
+['Goals','Show how the Air Force solves the lead’s most pressing needs and wants, and create enough value to overcome objections and indifference.'],
+['Principles',['A lead has three choices: commit to you, commit to a competitor, or make no decision.','They commit to you only if they see the Air Force as the most valuable choice.']],
+['Probe sets the direction','Build your recommendation from what you learned in Probe. Tie it back to the lead’s stars. It’s your job to connect the dots.'],
+['Value',['Value and cost|A balancing act. Create enough value that it outweighs the cost.','Be a value creator|Don’t just recite value; create it for this lead.','Stand out|Almost any tangible benefit can be matched by another branch, so stress what sets the Air Force apart.','Value Formula|Perceived benefit (PB) against perceived price or emotional cost (PP/PEC).','Benefit examples|Access to expertise, relief from a problem, pride, peace of mind, quick responses, guarantees, ease, time saved.','Cost examples|Money, time, energy, risk, change, position, admitting a past mistake, relationships.']],
+['Presenting the solution',['Say “recommend”|It positions you as the expert.','Don’t overwhelm|Focus on 3 to 5 benefits the lead said matter most.','Tailor it|Put what you know in terms that connect with this lead.','Review it together|Make it a conversation so the lead takes ownership.','Feedback questions|How does this look? What do you think? Does this make sense? Will this work for you?','If off-target|“What makes you feel that way?” or “Why do you say that?”']],
+['Tailor to behavior style',['D|Short and to the point, with results in bullet points.','I|Active and entertaining. Stories of heroism, prestige and recognition.','S|How it supports people, strengthens relationships and follows a clear process.','C|Streamlined, accurate and on topic. Reliability, value and data.']],
+['Objections with POP',['Probe|“What causes you concern?” Identify the exact objection, isolate it (“Other than that, is there anything else?”), and validate where they heard it.','Overcome|Show empathy (“I understand how you could feel that way”), then give verifiable facts and data.','Proceed|“Does that resolve your concern?” If other concerns came up, go back to Overcome for each.','Prevent|For each common objection, think of a Probe question that would have headed it off.']],
+['Bridge to Convince','Ask, “Are you comfortable moving forward with this?” Yes moves you to Convince. If not, find out what’s next and review Apply.']]},
+{k:'C',n:'Convince',sec:[
+['Goal','Get the lead to believe you and your recommendation.'],
+['Principles',['What people believe strongly enough, they act on.','What you believe matters little unless you can prove it to the lead.','Leads expect recruiters to make claims, but they are impressed when someone else backs them up.','As trust and confidence rise, fear of committing goes away.']],
+['Three options',['1. Prove your claims','2. Justify the commitment by demonstrating value','3. Relieve the lead’s fears']],
+['Proof by behavior style',['Kinds of proof|Websites, videos, testimonials, third-party endorsements, independent articles, fact sheets, photos of people and places, stories, technology.','D|Independent articles, technology and innovation.','I|Photos of people and places, stories.','S|Websites, testimonials.','C|Fact sheets, third-party endorsements.']],
+['Why tell stories?','They show the human side of the Air Force, make complex things simple, illustrate a point vividly, create a desire to serve alongside heroes, build credibility, handle hard topics, and explain benefits.'],
+['Justify the commitment','Ask every satisfied recruit for a written endorsement. Choose carefully which one fits each applicant. Connect applicants with advocates and motivated DEPpers.'],
+['Relieve their fears','Fear can come from combat, deployments, change, the unknown, picking the wrong branch or job, or family and friends. Plan what you can say, give or do, and what resources can help.'],
+['Bridge to Tie-It-Up','Ask, “Have we covered all your questions and concerns?” Yes moves you to Tie-It-Up. If not, provide more evidence and review Convince.']]},
+{k:'T',n:'Tie-It-Up',sec:[
+['Goal','Ask for the commitment, negotiate, and finalize next steps.'],
+['Assumptive close','Tie-It-Up is about learning and mastering one way to ask for the commitment, not memorizing many.'],
+['Two ways to ask',['A question|“When do you want to get started?”','A statement|“My recommendation is that we go ahead and get started.”']],
+['Reinforce the commitment',['Congratulate the lead and reinforce the value that matters to them.','Assure their satisfaction, then do everything you can to deliver it.','Give service beyond any reasonable expectation.']],
+['What an observer looks for','Asked for the commitment at the right time, reinforced the decision, and agreed on follow-up.']]},
+{k:'N',n:'Next Steps',sec:[
+['Your action plan','Pick the three best ideas from the course to put into practice right away, set a date, and hold yourself accountable for making them part of your daily work.'],
+['Generations at a glance',['Baby Boomers (1946–64)|Optimistic and work-driven. Respond to status, time savings and causes. Prefer face-to-face or phone.','Gen X (1965–79)|Skeptical and self-reliant, value work-life balance. Want clear, direct facts; they have usually done their research.','Millennials (1980–2000)|Confident, social and tech-driven. Want problems solved quickly, with color and graphics, and look to peers.']]]}];
+IM.quiz=[
+['Most recruiters fail because they settle for which characteristic alone?','The lead will listen to them',['The lead trusts them','The lead has a need','The lead feels urgency'],'Listening is #5. A lead who only listens may have no need, urgency or ability to qualify.'],
+['Which is NOT one of the five characteristics of a high-quality lead?','Already talking to another branch',['Feels urgency about the decision','Trusts you and the Air Force','Has the ability and authority to qualify'],'The five: need and aware of it, ability and authority, urgency, trust, will listen.'],
+['The goal of prospecting is to be in front of quality leads when…','They are ready to commit',['You need a commitment','Your month is ending','They first graduate'],'Be there when they are ready, not when you need the numbers.'],
+['The three parts of the Investigate step are:','Positioning, prospecting and pre-call planning',['Probing, presenting and proving','Greeting, questioning and closing','Researching, recommending and reinforcing'],'Investigate covers all three before you ever meet the lead.'],
+['Personal positioning comes down to which three things?','Choice, primacy and perception',['Price, product and place','Trust, value and urgency','Need, want and why'],'Be their best option, the expert they hear from first and last, and seem to be everywhere.'],
+['A lead who sees you as a feature/benefit provider will likely see your visit as:','An interruption',['A consultative meeting','An information briefing','A job opportunity'],'Valued resources get consultative meetings; benefit providers are interruptions.'],
+['What do recruiters seen as a valued resource get?','Full access to influencers and target markets',['Limited access to influencers','Weighed against other opportunities','A reputation for being pushy'],'Positioning as a valued resource opens the most doors.'],
+['A Direct Value Statement is:','A 30-second commercial on the mission and the value of joining',['A written enlistment contract','The summary of a lead’s needs','A list of every Air Force benefit'],'Use it to introduce yourself and the Air Force quickly.'],
+['In the lead’s support team, who allows or blocks access to the lead?','The buffer',['The key influencer','The internal advocate','The recruiter’s supervisor'],'The buffer guards access and has the lead’s best interest at heart.'],
+['What is the rule for formal and informal structures?','Understand the informal, but never violate the formal',['Follow the informal and ignore the formal','Only ever use the formal','Avoid both and go straight to the lead'],'The informal is how things really work, but the formal still has to be respected.'],
+['Pre-call planning asks you to:','Slow down in order to speed up',['Call as many leads as possible','Skip research for warm leads','Save planning for after the call'],'Research up front makes the meeting faster and more effective.'],
+['Face-to-face, the biggest share of your message comes through:','Body language, about 55%',['Tone of voice, about 38%','Words, about 7%','Words, about 55%'],'Face-to-face: 55% body language, 38% tone, 7% words.'],
+['On the phone, about how much of your message is tone of voice?','87%',['38%','55%','13%'],'With no body language, tone carries about 87%; words about 13%.'],
+['The best way to adapt your behavior style is to:','Match the lead’s energy level and pace',['Stay in your own natural style','Always speak slowly','Mirror the lead’s words exactly'],'Match energy and pace, raising or lowering yours as needed.'],
+['Which is NOT one of the four questions a Statement of Intention answers?','How much will the lead earn?',['Who are you?','What is your objective for the meeting?','What value can you provide?'],'The four: who you are, why this person, your objective, your value.'],
+['Without trust you can only sell ___. With trust you can sell ___.','Price; value',['Value; price','Benefits; features','Features; benefits'],'A Meet step principle.'],
+['A lead speaks fast, wants the bottom line and decides quickly. Their style is most likely:','D (Dominance)',['I (Influence)','S (Steadiness)','C (Compliance)'],'D: direct, impatient, likes control and change.'],
+['A lead is reserved, patient, slow to decide and dislikes change. Their style is most likely:','S (Steadiness)',['D (Dominance)','I (Influence)','C (Compliance)'],'S: easygoing, methodical, prefers the familiar.'],
+['The bridge from Meet to Probe is asking:','“May I ask you a few questions?”',['“Are you ready to sign?”','“Does that resolve your concern?”','“When do you want to get started?”'],'Permission to ask questions moves you into Probe.'],
+['Which is a lead-focused question?','“How does working with a team help you reach your goals?”',['“What have you heard about the Air Force?”','“Have you seen our website?”','“Do you know what the Air Force does?”'],'Lead-focused questions uncover the lead’s own needs and wants.'],
+['Qualifying questions help you:','Spot high-quality opportunities and head off common objections',['Build rapport at the start','Talk about long-term strategy','List features and benefits'],'Universal = rapport, strategic = long-term, feature/benefit = specific benefits.'],
+['The Three-Deep strategy means:','Follow a question with deeper ones to reach the emotional “why”',['Ask exactly three questions per meeting','Give three benefits for each need','Check three sources for every claim'],'Don’t settle for one answer; dig until you hit the emotion.'],
+['In Problem, Agitation, Solution, “agitation” means:','Bringing the lead’s emotional response to the surface',['Pushing the lead to decide','Arguing with an objection','Pointing out the competitor’s flaws'],'Confirm the problem, raise the feeling, then plant the idea of a solution.'],
+['Under the Stars rule, before leaving Probe you want at least:','Three stars',['One star','Five stars','Ten stars'],'Never settle for one star.'],
+['A Summary Statement moves you from:','Probe to Apply',['Meet to Probe','Apply to Convince','Convince to Tie-It-Up'],'It confirms what matters to the lead before you recommend.'],
+['Needs are ___; wants are ___.','Rational and on the surface; emotional and below the surface',['Emotional; rational','Personal; product-specific','Perception-based; fact-based'],'People get what they need from people who understand what they want.'],
+['A lead has three choices:','Commit to you, commit to a competitor, or make no decision',['Enlist, delay or decline','Air Force, Army or Navy','Yes, no or maybe later'],'They commit to you only if you are clearly the most valuable choice.'],
+['When presenting a solution, focus on:','The 3 to 5 benefits the lead said matter most',['Every benefit the Air Force offers','Only pay and bonuses','One benefit at a time over several meetings'],'Don’t overwhelm the lead.'],
+['Why use the word “recommend”?','It positions you as an expert offering credible solutions',['It is required by policy','It sounds less pushy than “sell”','It ends the conversation'],'An Apply step immediate action.'],
+['POP stands for:','Probe, Overcome, Proceed',['Present, Offer, Persuade','Plan, Organize, Perform','Prove, Object, Proceed'],'The method for objections and indifference.'],
+['In the Probe part of POP, “isolate” means asking:','“Other than that, is there anything else holding you back?”',['“Where did you hear that?”','“Does that resolve your concern?”','“I understand how you feel.”'],'Identify, isolate, validate; then Overcome, then Proceed.'],
+['In the Value Formula, the lead sees value when:','Perceived benefit outweighs perceived price and emotional cost',['The price is the lowest','Every benefit is listed','Cost is never mentioned'],'PB versus PP/PEC.'],
+['Why stress what sets the Air Force apart?','Most tangible benefits can be matched by another branch',['Other branches have no benefits','Leads never ask about benefits','It shortens the meeting'],'Stress what is different, not what you have in common.'],
+['Which is NOT one of the three options in the Convince step?','Lower the commitment required',['Prove your claims','Justify the commitment by demonstrating value','Relieve the lead’s fears'],'Prove, justify, relieve.'],
+['Which proof fits a high C (Compliance) lead best?','Fact sheets and third-party endorsements',['Stories and photos','Websites and testimonials','Independent articles and new technology'],'I: stories and photos. S: websites and testimonials. D: articles and technology.'],
+['Leads expect recruiters to make claims, but they are impressed when:','Someone else backs the claims up',['The claims are repeated','The claims are in writing','The recruiter is in uniform'],'Third-party proof and people who went before them carry weight.'],
+['Tie-It-Up is about:','Mastering one way of asking for the commitment',['Memorizing many closing techniques','Asking for the commitment at the first meeting','Waiting for the lead to bring it up'],'Closing is a result of the earlier steps.'],
+['Which is the statement form of asking for the commitment?','“My recommendation is that we go ahead and get started.”',['“When do you want to get started?”','“Does that resolve your concern?”','“May I ask you a few questions?”'],'You can ask as a question or a statement.'],
+['After the lead commits, the first thing to do is:','Congratulate them and reinforce the value that matters to them',['Move straight to the next lead','Review every objection again','Ask for a written endorsement right away'],'Then assure satisfaction and give service beyond expectations.'],
+['In the threes of IMPACT, IMP is about ___ and ACT is about ___.','Understanding; persuading',['Investigating; acting','Meeting; closing','Persuading; understanding'],'Investigate, Meet and Probe understand the lead. Apply, Convince and Tie-It-Up persuade.'],
+['Which is one of the three IMPACT rules?','Don’t leave a step until you’ve completed it',['Finish in one meeting','Skip steps for warm leads','Let the lead set the pace for every step'],'Also: don’t skip a step, and stay in the same step as your lead.']];
 DECKS[0].short='STAMPS';
-DECKS.push({id:'impact',title:'IMPACT Sales Model',short:'IMPACT',sub:'The six steps of the recruiter sales process, from Investigate to Tie-It-Up.',blurb:'The six steps, the IMPACT Match, flashcards and Stamp It.',im:IM,
+DECKS.push({id:'impact',title:'IMPACT Sales Model',short:'IMPACT',sub:'The six steps of the recruiter sales process, from Investigate to Tie-It-Up.',blurb:'The six steps, the workbook, IMPACT Match, flashcards and Stamp It.',im:IM,
 w:{c:'step',C:'Step',cs:'steps',s:'part',ss:'parts',S:'Part',Ss:'Parts',i:'key point',is:'key points',I:'Key points'},
 ask:t=>`Which IMPACT step does “${t}” belong to?`,
 cats:IM.steps.map(s=>({k:s.k,l:s.k,n:s.n,c:s.c,items:s.pts.map(([t,d])=>[t,d])}))});
@@ -3790,7 +3930,7 @@ if(view==='hub')renderHome();else if(view==='home'){if(D.wb)wbHome();else if(D.i
 /* ===== Routing: #home, #<deck>-sort, #<deck>-quiz, #<deck>-cards, #<deck>-game, #<deck>-progress ===== */
 const MODES=[['sort','Drag & Drop'],['quiz','Quiz'],['cards','Flashcards'],['blank','Blank Sheet'],['scenarios','Scenarios'],['jeopardy','Jeopardy'],['game','Game'],['progress','Progress']];
 /* The workbook has its own home page, Notes and a Fact Quiz in place of Scenarios and Jeopardy */
-const IMMODES=[['steps','Steps'],['match','Match'],['cards','Flashcards'],['quiz','Quiz'],['sort','Drag & Drop'],['blank','Blank Sheet'],['game','Game'],['progress','Progress']];
+const IMMODES=[['steps','Steps'],['guide','Workbook'],['match','Match'],['cards','Flashcards'],['quiz','Quiz'],['sort','Drag & Drop'],['blank','Blank Sheet'],['game','Game'],['progress','Progress']];
 const WBMODES=[['notes','Notes'],['facts','Fact Quiz'],['cards','Flashcards'],['quiz','Unit Quiz'],['sort','Drag & Drop'],['blank','Blank Sheet'],['game','Game'],['progress','Progress']];
 const modes=d=>d.wb?WBMODES:d.im?IMMODES:MODES.filter(m=>(m[0]!=='scenarios'&&m[0]!=='jeopardy')||d.scen);
 /* Words for each study guide: pillar and benefit for STAMPS, unit and topic for the workbook */
@@ -3799,13 +3939,13 @@ let D=null,view='hub',stDeck=null;
 function route(){const h=decodeURIComponent(location.hash.slice(1));const i=h.lastIndexOf('-');let id=h,m=null;if(i>0){id=h.slice(0,i);m=h.slice(i+1)}
 const d=DECKS.find(x=>x.id===id);if(d&&!m)m='home';if(!d||!(modes(d).some(x=>x[0]===m)||m==='home')){show('hub');return}
 D=d;if(stDeck!==d){stDeck=d;sortStart();startQuiz(d.every,'All');startCards('all');blankStart();scenStart();jeoStart();gameReset();factsStart();matchStart()}show(m)}
-function show(m){if(m!=='game')gamePause();view=m;const vv=m==='home'?'hub':m;['hub','sort','quiz','cards','blank','scenarios','jeopardy','game','progress','notes','facts','steps','match'].forEach(v=>$('v-'+v).hidden=v!==vv);deckSw(m==='hub'?'':D.id);
+function show(m){if(m!=='game')gamePause();view=m;const vv=m==='home'?'hub':m;['hub','sort','quiz','cards','blank','scenarios','jeopardy','game','progress','notes','facts','steps','match','guide'].forEach(v=>$('v-'+v).hidden=v!==vv);deckSw(m==='hub'?'':D.id);
 $('main').className=(m==='quiz'||m==='cards'||m==='scenarios'||m==='game'||m==='facts'||m==='match')?'narrow':'';const tabs=$('tabs');
 if(m==='hub'){tabs.hidden=true;$('crumb').textContent='';renderHome();document.title='Study Hub'}
 else{tabs.hidden=false;$('crumb').textContent='/ '+D.title;if(m!=='progress'&&m!=='home')try{localStorage.setItem(D.id==='stamps'?HUBLAST:HUBLAST+'-'+D.id,D.id+'-'+m)}catch(e){}document.title=D.title+' · Study Hub';
 document.documentElement.style.setProperty('--grad',D.grad);
 tabs.innerHTML=modes(D).map(([k,l])=>`<a role="tab" href="#${D.id}-${k}" aria-selected="${k===m}">${l}</a>`).join('');
-if(m==='progress')renderProg();if(m==='home'){if(D.wb)wbHome();else if(D.im)imHome();else renderHub()}if(m==='steps')renderSteps();if(m==='match')renderMatch();if(m==='notes')renderNotes();if(m==='facts')renderFacts();if(m==='quiz')renderQSet();if(m==='sort')renderPool();if(m==='blank')BV.querySelectorAll('textarea').forEach(blGrow);if(m==='game'){if(gm.st==='idle')gameIntro();else if(gm.st==='over')lbShow()}}scrollTo(0,0)}
+if(m==='progress')renderProg();if(m==='home'){if(D.wb)wbHome();else if(D.im)imHome();else renderHub()}if(m==='steps')renderSteps();if(m==='guide')renderGuide();if(m==='match')renderMatch();if(m==='notes')renderNotes();if(m==='facts')renderFacts();if(m==='quiz')renderQSet();if(m==='sort')renderPool();if(m==='blank')BV.querySelectorAll('textarea').forEach(blGrow);if(m==='game'){if(gm.st==='idle')gameIntro();else if(gm.st==='over')lbShow()}}scrollTo(0,0)}
 addEventListener('hashchange',route);
 
 /* ===== Hub: the home page. A hero of six pillar stamps, your progress, then every study mode and game ===== */
@@ -3819,6 +3959,7 @@ jeopardy:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14
 game:'<path d="M5 4h14v16H5z" stroke-dasharray="2 2"/><circle cx="12" cy="12" r="4"/><path d="M9 12h6"/>',
 progress:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
 notes:'<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/>',
+guide:'<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/>',
 steps:'<path d="M3 18h4v-4h4v-4h4V6h6"/><path d="M3 18v2M21 6V4"/>',
 match:'<circle cx="6" cy="7" r="2.5"/><circle cx="6" cy="17" r="2.5"/><path d="M14 4.5h6v5h-6zM14 14.5h6v5h-6zM8.5 7c3 0 3 10 5.5 10M8.5 17c3 0 3-10 5.5-10"/>',
 facts:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 9 1.5 1.5L12 8M8 15l1.5 1.5L12 14M14 9.5h3M14 15.5h3"/>'};
@@ -4288,6 +4429,7 @@ const onCtl=e.target.closest&&e.target.closest('button,a');
 if(view==='scenarios'){if((e.key===' '||e.key==='Enter')&&!onCtl){e.preventDefault();scenShow()}else if(sc.shown&&num===1)scenGrade(false);else if(sc.shown&&num===2)scenGrade(true);return}
 if(view==='jeopardy'){if(jz&&(jz.open||jz.fin&&jz.fin.st==='clue')){if((e.key===' '||e.key==='Enter')&&!onCtl){e.preventDefault();jSpace()}else jKey(e.key)}return}
 if(view==='game'){gameKey(e,num,onCtl);return}
+if(view==='match'&&mt.r==='wq'){if(mt.n<mt.q.length){if(mt.you===null&&isNum&&num<=4)wqPick(num-1);else if(mt.you!==null&&e.key==='Enter'&&!onCtl){e.preventDefault();wqNext()}}return}
 if(view==='match'){if(mt.r==='sit'&&mt.n<mt.q.length){if(mt.you===null&&isNum&&num<=IM.steps.length)mPick(IM.steps[num-1].k);else if(mt.you!==null&&e.key==='Enter'&&!onCtl){e.preventDefault();mNext()}}return}
 if(view==='facts'){if(fq&&fq.n<fq.list.length){if(fq.you===null&&isNum){const b=FV.querySelectorAll('.opt')[num-1];b&&b.click()}else if(fq.you!==null&&e.key==='Enter'&&!onCtl){e.preventDefault();factsNext()}}return}
 if(view==='sort'&&sel&&isNum&&num<=n)drop(sel,D.cats[num-1].k);
@@ -4437,7 +4579,7 @@ const next=!started?['steps','Start with the six steps','Read each step’s purp
 :(a.sit||0)<S?['match','Name the step in real situations',`Get all ${S} Which step? situations right.`]
 :m<N?['quiz','Push toward mastery',`${N-m} key points are not mastered yet. A quick quiz moves them along.`]
 :['game','You know IMPACT cold','Keep it sharp with a round of Stamp It.'];
-const study=[['steps','The six steps','Each step’s purpose, key principles and one-line definition.',`${IM.steps.length} steps · ${N} key points`],
+const study=[['steps','The six steps','Each step’s purpose, key principles, tools and one-line definition.',`${IM.steps.length} steps · ${N} key points`],['guide','Workbook','The IMPACT Selling workbook in plain words, module by module.',`${IM.guide.length} modules`],
 ['cards','Flashcards','Flip through every key point, or only the ones you miss.',wk?`${wk} need work`:`All ${N}`],
 ['quiz','Quiz','Name the step each key point belongs to, with instant feedback.',lq?`Last: ${Math.round(lq.sc/lq.n*100)}%`:'Not taken yet'],
 ['sort','Drag & Drop','Sort each key point into its step by dragging or tapping.',`${N} key points`],
@@ -4452,15 +4594,15 @@ $('v-hub').innerHTML=`<section class="hx">
 </section>
 <section class="hprog card" aria-label="Your progress">
 <div class="hring" style="--p:${pct}"><div><b>${pct}%</b><span>mastered</span></div></div>
-<div class="hkv"><div><b>${m}<small> / ${N}</small></b>key points mastered</div><div><b>${a.ws?a.ws+'<small> / 6</small>':'—'}</b>best worksheet</div><div><b>${a.sit?a.sit+'<small> / '+S+'</small>':'—'}</b>best Which step?</div><div><b>${wk}</b>need work</div><div><b>${p.hi?p.hi.toLocaleString():'—'}</b>Stamp It high score</div></div>
+<div class="hkv"><div><b>${m}<small> / ${N}</small></b>key points mastered</div><div><b>${a.ws?a.ws+'<small> / 6</small>':'—'}</b>best worksheet</div><div><b>${a.sit?a.sit+'<small> / '+S+'</small>':'—'}</b>best Which step?</div><div><b>${a.wq?a.wq+'<small> / '+IM.quiz.length+'</small>':'—'}</b>best workbook quiz</div><div><b>${wk}</b>need work</div><div><b>${p.hi?p.hi.toLocaleString():'—'}</b>Stamp It high score</div></div>
 <a class="hnext" href="#${id}-${next[0]}"><span class="hnk">Up next</span><b>${next[1]}</b><span>${next[2]}</span><span class="harr" aria-hidden="true">→</span></a>
 </section>
 <div class="hsec"><h2>Play</h2><span>Test yourself, or race the clock</span></div>
 <div class="hplay">
-<a class="hgame" href="#${id}-match" style="--c:#f2b84b"><div class="hgtxt"><span class="hnk">Three rounds</span><h3>IMPACT Match</h3><p>Match each definition to its step like the worksheet, put the steps in order, then name the step in ${S} recruiter situations.</p><span class="hgo">${a.ws?`Best worksheet: ${a.ws} / 6 →`:'Start matching →'}</span></div><div class="hmini" style="--n:6">${d.cats.map(c=>`<b style="--c:${c.c}">${esc(c.l)}</b>`).join('')}${d.cats.map((c,i)=>`<i>${i+1}</i>`).join('')}</div></a>
+<a class="hgame" href="#${id}-match" style="--c:#f2b84b"><div class="hgtxt"><span class="hnk">Four rounds</span><h3>IMPACT Match</h3><p>Match each definition to its step like the worksheet, put the steps in order, name the step in ${S} situations, then take the ${IM.quiz.length}-question workbook quiz.</p><span class="hgo">${a.ws?`Best worksheet: ${a.ws} / 6 →`:'Start matching →'}</span></div><div class="hmini" style="--n:6">${d.cats.map(c=>`<b style="--c:${c.c}">${esc(c.l)}</b>`).join('')}${d.cats.map((c,i)=>`<i>${i+1}</i>`).join('')}</div></a>
 <a class="hgame" href="#${id}-game" style="--c:#38d0f0"><div class="hgtxt"><span class="hnk">Arcade</span><h3>Stamp It</h3><p>Key points fall like postage stamps. Postmark each with its step before it lands. It speeds up as you go.</p><span class="hgo">${p.hi?`Beat ${p.hi.toLocaleString()} →`:'Play →'}</span></div><div class="hfall"><div class="hfs" style="--c:${d.cats[2].c}">${esc(d.cats[2].items[2][0])}<em>P</em></div><div class="hfs hfs2" style="--c:${d.cats[5].c}">${esc(d.cats[5].items[3][0])}</div></div></a>
 </div>
-<div class="hsec"><h2>Study</h2><span>Five ways to learn the same ${N} key points</span></div>
+<div class="hsec"><h2>Study</h2><span>The workbook, plus five ways to learn the same ${N} key points</span></div>
 <div class="hmodes">${study.map(([k,t,x,s])=>`<a class="hmode" href="#${id}-${k}">${hIcon(k)}<h3>${t}</h3><p>${x}</p><span class="hstat">${s}</span></a>`).join('')}
 <a class="hmode" href="#${id}-progress">${hIcon('progress')}<h3>Progress</h3><p>See which key points you have mastered and which still need work.</p><span class="hstat">${pct}% mastered</span></a></div>
 <div class="hsec"><h2>The six steps</h2><span>Your mastery in each</span></div>
@@ -4474,7 +4616,7 @@ function renderSteps(){if(!D.im)return;
 STV.innerHTML=`<p class="blintro">The six steps in order. A sale moves through all of them, from finding leads to cementing the commitment.</p>
 <div class="imflow">${IM.steps.map(s=>`<button data-go="${s.k}" style="--c:${s.c}"><b>${s.k}</b><span>${esc(s.n)}</span></button>`).join('<i aria-hidden="true">→</i>')}</div>
 <div class="imgrid">${IM.steps.map((s,i)=>`<article class="card impost" id="im-${s.k}" style="--c:${s.c}"><div class="imtop"><span class="ltr">${s.k}</span><div><span class="hnk">Step ${i+1}</span><h2>${esc(s.n)}</h2></div></div>
-<p class="imdef">${esc(s.def)}</p><h4>Purpose</h4><ul>${s.pts.filter(p=>p[2]).map(p=>`<li>${esc(p[1])}</li>`).join('')}</ul><h4>Key principles</h4><ul>${s.pts.filter(p=>!p[2]).map(p=>`<li>${esc(p[1])}</li>`).join('')}</ul></article>`).join('')}</div>
+<p class="imdef">${esc(s.def)}</p><h4>Purpose</h4><ul>${s.pts.filter(p=>p[2]===1).map(p=>`<li>${esc(p[1])}</li>`).join('')}</ul><h4>Key principles</h4><ul>${s.pts.filter(p=>!p[2]).map(p=>`<li>${esc(p[1])}</li>`).join('')}</ul>${s.pts.some(p=>p[2]===2)?`<h4>Tools from the workbook</h4><ul>${s.pts.filter(p=>p[2]===2).map(p=>`<li><b>${esc(p[0])}:</b> ${esc(p[1])}</li>`).join('')}</ul>`:''}</article>`).join('')}</div>
 <div class="row"><span></span><a class="btn" href="#impact-match">Test yourself with IMPACT Match →</a></div>`;
 STV.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>$('im-'+b.dataset.go).scrollIntoView({behavior:still.matches?'auto':'smooth',block:'start'}));
 if(stGo){const el=$('im-'+stGo);stGo=null;if(el)requestAnimationFrame(()=>el.scrollIntoView({block:'start'}))}}
@@ -4482,16 +4624,18 @@ if(stGo){const el=$('im-'+stGo);stGo=null;if(el)requestAnimationFrame(()=>el.scr
 /* ===== IMPACT Match: the worksheet (match each definition to its step), putting the steps in order, and Which step? situations ===== */
 const MV=$('v-match');let mt={r:null};
 function matchStart(){mt={r:null}}
-function renderMatch(){if(!D.im)return;if(!mt.r)matchMenu();else if(mt.r==='ws')mWs();else if(mt.r==='ord')mOrd();else mSit()}
+function renderMatch(){if(!D.im)return;if(!mt.r)matchMenu();else if(mt.r==='ws')mWs();else if(mt.r==='ord')mOrd();else if(mt.r==='wq')mWq();else mSit()}
 function matchMenu(){const a=mAll(),S=IM.sits.length;
 const R=[['ws','Worksheet match','Match each definition to its step, like the IMPACT Match sheet.',a.ws?`Best: ${a.ws} / 6`:'6 definitions'],
 ['ord','Put them in order','Tap the six steps in the order a sale moves through them.',a.ord?'Done perfectly':'6 steps'],
-['sit','Which step?','Read what a recruiter is doing and name the step.',a.sit?`Best: ${a.sit} / ${S}`:`${S} situations`]];
-MV.innerHTML=`<div class="card"><div class="qn">IMPACT Match</div><h2 class="fxh">Three ways to test the six steps</h2><p class="hint" style="font-size:15px;margin:0 0 16px">Start with the worksheet, then the order, then real situations.</p>
+['sit','Which step?','Read what a recruiter is doing and name the step.',a.sit?`Best: ${a.sit} / ${S}`:`${S} situations`],
+['wq','Workbook quiz','Questions on the tools and ideas from the IMPACT workbook.',a.wq?`Best: ${a.wq} / ${IM.quiz.length}`:`${IM.quiz.length} questions`]];
+MV.innerHTML=`<div class="card"><div class="qn">IMPACT Match</div><h2 class="fxh">Four ways to test the six steps</h2><p class="hint" style="font-size:15px;margin:0 0 16px">Start with the worksheet, then the order, then real situations, then the workbook.</p>
 <div class="mrounds">${R.map(([k,t,x,s])=>`<button class="opt mround" data-r="${k}"><span><b>${t}</b><small>${x}</small></span><span class="hstat">${s}</span></button>`).join('')}</div></div>`;
 MV.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>mGo(b.dataset.r))}
 function mGo(r){mt={r};if(r==='ws'){mt.order=shuf(IM.steps.map((s,i)=>i));mt.pick={};mt.checked=false}
 else if(r==='ord'){mt.pool=shuf(IM.steps.map((s,i)=>i));mt.seq=[];mt.checked=false}
+else if(r==='wq'){mt.q=shuf(IM.quiz.map((s,i)=>i));mt.n=0;mt.sc=0;mt.you=null;mt.opts=null;mt.missed=[]}
 else{mt.q=shuf(IM.sits.map((s,i)=>i));mt.n=0;mt.sc=0;mt.you=null;mt.missed=[]}renderMatch();scrollTo(0,0)}
 const mHead=t=>`<div class="row" style="margin:0 0 10px"><span class="hint">${t} · <button class="lnk" id="mback">All rounds</button></span></div>`;
 const mBack=()=>{$('mback').onclick=()=>{mt={r:null};renderMatch();scrollTo(0,0)}};
@@ -4525,6 +4669,34 @@ ${a?`<div class="fb ${ok?'ok':'bad'}" role="status">${ok?'Correct.':`Not quite. 
 mBack();MV.querySelectorAll('.imopts .opt').forEach(b=>b.onclick=()=>mPick(b.dataset.k));$('snext').onclick=mNext;if(a)$('snext').focus({preventScroll:true})}
 function mPick(k){if(mt.r!=='sit'||mt.you!==null||mt.n>=mt.q.length)return;mt.you=k;const ok=IM.sits[mt.q[mt.n]][0]===k;if(ok)mt.sc++;else mt.missed.push(mt.q[mt.n]);buzz(ok?15:[40,60,40]);mSit()}
 function mNext(){if(mt.r!=='sit'||mt.you===null)return;mt.n++;mt.you=null;mSit();scrollTo(0,0)}
+
+/* ===== IMPACT Workbook: the participant workbook, module by module ===== */
+const GV=$('v-guide');let gMod='F';
+function gColor(k){const s=IM.steps.find(x=>x.k===k);return s?s.c:'#9aa7bd'}
+function gLine(b){const i=b.indexOf('|');return i<0?esc(b):`<b>${esc(b.slice(0,i))}</b>${b.length>i+1?' '+esc(b.slice(i+1)):''}`}
+function renderGuide(){if(!D.im)return;const m=IM.guide.find(x=>x.k===gMod)||IM.guide[0],i=IM.guide.indexOf(m),c=gColor(m.k);
+GV.innerHTML=`<p class="blintro">The IMPACT Selling participant workbook in plain words, one module at a time.</p>
+<div class="gtabs" role="tablist" aria-label="Workbook modules">${IM.guide.map(g=>`<button role="tab" aria-selected="${g===m}" data-g="${g.k}" style="--c:${gColor(g.k)}">${g.k.length===1&&'IMPACT'.includes(g.k)?`<b>${g.k}</b>`:''}${esc(g.n)}</button>`).join('')}</div>
+<h2 class="gmh" style="--c:${c}">${i>0&&i<7?`<span class="hnk">Module ${i+1} · Step ${i}</span>`:`<span class="hnk">Module ${i+1}</span>`}${esc(m.n)}</h2>
+<div class="ggrid">${m.sec.map(([t,x])=>`<article class="card gsec" style="--c:${c}"><h3>${esc(t)}</h3>${Array.isArray(x)?`<ul>${x.map(b=>`<li>${gLine(b)}</li>`).join('')}</ul>`:`<p>${esc(x)}</p>`}</article>`).join('')}</div>
+<div class="row">${i>0?`<button class="btn ghost" data-g="${IM.guide[i-1].k}">← ${esc(IM.guide[i-1].n)}</button>`:'<span></span>'}${i<IM.guide.length-1?`<button class="btn" data-g="${IM.guide[i+1].k}">${esc(IM.guide[i+1].n)} →</button>`:`<a class="btn" href="#impact-match">Take the Workbook quiz →</a>`}</div>`;
+GV.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{gMod=b.dataset.g;renderGuide();const t=GV.querySelector('.gtabs [aria-selected=true]');if(b.closest('.row'))scrollTo(0,0);else if(t)t.focus({preventScroll:true})})}
+
+/* ===== Workbook quiz round inside IMPACT Match ===== */
+function mWq(){const N=mt.q.length;
+if(mt.n>=N){const p=Math.round(mt.sc/N*100);if(N===IM.quiz.length)mSave('wq',mt.sc);
+MV.innerHTML=mHead('Workbook quiz')+`<div class="card"><div class="qn">Workbook quiz</div><div class="big">${mt.sc} / ${N}</div><p class="hint" style="font-size:16px;margin:0">${p}% right.${mt.missed.length?' The ones you missed are below.':' A clean sweep.'}</p>
+<div class="row" style="justify-content:flex-start">${mt.missed.length?`<button class="btn" id="wretry">Retry the ${mt.missed.length} missed</button>`:''}<button class="btn ghost" id="wall">Shuffle all ${IM.quiz.length}</button></div>
+${mt.missed.length?`<ul class="miss">${mt.missed.map(i=>`<li>${esc(IM.quiz[i][0])}<small>Answer: ${esc(IM.quiz[i][1])}</small></li>`).join('')}</ul>`:''}</div>`;mBack();
+const r=$('wretry');if(r)r.onclick=()=>{mt={r:'wq',q:shuf(mt.missed.slice()),n:0,sc:0,you:null,opts:null,missed:[]};mWq();scrollTo(0,0)};$('wall').onclick=()=>mGo('wq');return}
+const [q,ans,wr,ex]=IM.quiz[mt.q[mt.n]];if(!mt.opts)mt.opts=shuf([ans,...wr]);const a=mt.you!==null,ok=a&&mt.opts[mt.you]===ans;
+MV.innerHTML=mHead('Workbook quiz')+`<div class="bar"><i style="width:${(mt.n+(a?1:0))/N*100}%"></i></div><div class="card"><div class="qn">Question ${mt.n+1} of ${N} · Score ${mt.sc}</div><p class="q">${esc(q)}</p>
+<div class="opts wqopts">${mt.opts.map((o,j)=>`<button class="opt${a?(o===ans?' correct':j===mt.you?' wrong':' dim'):''}" data-j="${j}"${a?' disabled':''}><span class="ltr">${'ABCD'[j]}</span>${esc(o)}</button>`).join('')}</div>
+${a?`<div class="fb ${ok?'ok':'bad'}" role="status">${ok?'Correct.':'Not quite. The answer is: '+esc(ans)}</div><p class="fxe">${esc(ex)}</p>`:''}
+<div class="row"><span class="hint mouse">Press 1–4 to answer, Enter for next</span><span></span><button class="btn" id="wnext"${a?'':' disabled'}>${mt.n+1<N?'Next question':'See results'}</button></div></div>`;
+mBack();MV.querySelectorAll('.wqopts .opt').forEach(b=>b.onclick=()=>wqPick(+b.dataset.j));$('wnext').onclick=wqNext;if(a)$('wnext').focus({preventScroll:true})}
+function wqPick(j){if(mt.r!=='wq'||mt.you!==null||mt.n>=mt.q.length||!mt.opts)return;mt.you=j;const ok=mt.opts[j]===IM.quiz[mt.q[mt.n]][1];if(ok)mt.sc++;else mt.missed.push(mt.q[mt.n]);buzz(ok?15:[40,60,40]);mWq()}
+function wqNext(){if(mt.r!=='wq'||mt.you===null)return;mt.n++;mt.you=null;mt.opts=null;mWq();scrollTo(0,0)}
 
 /* ===== Carry-over: the old address sends saved progress in the link. Only fills in what this browser lacks, and every value is checked ===== */
 (()=>{const m=location.hash.match(/^#carry=([\w-]+)(?:&to=([a-z0-9-]*))?$/);if(!m)return;
