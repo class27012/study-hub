@@ -1,9 +1,10 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Study Hub</title>
+<meta name="claude:search" content="An Air Force recruiter study site with three guides: STAMPS benefits, the Recruiter Course workbook and the IMPACT sales model. People search, read notes, flip flashcards, take quizzes and play study games. Air Force blue and white with red must-know badges and postage-stamp letters. Also a flashcard app, exam prep or training hub.">
 <meta name="description" content="Learn all 48 Air Force benefits across the six STAMPS pillars with five study modes, Jeopardy and Stamp It.">
-<meta name="theme-color" content="#111722">
+<meta name="theme-color" content="#0f2252">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a focused study tool, calm and quick; feedback is instant and plain.
    IDEA: a recruiter's flash-card box: decks, tabs, cards you sort into pillars.
@@ -463,6 +464,69 @@ header{margin-bottom:14px}
 #nunits::-webkit-scrollbar,.gtabs::-webkit-scrollbar,#sf::-webkit-scrollbar,#qset::-webkit-scrollbar{display:none}
 #nunits>*,.gtabs>*,#sf>*,#qset>*{flex:none}
 .mk2{grid-template-columns:1fr}}
+/* ===== Redesign: Air Force blue and white with roundel red, condensed titles, flat colour fields ===== */
+:root{--bg:#0a1120;--card:#121b2e;--card2:#0d1525;--line:#243150;--text:#f2f5fa;--muted:#a6b3c8;--hi:#7fa9ff;--af:#2f63e6;--band:#0f2252;--red:#e0393e}
+html,body{font-family:"Barlow",system-ui,sans-serif;font-size:16.5px}
+h1,h2,.big,.brand,.gcard h2,.hgame h3{font-family:"Barlow Condensed","Barlow",system-ui,sans-serif;letter-spacing:0}
+.brand{font-size:24px;font-weight:800}
+.brand:before{content:"";display:inline-block;width:12px;height:12px;margin-right:9px;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px #fff,0 0 0 6px var(--af);vertical-align:1px}
+#v-hub:before{display:none}
+header{position:relative;z-index:2}
+@media(max-width:600px){.brand{font-size:21px}.brand:before{width:9px;height:9px;margin-right:7px;box-shadow:0 0 0 2px #fff,0 0 0 4px var(--af)}header{gap:8px 6px}.dsw a{padding:6px 7px}.brand{font-size:20px}.hsrch{padding:8px 9px}}
+.hx,.ghero{position:relative;isolation:isolate;max-width:none;padding:30px 0 48px;margin-bottom:30px}
+.hx:before,.ghero:before{content:"";position:absolute;z-index:-1;top:-200px;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);background:var(--band);border-bottom:4px solid var(--red)}
+#v-hub>.hx:first-child~.hx:before{display:none}
+.eyebrow{font-size:16px;font-weight:600;letter-spacing:0;text-transform:none;color:#c9d6f2}
+.eyebrow i{display:none}
+.hx h1,.ghero h1{font-size:clamp(46px,6.6vw,80px);line-height:1;letter-spacing:0;font-weight:800;margin:10px 0 16px}
+.hx h1 em,.ghero h1 em{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#fff}
+.hx .lead,.ghero .lead{color:#d3ddf0}
+.hx .where{color:#b9c7e2}
+.hnk{letter-spacing:0;text-transform:none;font-size:13.5px;font-weight:700}
+.mustk{letter-spacing:.02em;text-transform:none;font-size:12.5px;background:var(--red)}
+.srw{text-transform:none;letter-spacing:0;font-size:13px;font-weight:600}
+.afsc{border-color:rgba(255,255,255,.25);background:rgba(255,255,255,.06)}
+.afsc span{text-transform:none;letter-spacing:0;font-size:14px;font-weight:600;color:#c9d6f2}
+.afsc span:first-child{background:#fff;color:var(--band);font-weight:800}
+.afsc b{font-family:"Barlow Condensed",sans-serif;font-size:24px}
+.btn{background:var(--af);color:#fff;border-radius:12px}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn.warn{background:var(--bad);color:#fff}
+.hx .btn.ghost,.ghero .btn.ghost{border-color:rgba(255,255,255,.35);color:#fff}
+.hbig:not(.ghost){box-shadow:0 10px 26px rgba(0,0,0,.3)}
+.hx .hbig:not(.ghost){background:#fff;color:var(--band)}
+.hsbar{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);color:#d3ddf0}
+.hsbar:hover{background:rgba(255,255,255,.12);border-color:#fff;color:#fff}
+.hsbar kbd{color:#d3ddf0;border-color:rgba(255,255,255,.3)}
+.card{border-radius:16px}
+.hprog{background:var(--card)}
+.gcard{background:var(--card);border-radius:18px;padding:28px}
+.gcard:before{display:none}
+.gcard .hnk{color:var(--hi)}
+.gcard h2{font-size:clamp(32px,3.6vw,40px);font-weight:800;line-height:1}
+.gnums b{font-family:"Barlow Condensed",sans-serif;font-size:30px;line-height:1.1}
+.hgame{background:color-mix(in srgb,var(--c) 9%,var(--card));border-radius:18px}
+.hgame h3{font-size:36px;font-weight:800;line-height:1}
+.hsec{margin:44px 0 16px}
+.hsec h2{font-size:32px;font-weight:800;line-height:1}
+.hsec span{font-size:15px}
+.hmode{border-radius:16px}
+.hmode:hover{border-color:var(--hi);background:var(--card)}
+.hico{stroke:var(--hi);background:rgba(127,169,255,.12)}
+.hkv b{font-family:"Barlow Condensed",sans-serif;font-size:32px;line-height:1.05}
+.hring b{font-family:"Barlow Condensed",sans-serif;font-size:30px}
+.dsw a[aria-current=page],.pill[aria-pressed=true]{background:#fff;color:var(--band);border-color:#fff}
+.tabs a[aria-selected=true]{border-bottom-color:var(--red)}
+.gart{max-width:520px;gap:18px;margin-bottom:56px}
+.gart .hstamp{text-decoration:none}
+.gart .hstamp b{font-size:clamp(56px,8vw,92px)}
+.gart .hstamp span{font-size:13px;max-width:10ch}
+.gart .hpm{right:-6px;bottom:-70px}
+.hstamp span{text-transform:none}
+.big{font-weight:800}
+.gmh{font-family:"Barlow Condensed",sans-serif;font-size:40px;line-height:1}
+.srch h1{font-size:44px;font-weight:800}
+@media(max-width:720px){.hx,.ghero{padding:16px 0 36px}.gart{max-width:360px;margin:0 auto 50px}.gart .hpm{right:-4px;bottom:-60px}}
 @media(max-width:520px){
 .hmodes>.hmode:last-child:nth-child(odd){grid-column:auto}
 .hmodes>.hmode:last-child:nth-child(3n+1){display:grid;grid-template-columns:40px minmax(0,1fr);align-items:start;column-gap:14px}
@@ -4570,10 +4634,11 @@ return `<article class="gcard" style="--g:${d.grad};--c:${d.cats[0].c}"><span cl
 <div class="pg gpg"><i style="width:${pct}%"></i></div>
 <div class="hx-cta"><a class="btn hbig" href="#${d.id}">Open ${esc(d.short||d.title)} <span aria-hidden="true">→</span></a>${lmd?`<a class="btn ghost hbig" href="#${lm}">Continue: ${esc(lmd[1])}</a>`:''}</div></article>`};
 const S=DECKS.find(d=>d.id==='stamps'),B=DECKS.find(d=>d.wb),I=DECKS.find(d=>d.im),jump=[[S,'jeopardy','Jeopardy','STAMPS team game with real-world scenarios'],[S,'scenarios','Scenarios','Name the benefit a recruit needs'],[B,'notes','Workbook Notes','Read and search every unit'],[B,'facts','Fact Quiz',`${B.wb.facts.length} questions from the workbook`],[I,'match','IMPACT Match','Match each step to its definition'],[I,'steps','The six steps','Each IMPACT step’s purpose and principles'],[I,'bti','Talent Index','Must know: the HOW, the WHY and the WILL']];
-$('v-hub').innerHTML=`<section class="ghero"><span class="eyebrow"><i style="background:linear-gradient(90deg,${[...S.cats,...B.cats].map(c=>c.c).join(',')})"></i>Air Force recruiting study guides</span>
+$('v-hub').innerHTML=`<section class="ghero hx"><div><span class="eyebrow"><i style="background:linear-gradient(90deg,${[...S.cats,...B.cats].map(c=>c.c).join(',')})"></i>Air Force recruiting study guides</span>
 <div class="afsc"><span>AFSC</span><b>8R000</b><span>Air Force Recruiter</span></div>
 <h1>Study Hub.<br><em>Pick a guide.</em></h1>
-<p class="lead">${['One','One','Two','Three','Four','Five'][DECKS.length]||DECKS.length} study guides, each with its own home page, flashcards, quizzes and games. Progress saves separately for each one.</p><a class="hsbar" href="#search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><span>Search all three guides: benefits, topics, acronyms, IMPACT…</span><kbd class="mouse">/</kbd></a></section>
+<p class="lead">${['One','One','Two','Three','Four','Five'][DECKS.length]||DECKS.length} study guides, each with its own home page, flashcards, quizzes and games. Progress saves separately for each one.</p><a class="hsbar" href="#search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><span>Search all three guides: benefits, topics, acronyms, IMPACT…</span><kbd class="mouse">/</kbd></a></div>
+<div class="hx-art gart" aria-hidden="true">${[[S,'S',S.cats[0].c],[B,'W',B.cats[3].c],[I,'I',I.cats[0].c]].map(([d,l,c],i)=>`<a class="hstamp" href="#${d.id}" tabindex="-1" style="--c:${c};--r:${[-6,4,-3][i]}deg;--d:${i*90}ms"><b>${l}</b><span>${esc(d.title)}</span><small>${d.items.length}</small></a>`).join('')}<div class="hpm">STUDY HUB<br><b>★ 8R000 ★</b><br>USAF</div></div></section>
 <div class="gguides">${guide(S,'Study guide 1','All 48 Air Force benefits across the six STAMPS pillars. Learn them, then match real recruits to the right benefit.',`<div><b>${S.scen?S.scen.length:0}</b>scenarios</div>`)}
 ${guide(B,'Study guide 2','The Air Force Recruiter Course student workbook, unit by unit, with notes, acronyms and page numbers.',`<div><b>${B.wb.facts.length}</b>fact questions</div>`)}
 ${guide(I,'Study guide 3','The six-step recruiter sales process, from Investigate to Tie-It-Up, with the IMPACT Match worksheet.',`<div><b>${I.im.sits.length}</b>situations</div>`)}</div>
