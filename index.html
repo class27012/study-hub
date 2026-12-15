@@ -435,6 +435,40 @@ kbd{padding:1px 7px;border:1px solid var(--line);border-bottom-width:2px;border-
 @keyframes sflash{0%,40%{box-shadow:0 0 0 3px var(--hi)}100%{box-shadow:none}}
 @media(max-width:600px){.hsrch span{display:none}.hsrch{padding:8px 10px}.srch h1{font-size:28px}.hsbar .mouse{display:none}}
 @media(prefers-reduced-motion:reduce){.gsec.sflash{animation:none;box-shadow:0 0 0 3px var(--hi)}}
+/* ===== Cleaner layout: one row of tabs, sideways-scrolling filter rows on phones, no lone cards at the end of a grid ===== */
+.tabs:not([hidden]){position:relative;display:flex;flex-wrap:nowrap;gap:4px;width:100%;margin:2px 0 0;padding:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;padding:10px 12px 12px;border-radius:0;border-bottom:2px solid transparent;margin-bottom:-1px;font-size:14px;text-align:left;white-space:nowrap;transition:color .15s,border-color .15s}
+.tabs a:hover{color:var(--text)}
+.tabs a[aria-selected=true]{background:none;color:var(--text);border-bottom-color:var(--hi)}
+.tabs a:focus-visible{outline-offset:-2px}
+header{margin-bottom:22px}
+.hsec{align-items:baseline}
+.hmodes>.hmode:last-child:nth-child(3n+1){grid-column:1/-1;display:grid;grid-template-columns:40px minmax(0,1fr) auto;column-gap:16px;align-items:center}
+.hmodes>.hmode:last-child:nth-child(3n+1) .hico{grid-row:span 2;margin:0}
+.hmodes>.hmode:last-child:nth-child(3n+1) p{margin:0}
+.hmodes>.hmode:last-child:nth-child(3n+1) .hstat{grid-column:3;grid-row:1/span 2}
+.mk2{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:960px){
+.hmodes>.hmode:last-child:nth-child(3n+1){grid-column:auto;display:block}
+.hmodes>.hmode:last-child:nth-child(3n+1) .hico{margin:0 0 12px}
+.hmodes>.hmode:last-child:nth-child(3n+1) p{margin:0 0 14px}
+.hmodes>.hmode:last-child:nth-child(odd){grid-column:1/-1}
+.mk2{grid-template-columns:1fr 1fr}.mk2>:last-child:nth-child(odd){grid-column:1/-1}}
+@media(max-width:600px){
+header{margin-bottom:14px}
+.tabs:not([hidden]){display:flex}
+.tabs a{padding:9px 10px 11px;font-size:13.5px;text-align:left}
+#nunits,.gtabs,#sf,#qset{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:-12px;margin-right:-12px;padding:3px 12px 6px}
+#nunits::-webkit-scrollbar,.gtabs::-webkit-scrollbar,#sf::-webkit-scrollbar,#qset::-webkit-scrollbar{display:none}
+#nunits>*,.gtabs>*,#sf>*,#qset>*{flex:none}
+.mk2{grid-template-columns:1fr}}
+@media(max-width:520px){
+.hmodes>.hmode:last-child:nth-child(odd){grid-column:auto}
+.hmodes>.hmode:last-child:nth-child(3n+1){display:grid;grid-template-columns:40px minmax(0,1fr);align-items:start;column-gap:14px}
+.hmodes>.hmode:last-child:nth-child(3n+1) .hico{margin:0;grid-row:span 3}
+.hmodes>.hmode:last-child:nth-child(3n+1) .hstat{grid-column:2;grid-row:auto}
+.hmodes>.hmode:last-child:nth-child(3n+1) p{margin:0 0 8px}}
 </style></head><body><main id="main">
 <header><a class="brand" href="#home">Study Hub</a><nav class="dsw" id="dsw" aria-label="Study guides"><a href="#stamps" data-d="stamps">STAMPS</a><a href="#workbook" data-d="workbook"><span class="dl">Recruiter </span>Workbook</a><a href="#impact" data-d="impact">IMPACT</a></nav><a class="hsrch" id="hsrch" href="#search" aria-label="Search all guides"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><span>Search</span></a><span class="crumb" id="crumb"></span><nav class="tabs" id="tabs" role="tablist" hidden></nav></header>
 <section id="v-hub"></section>
@@ -4034,7 +4068,7 @@ $('main').className=(m==='quiz'||m==='cards'||m==='scenarios'||m==='game'||m==='
 if(m==='hub'){tabs.hidden=true;$('crumb').textContent='';renderHome();document.title='Study Hub'}
 else{tabs.hidden=false;$('crumb').textContent='/ '+D.title;if(m!=='progress'&&m!=='home')try{localStorage.setItem(D.id==='stamps'?HUBLAST:HUBLAST+'-'+D.id,D.id+'-'+m)}catch(e){}document.title=D.title+' · Study Hub';
 document.documentElement.style.setProperty('--grad',D.grad);
-tabs.innerHTML=modes(D).map(([k,l])=>`<a role="tab" href="#${D.id}-${k}" aria-selected="${k===m}">${l}</a>`).join('');
+tabs.innerHTML=modes(D).map(([k,l])=>`<a role="tab" href="#${D.id}-${k}" aria-selected="${k===m}">${l}</a>`).join('');{const sel=tabs.querySelector('[aria-selected=true]');requestAnimationFrame(()=>{if(!sel)return;const r=sel.getBoundingClientRect(),t=tabs.getBoundingClientRect();tabs.scrollLeft+=r.left-t.left-(t.width-r.width)/2})}
 if(m==='progress')renderProg();if(m==='home'){if(D.wb)wbHome();else if(D.im)imHome();else renderHub()}if(m==='steps')renderSteps();if(m==='guide')renderGuide();if(m==='bti')renderBti();if(m==='match')renderMatch();if(m==='notes')renderNotes();if(m==='facts')renderFacts();if(m==='quiz')renderQSet();if(m==='sort')renderPool();if(m==='blank')BV.querySelectorAll('textarea').forEach(blGrow);if(m==='game'){if(gm.st==='idle')gameIntro();else if(gm.st==='over')lbShow()}}scrollTo(0,0)}
 addEventListener('hashchange',route);
 
