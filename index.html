@@ -406,8 +406,37 @@ span.ochip{cursor:default}
 .btimem{margin:16px 0 0;font-size:15px;font-weight:700}
 .wsb.btib{width:auto;padding:0 12px;font-size:14px}
 @media(max-width:900px){.hqlg{grid-template-columns:1fr}.hqlg li{flex-direction:row;align-items:flex-start}}
+/* Search: one box across all three guides */
+.hsrch{display:inline-flex;align-items:center;gap:7px;margin-left:auto;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--text);text-decoration:none;font-weight:700;font-size:14px}
+.hsrch svg,.hsbar svg,.sbox svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.hsrch:hover,.hsrch[aria-current=page]{border-color:var(--hi);color:var(--hi)}
+.hsbar{display:flex;align-items:center;gap:10px;max-width:560px;margin:18px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--muted);text-decoration:none;font-size:16px}
+.hsbar:hover{border-color:var(--hi);color:var(--text)}
+.hsbar span{flex:1}
+kbd{padding:1px 7px;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;font:700 12px ui-monospace,monospace;color:var(--muted)}
+.srch h1{margin:4px 0 14px;font-size:34px;letter-spacing:-.02em}
+.sbox{display:flex;align-items:center;gap:10px;padding:0 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--muted)}
+.sbox:focus-within{border-color:var(--hi)}
+.sbox input{flex:1;min-width:0;padding:15px 0;border:0;background:none;color:var(--text);font:inherit;font-size:18px;outline:none}
+#sf{margin:12px 0 4px}
+#sf .pill b{margin-left:6px;opacity:.7;font-weight:700}
+.sres{display:grid;gap:10px;margin-top:10px}
+.sr{display:block;width:100%;text-align:left;padding:14px 16px;border:1px solid var(--line);border-left:4px solid var(--c);border-radius:12px;background:var(--card);color:var(--text);font:inherit;cursor:pointer}
+.sr:hover{border-color:var(--c)}
+.sr:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
+.sr.smk{box-shadow:0 0 0 1px color-mix(in srgb,#e0393e 45%,transparent)}
+.srw{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.srw .mustk{margin:0}
+.srt{display:block;margin:6px 0 4px;font-size:17px;font-weight:800;line-height:1.3}
+.srx{display:block;color:var(--muted);font-size:15px;line-height:1.5}
+.sr mark{background:color-mix(in srgb,var(--hi) 30%,transparent);color:var(--text);border-radius:3px;padding:0 1px}
+.ssug{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.gsec.sflash{animation:sflash 2.4s ease-out}
+@keyframes sflash{0%,40%{box-shadow:0 0 0 3px var(--hi)}100%{box-shadow:none}}
+@media(max-width:600px){.hsrch span{display:none}.hsrch{padding:8px 10px}.srch h1{font-size:28px}.hsbar .mouse{display:none}}
+@media(prefers-reduced-motion:reduce){.gsec.sflash{animation:none;box-shadow:0 0 0 3px var(--hi)}}
 </style></head><body><main id="main">
-<header><a class="brand" href="#home">Study Hub</a><nav class="dsw" id="dsw" aria-label="Study guides"><a href="#stamps" data-d="stamps">STAMPS</a><a href="#workbook" data-d="workbook"><span class="dl">Recruiter </span>Workbook</a><a href="#impact" data-d="impact">IMPACT</a></nav><span class="crumb" id="crumb"></span><nav class="tabs" id="tabs" role="tablist" hidden></nav></header>
+<header><a class="brand" href="#home">Study Hub</a><nav class="dsw" id="dsw" aria-label="Study guides"><a href="#stamps" data-d="stamps">STAMPS</a><a href="#workbook" data-d="workbook"><span class="dl">Recruiter </span>Workbook</a><a href="#impact" data-d="impact">IMPACT</a></nav><a class="hsrch" id="hsrch" href="#search" aria-label="Search all guides"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><span>Search</span></a><span class="crumb" id="crumb"></span><nav class="tabs" id="tabs" role="tablist" hidden></nav></header>
 <section id="v-hub"></section>
 <section id="v-sort" hidden></section>
 <section id="v-quiz" hidden><div class="pills" id="qset"></div><div class="row" style="margin:0 0 10px"><span class="hint" id="qlabel"></span><div class="stats" id="stats"></div></div><div class="bar"><i id="bar"></i></div><div id="app"></div></section>
@@ -416,7 +445,7 @@ span.ochip{cursor:default}
 <section id="v-scenarios" hidden></section>
 <section id="v-jeopardy" hidden></section>
 <section id="v-game" hidden></section>
-<section id="v-steps" hidden></section><section id="v-guide" hidden></section><section id="v-bti" hidden></section><section id="v-match" hidden></section><section id="v-notes" hidden></section><section id="v-facts" hidden></section><section id="v-progress" hidden></section>
+<section id="v-steps" hidden></section><section id="v-guide" hidden></section><section id="v-bti" hidden></section><section id="v-match" hidden></section><section id="v-notes" hidden></section><section id="v-facts" hidden></section><section id="v-progress" hidden></section><section id="v-search" hidden></section>
 </main>
 <script>
 {
@@ -3997,10 +4026,10 @@ const modes=d=>d.wb?WBMODES:d.im?IMMODES:MODES.filter(m=>(m[0]!=='scenarios'&&m[
 /* Words for each study guide: pillar and benefit for STAMPS, unit and topic for the workbook */
 const WD=d=>d.w||{c:'pillar',C:'Pillar',cs:'pillars',s:'sub-category',ss:'sub-categories',S:'Sub-category',Ss:'Sub-categories',i:'benefit',is:'benefits',I:'Benefits'};
 let D=null,view='hub',stDeck=null;
-function route(){const h=decodeURIComponent(location.hash.slice(1));const i=h.lastIndexOf('-');let id=h,m=null;if(i>0){id=h.slice(0,i);m=h.slice(i+1)}
+function route(){const h=decodeURIComponent(location.hash.slice(1));if(h==='search'){showSearch();return}$('hsrch').removeAttribute('aria-current');const i=h.lastIndexOf('-');let id=h,m=null;if(i>0){id=h.slice(0,i);m=h.slice(i+1)}
 const d=DECKS.find(x=>x.id===id);if(d&&!m)m='home';if(!d||!(modes(d).some(x=>x[0]===m)||m==='home')){show('hub');return}
 D=d;if(stDeck!==d){stDeck=d;sortStart();startQuiz(d.every,'All');startCards('all');blankStart();scenStart();jeoStart();gameReset();factsStart();matchStart()}show(m)}
-function show(m){if(m!=='game')gamePause();view=m;const vv=m==='home'?'hub':m;['hub','sort','quiz','cards','blank','scenarios','jeopardy','game','progress','notes','facts','steps','match','guide','bti'].forEach(v=>$('v-'+v).hidden=v!==vv);deckSw(m==='hub'?'':D.id);
+function show(m){if(m!=='game')gamePause();view=m;const vv=m==='home'?'hub':m;['hub','sort','quiz','cards','blank','scenarios','jeopardy','game','progress','notes','facts','steps','match','guide','bti','search'].forEach(v=>$('v-'+v).hidden=v!==vv);deckSw(m==='hub'?'':D.id);
 $('main').className=(m==='quiz'||m==='cards'||m==='scenarios'||m==='game'||m==='facts'||m==='match')?'narrow':'';const tabs=$('tabs');
 if(m==='hub'){tabs.hidden=true;$('crumb').textContent='';renderHome();document.title='Study Hub'}
 else{tabs.hidden=false;$('crumb').textContent='/ '+D.title;if(m!=='progress'&&m!=='home')try{localStorage.setItem(D.id==='stamps'?HUBLAST:HUBLAST+'-'+D.id,D.id+'-'+m)}catch(e){}document.title=D.title+' · Study Hub';
@@ -4510,7 +4539,7 @@ const S=DECKS.find(d=>d.id==='stamps'),B=DECKS.find(d=>d.wb),I=DECKS.find(d=>d.i
 $('v-hub').innerHTML=`<section class="ghero"><span class="eyebrow"><i style="background:linear-gradient(90deg,${[...S.cats,...B.cats].map(c=>c.c).join(',')})"></i>Air Force recruiting study guides</span>
 <div class="afsc"><span>AFSC</span><b>8R000</b><span>Air Force Recruiter</span></div>
 <h1>Study Hub.<br><em>Pick a guide.</em></h1>
-<p class="lead">${['One','One','Two','Three','Four','Five'][DECKS.length]||DECKS.length} study guides, each with its own home page, flashcards, quizzes and games. Progress saves separately for each one.</p></section>
+<p class="lead">${['One','One','Two','Three','Four','Five'][DECKS.length]||DECKS.length} study guides, each with its own home page, flashcards, quizzes and games. Progress saves separately for each one.</p><a class="hsbar" href="#search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><span>Search all three guides: benefits, topics, acronyms, IMPACT…</span><kbd class="mouse">/</kbd></a></section>
 <div class="gguides">${guide(S,'Study guide 1','All 48 Air Force benefits across the six STAMPS pillars. Learn them, then match real recruits to the right benefit.',`<div><b>${S.scen?S.scen.length:0}</b>scenarios</div>`)}
 ${guide(B,'Study guide 2','The Air Force Recruiter Course student workbook, unit by unit, with notes, acronyms and page numbers.',`<div><b>${B.wb.facts.length}</b>fact questions</div>`)}
 ${guide(I,'Study guide 3','The six-step recruiter sales process, from Investigate to Tie-It-Up, with the IMPACT Match worksheet.',`<div><b>${I.im.sits.length}</b>situations</div>`)}</div>
@@ -4739,16 +4768,17 @@ function mPick(k){if(mt.r!=='sit'||mt.you!==null||mt.n>=mt.q.length)return;mt.yo
 function mNext(){if(mt.r!=='sit'||mt.you===null)return;mt.n++;mt.you=null;mSit();scrollTo(0,0)}
 
 /* ===== IMPACT Workbook: the participant workbook, module by module ===== */
-const GV=$('v-guide');let gMod='F';
+const GV=$('v-guide');let gMod='F',gGo=null;
 function gColor(k){const s=IM.steps.find(x=>x.k===k);return s?s.c:'#9aa7bd'}
 function gLine(b){const i=b.indexOf('|');return i<0?esc(b):`<b>${esc(b.slice(0,i))}</b>${b.length>i+1?' '+esc(b.slice(i+1)):''}`}
 function renderGuide(){if(!D.im)return;const m=IM.guide.find(x=>x.k===gMod)||IM.guide[0],i=IM.guide.indexOf(m),c=gColor(m.k);
 GV.innerHTML=`<p class="blintro">The IMPACT Selling participant workbook in plain words, one module at a time.</p>
 <div class="gtabs" role="tablist" aria-label="Workbook modules">${IM.guide.map(g=>`<button role="tab" aria-selected="${g===m}" data-g="${g.k}" style="--c:${gColor(g.k)}">${g.k.length===1&&'IMPACT'.includes(g.k)?`<b>${g.k}</b>`:''}${esc(g.n)}</button>`).join('')}</div>
 <h2 class="gmh" style="--c:${c}">${i>0&&i<7?`<span class="hnk">Module ${i+1} · Step ${i}</span>`:`<span class="hnk">Module ${i+1}</span>`}${esc(m.n)}</h2>
-<div class="ggrid">${m.sec.map(([t,x,mk])=>`<article class="card gsec${mk?' gmust':''}" style="--c:${c}">${mk?'<span class="mustk">Must know</span>':''}<h3>${esc(mk?t.replace(/^MUST KNOW: /,''):t)}</h3>${Array.isArray(x)?`<ul>${x.map(b=>`<li>${gLine(b)}</li>`).join('')}</ul>`:`<p>${esc(x)}</p>`}</article>`).join('')}</div>
+<div class="ggrid">${m.sec.map(([t,x,mk],j)=>`<article id="gs-${j}" class="card gsec${mk?' gmust':''}" style="--c:${c}">${mk?'<span class="mustk">Must know</span>':''}<h3>${esc(mk?t.replace(/^MUST KNOW: /,''):t)}</h3>${Array.isArray(x)?`<ul>${x.map(b=>`<li>${gLine(b)}</li>`).join('')}</ul>`:`<p>${esc(x)}</p>`}</article>`).join('')}</div>
 <div class="row">${i>0?`<button class="btn ghost" data-g="${IM.guide[i-1].k}">← ${esc(IM.guide[i-1].n)}</button>`:'<span></span>'}${i<IM.guide.length-1?`<button class="btn" data-g="${IM.guide[i+1].k}">${esc(IM.guide[i+1].n)} →</button>`:`<a class="btn" href="#impact-match">Take the Workbook quiz →</a>`}</div>`;
-GV.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{gMod=b.dataset.g;renderGuide();const t=GV.querySelector('.gtabs [aria-selected=true]');if(b.closest('.row'))scrollTo(0,0);else if(t)t.focus({preventScroll:true})})}
+GV.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{gMod=b.dataset.g;renderGuide();const t=GV.querySelector('.gtabs [aria-selected=true]');if(b.closest('.row'))scrollTo(0,0);else if(t)t.focus({preventScroll:true})});
+if(gGo!==null){const el=$('gs-'+gGo);gGo=null;if(el){el.classList.add('sflash');requestAnimationFrame(()=>el.scrollIntoView({block:'start'}))}}}
 
 /* ===== Workbook quiz round inside IMPACT Match ===== */
 function mWq(){const N=mt.q.length;
@@ -4770,6 +4800,52 @@ function wqNext(){if(mt.r!=='wq'||mt.you===null)return;mt.n++;mt.you=null;mt.opt
 IM.hql=[['Need','They have a need and are aware of it.','What is the trigger event? Do they recognize the need?'],['Ability & authority','They have the legitimate ability and authority to qualify.','Can you reach the decision makers?'],['Urgency','They feel a sense of urgency about the decision.','Is there a set time frame?'],['Trust','They trust you and the Air Force.','Do you have credibility with them?'],['Will listen','They will listen to you.','Can you get in the door?']];
 IM.bti={tiles:[['HOW','Behaviors','How a person approaches problems, people, pace and procedure','#e0393e'],['WHY','Motivators','Why a person will do something','#4caf3e'],['WILL','Personal skills','Whether a person will do something, based on mental clarity and focus','#2f6fe0']],
 check:[['Behaviors','HOW'],['Motivators','WHY'],['Personal skills','WILL'],['How a person approaches problems, people, pace and procedure','HOW'],['Why a person will do something','WHY'],['Whether a person will do something, based on mental clarity and focus','WILL'],['Mental clarity and focus','WILL'],['Problems, people, pace and procedure','HOW']]};
+/* ===== Search: every benefit, workbook topic, acronym, fact, IMPACT step, workbook section and quiz question in one list ===== */
+const SRV=$('v-search');let sQ='',sF='all',sN=50,sIdx=null;
+const sNorm=s=>String(s).replace(/[’‘]/g,"'").replace(/[“”]/g,'"');
+function sBuild(){const L=[],add=o=>{o.raw=sNorm(o.t+' '+o.x+(o.a?' '+o.a:'')).replace(/'/g,'');o.low=o.raw.toLowerCase();o.traw=sNorm(o.t).replace(/'/g,'');o.tlow=o.traw.toLowerCase();o.n=L.length;L.push(o)},
+st=DECKS.find(d=>d.id==='stamps'),wb=DECKS.find(d=>d.id==='workbook'),div=document.createElement('div'),
+txt=h=>{div.innerHTML=h||'';return div.textContent.replace(/\s+/g,' ').trim()},
+gt=b=>{const i=b.indexOf('|');return i<0?b:b.slice(0,i)+': '+b.slice(i+1)},
+openTopic=n=>{const x=WB.byN[n];if(!x){location.hash='#workbook-notes';return}nt.u=x.ui;nt.q='';nt.open=n;location.hash='#workbook-notes'};
+if(st)st.cats.forEach(c=>c.items.forEach(([n,d])=>add({g:'stamps',ty:'Benefit',w:'STAMPS · '+c.n,t:n,x:d,c:c.c,go:()=>{location.hash='#stamps-cards'}})));
+WB.flat.forEach(x=>{const it=x.it;add({g:'workbook',ty:'Topic',w:`Workbook · Unit ${x.u.L} · ${x.o.name}${it.pg?' · p. '+it.pg:''}`,t:it.n,x:[it.s,it.w?'Applies to '+it.w:'',...(it.k||[]),txt(it.d)].filter(Boolean).join(' · '),a:(it.a||[]).join(' '),c:wb?wb.cats[x.ui].c:'#9aa7bd',go:()=>openTopic(it.n)})});
+Object.entries(WB.gloss).forEach(([k,v])=>add({g:'workbook',ty:'Acronym',w:'Workbook · Acronyms',t:k,x:v,c:'#9aa7bd',go:()=>{nt.u='g';nt.q='';location.hash='#workbook-notes'}}));
+WB.facts.forEach(f=>add({g:'workbook',ty:'Fact quiz',w:`Workbook · ${f.it}${f.pg?' · p. '+f.pg:''}`,t:f.q,x:'Answer: '+f.o[0]+'. '+f.e,c:f.ui>=0&&wb?wb.cats[f.ui].c:'#9aa7bd',low2:1,go:()=>openTopic(f.it)}));
+IM.hql.forEach((h,i)=>add({g:'impact',ty:'Must know',w:'IMPACT · 5 characteristics of a high-quality lead',t:`${i+1}. ${h[0]}`,x:h[1]+' '+h[2],c:'#e0393e',mk:1,go:()=>{gMod='F';gGo=0;location.hash='#impact-guide'}}));
+IM.bti.tiles.forEach(b=>add({g:'impact',ty:'Must know',w:'IMPACT · Brooks Talent Index',t:`${b[0]}: ${b[1]}`,x:b[2],c:b[3],mk:1,go:()=>{location.hash='#impact-bti'}}));
+IM.steps.forEach((s,i)=>{add({g:'impact',ty:'Step '+(i+1),w:'IMPACT · Six steps',t:s.n,x:s.def,c:s.c,go:()=>{stGo=s.k;location.hash='#impact-steps'}});
+s.pts.forEach(p=>add({g:'impact',ty:p[2]===2?'Workbook tool':p[2]===1?'Purpose':'Key principle',w:'IMPACT · '+s.n,t:p[0],x:p[1],c:s.c,go:()=>{stGo=s.k;location.hash='#impact-steps'}}))});
+IM.guide.forEach(m=>m.sec.forEach(([t,x,mk],j)=>add({g:'impact',ty:'Workbook',w:'IMPACT Workbook · '+m.n,t:t.replace(/^MUST KNOW: /,''),x:Array.isArray(x)?x.map(gt).join(' · '):x,c:mk?'#e0393e':gColor(m.k),mk:mk?1:0,go:()=>{gMod=m.k;gGo=j;location.hash='#impact-guide'}})));
+IM.quiz.forEach(([q,a,w,e])=>add({g:'impact',ty:'Quiz',w:'IMPACT · Workbook quiz',t:q.replace(/^MUST KNOW: /,''),x:'Answer: '+a+'. '+e,c:q.startsWith('MUST KNOW: ')?'#e0393e':'#9aa7bd',mk:q.startsWith('MUST KNOW: ')?1:0,low2:1,go:()=>{location.hash='#impact-match'}}));
+IM.sits.forEach(([k,x])=>{const s=IM.steps.find(y=>y.k===k);add({g:'impact',ty:'Situation',w:'IMPACT · Which step?',t:'Situation: '+s.n,x,c:s.c,low2:1,go:()=>{location.hash='#impact-match'}})});
+return L}
+/* Each word must start a word in the entry. A word typed in capitals is an acronym and must match exactly, so DEP finds DEP and not department */
+function sWords(q){return sNorm(q).replace(/'/g,'').trim().split(/\s+/).filter(Boolean).map(w=>{const E=c=>c.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),x=E(w),acr=/^[A-Z0-9&-]{2,}$/.test(w);return{acr,x,h:acr?x:[...w].map(E).join("'?"),r:acr?new RegExp('(^|[^A-Za-z0-9])'+x+'(?![A-Za-z0-9])'):new RegExp('(^|[^a-z0-9])'+x.toLowerCase())}})}
+function sHits(ws){const q=ws.map(w=>w.x).join(' ').toLowerCase();return sIdx.filter(o=>ws.every(w=>w.r.test(w.acr?o.raw:o.low))).map(o=>{let s=(o.mk?4:0)+(o.low2?-4:2);ws.forEach(w=>{if(w.r.test(w.acr?o.traw:o.tlow))s+=4});if(o.tlow===q)s+=12;else if(o.tlow.startsWith(q))s+=3;return[s,o]}).sort((a,b)=>b[0]-a[0]||a[1].n-b[1].n).map(x=>x[1])}
+function sMark(s,ws,cut){const n=sNorm(s);let R=[];ws.forEach(w=>{const r=new RegExp('(^|[^A-Za-z0-9])('+w.h+(w.acr?')(?![A-Za-z0-9])':')'),w.acr?'g':'gi');let m;while((m=r.exec(n))){const a=m.index+m[1].length;R.push([a,a+m[2].length]);if(r.lastIndex<=m.index)r.lastIndex=m.index+1}});
+R.sort((a,b)=>a[0]-b[0]);let from=0,to=n.length,pre='',post='';
+if(cut&&n.length>cut){const f=R.length?R[0][0]:0;from=Math.max(0,f-70);if(from>0){const sp=n.indexOf(' ',from);from=sp>0&&sp<f?sp+1:from;pre='…'}to=Math.min(n.length,from+cut);if(to<n.length){const sp=n.lastIndexOf(' ',to);to=sp>from+40?sp:to;post='…'}}
+let o='',p=from;R.forEach(([a,b])=>{a=Math.max(a,p);b=Math.min(b,to);if(b<=a)return;o+=esc(s.slice(p,a))+'<mark>'+esc(s.slice(a,b))+'</mark>';p=b});if(p<to)o+=esc(s.slice(p,to));return pre+o+post}
+const SG={all:'All',stamps:'STAMPS',workbook:'Recruiter Workbook',impact:'IMPACT',mk:'Must know'};
+function showSearch(){gamePause();view='search';document.querySelectorAll('main > section').forEach(s=>s.hidden=s.id!=='v-search');deckSw('');$('tabs').hidden=true;$('crumb').textContent='/ Search';$('main').className='';$('hsrch').setAttribute('aria-current','page');document.title='Search · Study Hub';renderSearch();const q=$('sq');if(q)q.focus({preventScroll:true})}
+function renderSearch(){if(!sIdx)sIdx=sBuild();
+SRV.innerHTML=`<div class="srch"><h1>Search</h1><label class="sbox"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><input id="sq" type="search" placeholder="Search all three guides" autocomplete="off" spellcheck="false" aria-label="Search all three study guides" aria-controls="sres" value="${esc(sQ)}"></label>
+<div class="pills" id="sf" role="group" aria-label="Filter results"></div><div id="sres" class="sres" aria-live="polite"></div></div>`;
+const q=$('sq');q.oninput=()=>{sQ=q.value;sN=50;sBody()};q.onkeydown=e=>{if(e.key==='Enter'){const b=SRV.querySelector('.sr');if(b){e.preventDefault();b.click()}}};sBody()}
+function sBody(){const ws=sWords(sQ),F=$('sf'),B=$('sres');
+if(!ws.length){F.innerHTML='';const ex=['GI Bill','TRICARE','POP','Primacy','DEP','high-quality lead','Talent Index','MEPS','Value Formula','USERRA'];
+B.innerHTML=`<p class="hint">Type a word or two. Searches all ${sIdx.length.toLocaleString()} entries: STAMPS benefits, workbook topics, acronyms and facts, the IMPACT steps, workbook and quiz. Must-know items come first.</p><div class="ssug">${ex.map(x=>`<button class="pill" data-s="${esc(x)}">${esc(x)}</button>`).join('')}</div>`;
+B.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{sQ=b.dataset.s;$('sq').value=sQ;sBody();$('sq').focus()});return}
+const all=sHits(ws),cnt={all:all.length,stamps:0,workbook:0,impact:0,mk:0};all.forEach(o=>{cnt[o.g]++;if(o.mk)cnt.mk++});
+if(sF!=='all'&&!cnt[sF])sF='all';const L=sF==='all'?all:sF==='mk'?all.filter(o=>o.mk):all.filter(o=>o.g===sF);
+F.innerHTML=Object.keys(SG).filter(k=>k==='all'||cnt[k]).map(k=>`<button class="pill" data-f="${k}" aria-pressed="${sF===k}">${SG[k]}<b>${cnt[k]}</b></button>`).join('');
+F.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{sF=b.dataset.f;sN=50;sBody()});
+B.innerHTML=`<p class="hint" role="status">${L.length?`${L.length} result${L.length===1?'':'s'} for “${esc(sQ.trim())}”${sF!=='all'?' in '+SG[sF]:''}.`:`Nothing matches “${esc(sQ.trim())}”. Try fewer or shorter words.`}</p>
+${L.slice(0,sN).map(o=>`<button class="sr${o.mk?' smk':''}" data-n="${o.n}" style="--c:${o.c}"><span class="srw">${o.mk?'<span class="mustk">Must know</span>':''}<span>${esc(o.w)}</span><span>· ${esc(o.ty)}</span></span><span class="srt">${sMark(o.t,ws)}</span>${o.x?`<span class="srx">${sMark(o.x,ws,260)}</span>`:''}</button>`).join('')}
+${L.length>sN?`<button class="btn ghost" id="smore">Show ${Math.min(50,L.length-sN)} more</button>`:''}`;
+B.querySelectorAll('.sr').forEach(b=>b.onclick=()=>sIdx[+b.dataset.n].go());const mo=$('smore');if(mo)mo.onclick=()=>{sN+=50;sBody()}}
+document.addEventListener('keydown',e=>{if(e.key!=='/'||e.ctrlKey||e.metaKey||e.altKey)return;const a=document.activeElement;if(a&&(/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)||a.isContentEditable))return;e.preventDefault();if(view==='search'){const q=$('sq');if(q)q.focus()}else location.hash='#search'});
 const BTV=$('v-bti');let btq=null;
 function renderBti(){if(!D.im)return;const B=IM.bti;if(!btq)btq={order:shuf(B.check.map((x,i)=>i)),ans:{}};
 const done=Object.keys(btq.ans).length,sc=btq.order.filter(i=>btq.ans[i]===B.check[i][1]).length,col=k=>B.tiles.find(t=>t[0]===k)[3];
