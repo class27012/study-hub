@@ -587,7 +587,25 @@ main.narrow .ptitle{flex-direction:column;align-items:flex-start}
 .hmodes>.hmode:last-child:nth-child(3n+1) .hico{margin:0;grid-row:span 3}
 .hmodes>.hmode:last-child:nth-child(3n+1) .hstat{grid-column:2;grid-row:auto}
 .hmodes>.hmode:last-child:nth-child(3n+1) p{margin:0 0 8px}}
-</style></head><body><main id="main">
+/* ===== Light mode: follows the device setting (or data-theme on the page). The blue hero band and the game boards stay as they are ===== */
+html.lt{color-scheme:light;--bg:#f3f5fa;--card:#fff;--card2:#eef2f8;--s1:#fff;--s2:#f1f4fa;--s3:#e3e9f3;--line:#d4dbe7;--text:#0e1930;--muted:#56637a;--hi:#2457d6;--ok:#13804c;--bad:#c42d43}
+html.lt :is(.card,.hmode,.hp,.hnext,.wbi,.impost,.gsec,.gcard,.sr,.hprog,.hgame,.mkc,.btilink,.hql){box-shadow:0 1px 2px rgba(14,25,48,.06),0 0 0 1px rgba(14,25,48,.08)}
+html.lt .gsec.gmust,html.lt .sr.smk{box-shadow:0 0 0 1px color-mix(in srgb,#e0393e 50%,transparent),0 1px 2px rgba(14,25,48,.06)}
+html.lt :is(.ltr,.zone .L,.tag,.subt,.gkey b,.spectrum span,.hgo,.hmini b,.hp>b,.gst b,.wbp,.wbb h4,.wbin,.impost h4,.wsb,.gmh .hnk,.btig strong,.hgame .hnk){color:color-mix(in srgb,var(--c) 55%,#0b1220)}
+html.lt .gst b{background:color-mix(in srgb,var(--c) 16%,#fff)}
+html.lt .chip{background:#fff;border-color:var(--line);color:var(--text)}
+html.lt .chip:hover{border-color:#8a96ab}
+html.lt .chip.sel{background:#e3eaf8}
+html.lt :is(.blh small.no,.blr li.no>span,.st.l){color:#9a6200}
+html.lt .hqlf em{color:#c42d35}
+html.lt .dsw a[aria-current=page],html.lt .pill[aria-pressed=true]{background:var(--text);color:var(--bg);border-color:var(--text)}
+html.lt .gcard .hnk{color:var(--hi)}
+html.lt .hico{background:rgba(36,87,214,.09)}
+html.lt .mkl a{background:color-mix(in srgb,#e0393e 9%,#fff);box-shadow:0 0 0 1px color-mix(in srgb,#e0393e 22%,transparent)}
+html.lt .mkl a:hover{background:color-mix(in srgb,#e0393e 15%,#fff)}
+/* On the blue band (hero and the header above it) the dark-mode colours stay */
+html.lt :is(.hx,.ghero),html.lt body.band header{--bg:#0f2252;--text:#f2f5fa;--muted:#c3d0ea;--card:#17284f;--card2:#12224a;--s1:#17284f;--s2:#1d3060;--line:rgba(255,255,255,.22);--hi:#9dbcff;color:var(--text)}
+</style><script>{const r=document.documentElement,mq=matchMedia('(prefers-color-scheme: light)'),f=()=>{const t=r.dataset.theme;r.classList.toggle('lt',t?t==='light':mq.matches)};f();mq.addEventListener('change',f);new MutationObserver(f).observe(r,{attributes:true,attributeFilter:['data-theme']})}</script></head><body><main id="main">
 <header><a class="brand" href="#home">Study Hub</a><nav class="dsw" id="dsw" aria-label="Study guides"><a href="#stamps" data-d="stamps">STAMPS</a><a href="#workbook" data-d="workbook"><span class="dl">Recruiter </span>Workbook</a><a href="#impact" data-d="impact">IMPACT</a></nav><a class="hsrch" id="hsrch" href="#search" aria-label="Search all guides"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><span>Search</span></a><span class="crumb" id="crumb"></span><nav class="tabs" id="tabs" role="tablist" hidden></nav></header><div class="ptitle" id="ptitle" hidden></div>
 <section id="v-hub"></section>
 <section id="v-sort" hidden></section>
@@ -4186,7 +4204,7 @@ let D=null,view='hub',stDeck=null;
 function route(){const h=decodeURIComponent(location.hash.slice(1));if(h==='search'){showSearch();return}$('hsrch').removeAttribute('aria-current');const i=h.lastIndexOf('-');let id=h,m=null;if(i>0){id=h.slice(0,i);m=h.slice(i+1)}
 const d=DECKS.find(x=>x.id===id);if(d&&!m)m='home';if(!d||!(modes(d).some(x=>x[0]===m)||m==='home')){show('hub');return}
 D=d;if(stDeck!==d){stDeck=d;sortStart();startQuiz(d.every,'All');startCards('all');blankStart();scenStart();jeoStart();gameReset();factsStart();matchStart()}show(m)}
-function show(m){if(m!=='game')gamePause();view=m;const vv=m==='home'?'hub':m;['hub','sort','quiz','cards','blank','scenarios','jeopardy','game','progress','notes','facts','steps','match','guide','bti','search'].forEach(v=>$('v-'+v).hidden=v!==vv);deckSw(m==='hub'?'':D.id);
+function show(m){document.body.classList.toggle('band',m==='home'||m==='hub');if(m!=='game')gamePause();view=m;const vv=m==='home'?'hub':m;['hub','sort','quiz','cards','blank','scenarios','jeopardy','game','progress','notes','facts','steps','match','guide','bti','search'].forEach(v=>$('v-'+v).hidden=v!==vv);deckSw(m==='hub'?'':D.id);
 $('main').className=(m==='quiz'||m==='cards'||m==='scenarios'||m==='game'||m==='facts'||m==='match')?'narrow':m==='notes'?'read':'';const tabs=$('tabs');
 if(m==='hub'){tabs.hidden=true;$('ptitle').hidden=true;$('crumb').textContent='';renderHome();document.title='Study Hub'}
 else{tabs.hidden=false;$('crumb').textContent='/ '+D.title;if(m!=='progress'&&m!=='home')try{localStorage.setItem(D.id==='stamps'?HUBLAST:HUBLAST+'-'+D.id,D.id+'-'+m)}catch(e){}document.title=D.title+' · Study Hub';
@@ -4994,7 +5012,7 @@ const SG={all:'All',stamps:'STAMPS',workbook:'Recruiter Workbook',impact:'IMPACT
 const PTX={sort:'Drag each item into its group, or tap an item then a group.',quiz:'Pick the right answer. Feedback is instant.',cards:'Flip each card. Mark what you know and what to review.',blank:'Write everything you remember, then check it.',scenarios:'Read what a recruit says and name the benefit they need.',jeopardy:'Solo or team game with real-world scenarios.',game:'Stamp each falling card with the right group.',progress:'What you have mastered and what still needs work.',notes:'Every unit and topic, with the workbook’s page numbers.',facts:'Questions straight from the workbook, with the page for each answer.',steps:'Each step’s purpose, key principles and workbook tools.',guide:'The IMPACT participant workbook in plain words, module by module.',bti:'The HOW, the WHY and the WILL of the Brooks Talent Index.',match:'Four rounds that test the six steps.','workbook-quiz':'Name the unit that covers each topic.'};
 function ptSet(m){const pt=$('ptitle');if(m==='home'||!D){pt.hidden=true;return}const lab=(modes(D).find(x=>x[0]===m)||[0,''])[1];pt.hidden=false;pt.className='ptitle pt-'+m;
 pt.innerHTML=`<h1>${esc(lab)}</h1><p><a href="#${D.id}">${esc(D.title)}</a><span>${esc(PTX[D.id+'-'+m]||PTX[m]||'')}</span></p>`}
-function showSearch(){gamePause();view='search';{const pt=$('ptitle');pt.hidden=false;pt.className='ptitle pt-search';pt.innerHTML='<h1>Search</h1><p><span>Every STAMPS benefit, workbook topic, acronym and IMPACT card in one place.</span></p>'}document.querySelectorAll('main > section').forEach(s=>s.hidden=s.id!=='v-search');deckSw('');$('tabs').hidden=true;$('crumb').textContent='/ Search';$('main').className='';$('hsrch').setAttribute('aria-current','page');document.title='Search · Study Hub';renderSearch();const q=$('sq');if(q)q.focus({preventScroll:true})}
+function showSearch(){gamePause();view='search';document.body.classList.remove('band');{const pt=$('ptitle');pt.hidden=false;pt.className='ptitle pt-search';pt.innerHTML='<h1>Search</h1><p><span>Every STAMPS benefit, workbook topic, acronym and IMPACT card in one place.</span></p>'}document.querySelectorAll('main > section').forEach(s=>s.hidden=s.id!=='v-search');deckSw('');$('tabs').hidden=true;$('crumb').textContent='/ Search';$('main').className='';$('hsrch').setAttribute('aria-current','page');document.title='Search · Study Hub';renderSearch();const q=$('sq');if(q)q.focus({preventScroll:true})}
 function renderSearch(){if(!sIdx)sIdx=sBuild();
 SRV.innerHTML=`<div class="srch"><h1>Search</h1><label class="sbox"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><input id="sq" type="search" placeholder="Search all three guides" autocomplete="off" spellcheck="false" aria-label="Search all three study guides" aria-controls="sres" value="${esc(sQ)}"></label>
 <div class="pills" id="sf" role="group" aria-label="Filter results"></div><div id="sres" class="sres" aria-live="polite"></div></div>`;
