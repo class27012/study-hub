@@ -453,7 +453,7 @@ header{margin-bottom:22px}
 .hmodes>.hmode:last-child:nth-child(3n+1) .hico{grid-row:span 2;margin:0}
 .hmodes>.hmode:last-child:nth-child(3n+1) p{margin:0}
 .hmodes>.hmode:last-child:nth-child(3n+1) .hstat{grid-column:3;grid-row:1/span 2}
-.mk2{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mk2{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:960px){
 .hmodes>.hmode:last-child:nth-child(3n+1){grid-column:auto;display:block}
 .hmodes>.hmode:last-child:nth-child(3n+1) .hico{margin:0 0 12px}
@@ -576,6 +576,7 @@ main.narrow .ptitle{flex-direction:column;align-items:flex-start}
 .mkl a:hover{background:color-mix(in srgb,var(--red) 19%,var(--s1));transform:translateY(-2px)}
 .mkl a:focus-visible{outline:2px solid var(--hi);outline-offset:3px}
 .mkl .mustk{margin:0 0 2px}
+.mkl a:last-child{grid-column:1/-1}
 .mkl b{font-size:19px;line-height:1.2}
 .mkl a>span:last-child{font-size:14.5px;color:var(--muted)}
 @media(max-width:960px){.gguides{grid-template-columns:1fr}.gcard{flex-direction:row}.gtop{flex:none;width:clamp(150px,30%,250px);display:grid;place-items:center}.mkl{grid-template-columns:1fr 1fr}}
@@ -4012,7 +4013,7 @@ sits:[
 IM.tools={
 I:[['Three parts of Investigate','Positioning, prospecting and pre-call planning.'],['Direct Value Statement (DVS)','Your 30-second commercial: the Air Force mission in brief, plus the value and benefits of joining.'],['Key influencer, internal advocate, buffer','The lead’s support team: who sways the decision, who speaks up for you, and who opens or blocks access to the lead.']],
 M:[['Statement of Intention (SOI)','Your purpose said out loud: who you are, why you are talking to this person, your objective, and the value you bring.'],['Match energy and pace','The best way to adapt your behavior style is to match the lead’s energy level and pace.'],['Identify, approach in neutral, adapt','Spot the lead’s DISC style, start in a neutral style, then adjust yours to fit theirs.']],
-P:[['Three-Deep strategy','Follow each question with deeper ones until you reach the emotional “why.”'],['The Stars rule','Star every challenge you can solve. Get at least three before you leave Probe.'],['Summary Statement','Sum up what the lead said matters most. It moves you from Probe to Apply.']],
+P:[['Three-Deep strategy','Follow each question with deeper ones until you reach the emotional “why.”'],['The Stars rule','Star every challenge you can solve. Get at least three before you leave Probe.'],['Summary Statement','Sum up what the lead said matters most. It moves you from Probe to Apply.'],['PAS','Problem, Agitation, Solution: confirm the need, bring the feeling to the surface, then plant the idea of solving it.']],
 A:[['Value Formula','Perceived benefit must outweigh perceived price and emotional cost.'],['POP for objections','Probe the concern with IIV (Identify, Isolate, Validate), Overcome it with verifiable facts, then Proceed by checking it is resolved.'],['Say “recommend”','The word positions you as an expert offering credible solutions. Focus on three to five benefits the lead cares about.']],
 C:[['Prove your claims','Back up what you say with proof that fits the lead’s style: articles, fact sheets, stories, testimonials.'],['Justify the commitment','Demonstrate value with endorsements from satisfied recruits and time with motivated DEPpers.'],['Relieve their fears','Address fears about combat, deployments, change, the unknown, the wrong job, or family and friends.']],
 T:[['Ask as a question or a statement','“When do you want to get started?” or “My recommendation is that we go ahead and get started.”'],['Reinforce the commitment','Congratulate them, assure their satisfaction, and give service beyond what they expect.']]};
@@ -4054,11 +4055,11 @@ IM.guide=[
 ['Bridge to Probe','Ask, “May I ask you a few questions?” Yes moves you to Probe. “Not now” means reschedule and review Meet.']]},
 {k:'P',n:'Probe',sec:[
 ['Goals','Listen for what matters most to the lead, ask open-ended questions that uncover concerns, and summarize so you both understand each other.'],
+['MUST KNOW: PAS: Problem, Agitation, Solution',['P = Problem|Confirm the applicant’s problem or need: “You need money for college, right?”','A = Agitation|Bring their emotional response to the surface: “How would it affect you if you couldn’t pay for it?”','S = Solution|Plant the idea of them finding a solution: “What have you tried so far?”','Not POP|PAS uncovers a need during the Probe step. POP handles an objection during Apply.'],1],
 ['Principles',['Put the lead’s needs, problems and issues first. That serves your interests best.','The right questions get leads to identify, feel and say their needs and problems.','See yourself first as a valued resource for the lead.','To be that resource, first discover what the lead sees as value.']],
 ['Two kinds of questions',['Air Force-focused|About the Air Force, not necessarily the lead. Example: “What have you heard about the Air Force?”','Lead-focused|Uncover the lead’s needs and wants. Example: “How does working with a team help you reach your goals?”','Balance|Lean toward lead-focused questions.']],
 ['Question toolbox',['Universal|Build rapport and credibility.','Feature/benefit|Find out which specific benefits matter to the lead.','Strategic|High-level talk about long-term goals and challenges.','Qualifying|Spot high-quality opportunities and head off common objections.']],
 ['Three-Deep strategy','Don’t stop at one question. Follow up twice more to get to emotions and the “why.” For example: what degree do you want? How would it open doors for you? What else matters for the future you want?'],
-['Problem, Agitation, Solution',['Problem|Confirm the need: “You need money for college, right?”','Agitation|Bring up the feeling: “How would it affect you if you couldn’t pay for it?”','Solution|Plant the idea of solving it: “What have you tried so far?”']],
 ['The Stars rule','Each time you uncover a challenge you can solve, put a star next to it in your notes. Get at least three before you leave Probe. Never settle for one star; more stars mean more value for the lead.'],
 ['Summary Statement','Recap what the lead said is important, check you have it right, and move to Apply. Example: “So you’re trying to accomplish __ and __. Is that right?”'],
 ['What an observer looks for',['Asked permission to ask questions and to take notes.','Questions that let the lead discover their own needs, conversational and not confrontational.','Did not present a solution too early.','Gave a Summary Statement and set next steps.']],
@@ -4114,7 +4115,12 @@ IM.quiz=[
 ['Which is a lead-focused question?','“How does working with a team help you reach your goals?”',['“What have you heard about the Air Force?”','“Have you seen our website?”','“Do you know what the Air Force does?”'],'Lead-focused questions uncover the lead’s own needs and wants.'],
 ['Qualifying questions help you:','Spot high-quality opportunities and head off common objections',['Build rapport at the start','Talk about long-term strategy','List features and benefits'],'Universal = rapport, strategic = long-term, feature/benefit = specific benefits.'],
 ['The Three-Deep strategy means:','Follow a question with deeper ones to reach the emotional “why”',['Ask exactly three questions per meeting','Give three benefits for each need','Check three sources for every claim'],'Don’t settle for one answer; dig until you hit the emotion.'],
-['In Problem, Agitation, Solution, “agitation” means:','Bringing the lead’s emotional response to the surface',['Pushing the lead to decide','Arguing with an objection','Pointing out the competitor’s flaws'],'Confirm the problem, raise the feeling, then plant the idea of a solution.'],
+['MUST KNOW: PAS stands for:','Problem, Agitation, Solution',['Probe, Apply, Solve','Perception, Agitation, Summary','Problem, Action, Support'],'Confirm the problem, bring up the feeling, then plant the idea of a solution.'],
+['MUST KNOW: In PAS, “Problem” means:','Confirming the applicant’s problem or need',['Bringing their emotional response to the surface','Asking where they heard their concern','Listing what the Air Force offers'],'“You need money for college, right?”'],
+['MUST KNOW: In PAS, “Solution” means:','Planting the idea of the applicant finding a solution',['Recommending a specific job','Closing with a commitment date','Giving facts that overcome an objection'],'You ask what they have tried so far. Your recommendation comes later, in Apply.'],
+['MUST KNOW: “How would it affect you if you couldn’t pay for college?” is which part of PAS?','Agitation',['Problem','Solution','None of them'],'It brings the feeling behind the need to the surface.'],
+['MUST KNOW: Which step of IMPACT uses PAS?','Probe',['Meet','Apply','Convince'],'PAS uncovers the need in Probe. POP handles objections in Apply.'],
+['MUST KNOW: In PAS, “Agitation” means:','Bringing the lead’s emotional response to the surface',['Pushing the lead to decide','Arguing with an objection','Pointing out the competitor’s flaws'],'Confirm the problem, raise the feeling, then plant the idea of a solution.'],
 ['Under the Stars rule, before leaving Probe you want at least:','Three stars',['One star','Five stars','Ten stars'],'Never settle for one star.'],
 ['A Summary Statement moves you from:','Probe to Apply',['Meet to Probe','Apply to Convince','Convince to Tie-It-Up'],'It confirms what matters to the lead before you recommend.'],
 ['Needs are ___; wants are ___.','Rational and on the surface; emotional and below the surface',['Emotional; rational','Personal; product-specific','Perception-based; fact-based'],'People get what they need from people who understand what they want.'],
@@ -4712,7 +4718,7 @@ return `<article class="gcard" style="--c:${d.cats[0].c}"><a class="gtop" href="
 <div class="gmeter"><div class="pg gpg"><i style="width:${pct}%"></i></div><span><b>${pct}%</b> mastered</span></div>
 <div class="hx-cta">${lmd?`<a class="btn hbig" href="#${lm}">Continue: ${esc(lmd[1])} <span aria-hidden="true">→</span></a><a class="btn ghost hbig" href="#${d.id}">Open guide</a>`:`<a class="btn hbig" href="#${d.id}">Open ${esc(d.short||d.title)} <span aria-hidden="true">→</span></a>`}</div></div></article>`};
 /* Must know: everything highlighted in the IMPACT workbook. Module and section open that card in the Workbook tab */
-const MK=[['5 characteristics of a high-quality lead','Need, ability and authority, urgency, trust, will listen','F',0],['The threes of IMPACT','Three rules. IMP = understand, ACT = persuade','F',1],['Personal positioning','Perception, Choice, Primacy','I',1],['POP','Probe, Overcome, Proceed','A',1],['IIV','Identify, Isolate, Validate','A',2],['Brooks Talent Index','The HOW, the WHY and the WILL','',0]];
+const MK=[['5 characteristics of a high-quality lead','Need, ability and authority, urgency, trust, will listen','F',0],['The threes of IMPACT','Three rules. IMP = understand, ACT = persuade','F',1],['Personal positioning','Perception, Choice, Primacy','I',1],['POP','Probe, Overcome, Proceed','A',1],['IIV','Identify, Isolate, Validate','A',2],['PAS','Problem, Agitation, Solution','P',1],['Brooks Talent Index','The HOW, the WHY and the WILL','',0]];
 $('v-hub').innerHTML=`<section class="ghero hx"><div><span class="eyebrow">Air Force recruiting study guides</span>
 <div class="afsc"><span>AFSC</span><b>8R000</b><span>Air Force Recruiter</span></div>
 <h1>Study Hub.<br><em>Pick a guide.</em></h1>
@@ -4722,7 +4728,7 @@ $('v-hub').innerHTML=`<section class="ghero hx"><div><span class="eyebrow">Air F
 <div class="gguides">${guide(S,'Study guide 1','All 48 Air Force benefits across the six STAMPS pillars. Learn them, then match real recruits to the right benefit.',`${S.items.length} benefits · ${S.cats.length} pillars · ${S.scen?S.scen.length:0} scenarios`)}
 ${guide(B,'Study guide 2','The Air Force Recruiter Course student workbook, unit by unit, with notes, acronyms and page numbers.',`${B.items.length} topics · ${B.cats.length} units · ${B.wb.facts.length} fact questions`)}
 ${guide(I,'Study guide 3','The six-step recruiter sales process, from Investigate to Tie-It-Up, with the IMPACT Match worksheet.',`${I.items.length} key points · 6 steps · ${I.im.sits.length} situations`)}</div>
-<div class="hsec"><h2>Must know</h2><span>Everything highlighted in the IMPACT workbook</span></div>
+<div class="hsec"><h2>Must know</h2><span>The parts of IMPACT to know by heart</span></div>
 <div class="mkl">${MK.map(([t,x,gm,gs])=>`<a href="${gm?'#impact-guide':'#impact-bti'}"${gm?` data-gm="${gm}" data-gs="${gs}"`:''}><span class="mustk">Must know</span><b>${esc(t)}</b><span>${esc(x)}</span></a>`).join('')}</div>
 <p class="hfoot"><span class="where"></span></p>`;
 $('v-hub').querySelectorAll('[data-gm]').forEach(x=>x.onclick=()=>{gMod=x.dataset.gm;gGo=+x.dataset.gs});setWhere()}
@@ -4868,10 +4874,11 @@ $('v-hub').innerHTML=`<section class="hx">
 <div class="hkv"><div><b>${m}<small> / ${N}</small></b>key points mastered</div><div><b>${a.ws?a.ws+'<small> / 6</small>':'—'}</b>best worksheet</div><div><b>${a.sit?a.sit+'<small> / '+S+'</small>':'—'}</b>best Which step?</div><div><b>${a.wq?a.wq+'<small> / '+IM.quiz.length+'</small>':'—'}</b>best workbook quiz</div><div><b>${wk}</b>need work</div><div><b>${p.hi?p.hi.toLocaleString():'—'}</b>Stamp It high score</div></div>
 <a class="hnext" href="#${id}-${next[0]}"><span class="hnk">Up next</span><b>${next[1]}</b><span>${next[2]}</span><span class="harr" aria-hidden="true">→</span></a>
 </section>
-<div class="hsec"><h2>Must know</h2><span>Everything highlighted in the workbook</span></div>
+<div class="hsec"><h2>Must know</h2><span>The parts of IMPACT to know by heart</span></div>
 <a class="card hql" href="#${id}-guide" data-gm="F"><span class="mustk">Must know</span><h3>The 5 characteristics of a high-quality lead</h3><ol class="hqlg">${IM.hql.map(([w,t,q],i)=>`<li><b>${i+1}</b><div><strong>${esc(w)}</strong>${esc(t)}<small>Ask: ${esc(q)}</small></div></li>`).join('')}</ol><p class="hqlf">The more of the five a lead has, the higher the quality. <em>Most recruiters fail because they settle for #5 alone.</em></p></a>
 <div class="mk2"><a class="card mkc" href="#${id}-guide" data-gm="F"><span class="mustk">Must know</span><h3>The threes of IMPACT</h3><ol><li>Don’t skip a step.</li><li>Don’t leave a step until you have completed it.</li><li>You and your lead must be in the same step at the same time.</li></ol><div class="mkip"><span><b>IMP</b>UNDERSTAND</span><span><b>ACT</b>PERSUADE</span></div></a>
 <a class="card mkc" href="#${id}-guide" data-gm="I"><span class="mustk">Must know</span><h3>Personal positioning</h3><ol><li><b>Perception:</b> creating a perception in the marketplace that you are everywhere.</li><li><b>Choice:</b> making your target segments believe you and the Air Force are their best option.</li><li><b>Primacy:</b> being the expert they hear from first, last and always.</li></ol></a>
+<a class="card mkc" href="#${id}-guide" data-gm="P"><span class="mustk">Must know</span><h3>PAS: uncover the need in Probe</h3><ol><li><b>Problem:</b> confirm the need. “You need money for college, right?”</li><li><b>Agitation:</b> bring the feeling to the surface. “How would it affect you if you couldn’t pay for it?”</li><li><b>Solution:</b> plant the idea of solving it. “What have you tried so far?”</li></ol></a>
 <a class="card mkc" href="#${id}-guide" data-gm="A"><span class="mustk">Must know</span><h3>POP: objections and indifference</h3><ol><li><b>Probe:</b> “What causes you concern?” Then IIV:<div class="mkip iiv"><span><b>I</b>Identify</span><span><b>I</b>Isolate</span><span><b>V</b>Validate</span></div><small class="iivx">Identify the objection, Isolate any other concerns, Validate where they heard it.</small></li><li><b>Overcome:</b> show empathy, then give verifiable facts and data.</li><li><b>Proceed:</b> “Does that resolve your concern?”</li></ol></a></div>
 <a class="card btilink" href="#${id}-bti"><span class="mustk">Must know</span><b>Brooks Talent Index</b><span>The HOW, the WHY and the WILL, on its own page →</span></a>
 <div class="hsec"><h2>Play</h2><span>Test yourself, or race the clock</span></div>
