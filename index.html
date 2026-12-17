@@ -577,10 +577,10 @@ main.narrow .ptitle{flex-direction:column;align-items:flex-start}
 .mkl a:hover{background:color-mix(in srgb,var(--red) 19%,var(--s1));transform:translateY(-2px)}
 .mkl a:focus-visible{outline:2px solid var(--hi);outline-offset:3px}
 .mkl .mustk{margin:0 0 2px}
-.mkl a:last-child{grid-column:span 2}
+.mkl a:last-child:nth-child(3n+2){grid-column:span 2}.mkl a:last-child:nth-child(3n+1){grid-column:1/-1}
 .mkl b{font-size:19px;line-height:1.2}
 .mkl a>span:last-child{font-size:14.5px;color:var(--muted)}
-@media(max-width:960px){.gguides{grid-template-columns:1fr}.gcard{flex-direction:row}.gtop{flex:none;width:clamp(150px,30%,250px);display:grid;place-items:center}.mkl{grid-template-columns:1fr 1fr}.mkl a:last-child{grid-column:auto}}
+@media(max-width:960px){.gguides{grid-template-columns:1fr}.gcard{flex-direction:row}.gtop{flex:none;width:clamp(150px,30%,250px);display:grid;place-items:center}.mkl{grid-template-columns:1fr 1fr}.mkl a:last-child:nth-child(n){grid-column:auto}.mkl a:last-child:nth-child(odd){grid-column:1/-1}}
 @media(max-width:600px){.gcard{flex-direction:column}.gtop{width:auto}.mkl{grid-template-columns:1fr}.ptitle{margin:2px 0 18px}.ptitle h1{font-size:34px}.ptitle p{font-size:14.5px}.pt-game p,.pt-sort p,.pt-jeopardy p{display:none}.pt-game,.pt-sort{margin-bottom:10px}.hsec{margin:40px 0 14px}.hsec h2{font-size:28px}main.narrow .card{padding:20px}}
 @media(max-width:720px){.hx,.ghero{padding:16px 0 36px}.gart{max-width:360px;margin:0 auto 50px}.gart .hpm{right:-4px;bottom:-60px}}
 @media(max-width:520px){
@@ -622,6 +622,29 @@ html.lt :is(.hx,.ghero),html.lt body.band header{--bg:#0f2252;--text:#f2f5fa;--m
 .mun{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:15.5px;line-height:1.5;color:var(--muted)}
 .mun b{color:var(--text)}
 .mus .btig{margin-top:18px}
+.dxg{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.dxg section{border-radius:14px;overflow:hidden;background:color-mix(in srgb,var(--c) 13%,var(--s1))}
+.dxg h3{margin:0;padding:10px 16px;background:var(--c);color:var(--k);display:flex;align-items:baseline;gap:10px;font-size:20px}
+.dxg h3 b{font-size:26px;font-weight:900;line-height:1}
+.dxg h3 span{margin-left:auto;font-size:15px;font-weight:600}
+.dxg section>div{padding:14px 16px 16px}
+.dxg strong{font-size:18px;line-height:1.3;color:var(--text)}
+.dxg p{margin:4px 0 12px;font-size:15.5px;line-height:1.45;color:var(--muted)}
+.dxg ul{list-style:none;margin:0;padding:0;font-size:15.5px;line-height:1.4;color:var(--text)}
+.dxg li{position:relative;padding:3px 0 3px 26px}
+.dxg li:before{position:absolute;left:2px;font-weight:900}
+.dxg .dxy li:before{content:"✓";color:#4cae4f}
+.dxg .dxn li:before{content:"✕";color:#e5544f}
+.dxg .dxn{margin-top:8px}
+.mus .dxh{margin:26px 0 0;font-size:22px;color:var(--text)}
+.dxc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px;text-align:center}
+.dxc>div{border-radius:12px;overflow:hidden;background:color-mix(in srgb,var(--c) 20%,var(--s1))}
+.dxc ul{list-style:none;margin:0;padding:10px 4px;font-size:15px;line-height:1.3;color:var(--text)}
+.dxc .lo{background:var(--s1);color:var(--muted)}
+.dxc li{padding:4px 0}
+.dxc p{margin:0;padding:8px 4px;background:var(--c);color:var(--k);font-weight:800;font-size:17px;line-height:1.2}
+.dxc p span{display:block;font-size:13.5px;font-weight:600}
+@media(max-width:640px){.dxg{grid-template-columns:1fr}.dxc{grid-template-columns:1fr 1fr;gap:12px 8px}}
 .mul{display:inline-block;margin-top:18px;font-size:15px}
 .hsec .lnk{font-size:15px}
 /* Light/dark switch: the icon shows the mode a tap will give you */
@@ -4206,7 +4229,20 @@ IM.quiz=[
 ['MUST KNOW: Put the 3 steps to get ready for a sales call in order:','Set objectives, confirm your appointment, deliver an agenda',['Confirm your appointment, deliver an agenda, set objectives','Deliver an agenda, set objectives, confirm your appointment','Set objectives, deliver an agenda, confirm your appointment'],'The pre-call plan is where you set your objectives.'],
 ['MUST KNOW: What does a good agenda do?','Covers both your goals and the lead’s',['Covers only your goals','Lists every Air Force benefit','Replaces the pre-call plan'],'It also sets expectations, gives the meeting structure and makes you look professional.'],
 ['MUST KNOW: In the lead’s internal support team, who speaks up on your behalf?','The internal advocate',['The key influencer','The buffer','The decision maker'],'The team: key influencer, internal advocate and buffer.'],
-['MUST KNOW: In the lead’s internal support team, who strongly sways the lead’s decisions and shares responsibility for them?','The key influencer',['The internal advocate','The buffer','The recruiter'],'The team: key influencer, internal advocate and buffer.']];
+['MUST KNOW: In the lead’s internal support team, who strongly sways the lead’s decisions and shares responsibility for them?','The key influencer',['The internal advocate','The buffer','The recruiter'],'The team: key influencer, internal advocate and buffer.'],
+['MUST KNOW: In the BTI color matrix, which color is Dominance?','Red',['Yellow','Green','Blue'],'Red is Dominance: results-driven, decisive and goal-oriented.'],
+['MUST KNOW: In the BTI color matrix, which color is Influence?','Yellow',['Red','Green','Blue'],'Yellow is Influence: people-driven, enthusiastic and friendly.'],
+['MUST KNOW: In the BTI color matrix, which color is Steadiness?','Green',['Red','Yellow','Blue'],'Green is Steadiness: low energy, patient and predictable.'],
+['MUST KNOW: In the BTI color matrix, which color is Compliance?','Blue',['Red','Yellow','Green'],'Blue is Compliance: careful, accurate and systematic.'],
+['MUST KNOW: A lead is ambitious, forceful and goal-oriented. Which color are they?','Red (Dominance)',['Yellow (Influence)','Green (Steadiness)','Blue (Compliance)'],'Be clear, specific and brief, and stick to business.'],
+['MUST KNOW: A lead is relaxed, patient and predictable. Which color are they?','Green (Steadiness)',['Red (Dominance)','Yellow (Influence)','Blue (Compliance)'],'Break the ice, stay calm and don’t rush them.'],
+['MUST KNOW: A lead is careful, neat and a perfectionist. Which color are they?','Blue (Compliance)',['Red (Dominance)','Yellow (Influence)','Green (Steadiness)'],'Prepare ahead, use facts and don’t exaggerate.'],
+['MUST KNOW: A lead is magnetic, enthusiastic and demonstrative. Which color are they?','Yellow (Influence)',['Red (Dominance)','Green (Steadiness)','Blue (Compliance)'],'Keep it warm and skip the details unless they ask.'],
+['MUST KNOW: Which color wants testimonials from people they look up to, not a lot of details?','Yellow',['Red','Green','Blue'],'Yellow (Influence) is people-driven.'],
+['MUST KNOW: With which color should you skip small talk and back everything with facts?','Blue',['Yellow','Green','None of them'],'Blue (Compliance) wants accurate, realistic information. Red also wants you to stick to business.'],
+['MUST KNOW: With which color should you start with a personal comment and never force a quick answer?','Green',['Red','Yellow','Blue'],'Green (Steadiness) moves at a slow, steady pace and needs to trust you.'],
+['MUST KNOW: On the BTI chart, words like restless, impatient and impulsive describe someone who is:','Low in green',['High in green','High in blue','Low in red'],'They sit below the green bar. High green is relaxed, patient and steady.'],
+['MUST KNOW: On the BTI chart, words like independent, unsystematic and uninhibited describe someone who is:','Low in blue',['High in blue','High in green','Low in yellow'],'They sit below the blue bar. High blue is careful, systematic and accurate.']];
 DECKS[0].short='STAMPS';
 DECKS.push({id:'impact',title:'IMPACT Sales Model',short:'IMPACT',sub:'The six steps of the recruiter sales process, from Investigate to Tie-It-Up.',blurb:'The six steps, the workbook, IMPACT Match, flashcards and Stamp It.',im:IM,
 w:{c:'step',C:'Step',cs:'steps',s:'part',ss:'parts',S:'Part',Ss:'Parts',i:'key point',is:'key points',I:'Key points'},
@@ -4999,7 +5035,7 @@ function mNext(){if(mt.r!=='sit'||mt.you===null)return;mt.n++;mt.you=null;mSit()
 /* ===== Must Know: one page built from the must-know cards in the workbook modules, plus the Brooks Talent Index ===== */
 const MUV=$('v-must');let muGo=null;
 const MUN={F0:['5 characteristics of a high-quality lead','Need, ability and authority, urgency, trust, will listen'],F1:['The threes of IMPACT','Three rules. IMP = understand, ACT = persuade'],F2:['Trust and value','The keys to success'],F3:['The secret to selling','Be there when they are ready to commit'],F7:['20/60/20','Where is your focus? Be in the end 20%'],F8:['Needs and wants','Needs on the surface, wants underneath'],I1:['Personal positioning','Perception, Choice, Primacy'],I6:['DVS','Direct Value Statement: your 30-second commercial'],I9:['Internal support team','Key influencer, internal advocate, buffer'],I11:['3 steps for a sales call','Set objectives, confirm the appointment, deliver an agenda'],P1:['PAS','Problem, Agitation, Solution'],A1:['POP','Probe, Overcome, Proceed'],A2:['IIV','Identify, Isolate, Validate']};
-const MUST=IM.guide.flatMap((m,mi)=>m.sec.flatMap(([t,x,mk],j)=>{if(!mk)return[];const n=MUN[m.k+j]||[t.replace(/^MUST KNOW: /,''),''];return[{k:m.k,j,m:m.n,step:mi,t:n[0],s:n[1],x}]})).concat({k:'',t:'Brooks Talent Index',s:'The HOW, the WHY and the WILL'});
+const MUST=IM.guide.flatMap((m,mi)=>m.sec.flatMap(([t,x,mk],j)=>{if(!mk)return[];const n=MUN[m.k+j]||[t.replace(/^MUST KNOW: /,''),''];return[{k:m.k,j,m:m.n,step:mi,t:n[0],s:n[1],x}]})).concat({k:'',t:'Brooks Talent Index',s:'The HOW, the WHY and the WILL'},{k:'',dx:1,t:'BTI color matrix',s:'Red, yellow, green and blue: how to tell them apart and sell to each'});
 const muQ=()=>IM.quiz.map((q,i)=>i).filter(i=>IM.quiz[i][0].startsWith('MUST KNOW: '));
 function muQuiz(){mGo('wq');mt.q=shuf(muQ());mt.must=1;if(location.hash==='#impact-match')renderMatch();else location.hash='#impact-match'}
 const muGrid=()=>`<div class="mkl">${MUST.map((c,i)=>`<a href="#impact-must" data-mu="${i}"><span class="mustk">Must know</span><b>${esc(c.t)}</b><span>${esc(c.s)}</span></a>`).join('')}</div>`;
@@ -5012,7 +5048,11 @@ return{r:`<li><b class="mub">${k}</b><div>${w?`<strong>${esc(w)}</strong>`:''}<s
 function renderMust(){if(!D.im)return;const B=IM.bti,nq=muQ().length;
 MUV.innerHTML=`<div class="mutop"><button class="btn" id="muq">Take the Must Know quiz <span aria-hidden="true">→</span></button><span class="hint">${nq} questions, only on what is on this page</span></div>
 <nav class="pills mujump" aria-label="Jump to a topic">${MUST.map((c,i)=>`<button class="pill" data-j="${i}">${esc(i?c.t:'5 characteristics')}</button>`).join('')}</nav>
-${MUST.map((c,i)=>{if(!c.k)return `<article class="card mus bti" id="mu-${i}"><span class="muw">Talent Index</span><h2>${esc(c.t)}</h2><p class="musub">${esc(c.s)}</p><div class="btig">${B.tiles.map(([k,n,d,col])=>`<div style="--c:${col}"><b>THE<br>${k}</b><span><strong>${n}</strong>${d}</span></div>`).join('')}</div><a class="lnk mul" href="#impact-bti">Practice HOW, WHY or WILL</a></article>`;
+${MUST.map((c,i)=>{if(c.dx)return `<article class="card mus" id="mu-${i}"><span class="muw">Talent Index</span><h2>${esc(c.t)}</h2><p class="musub">${esc(c.s)}</p>
+<div class="dxg">${IM.dx.map(d=>`<section style="--c:${d[3]};--k:${d[4]}"><h3><b>${d[0]}</b>${d[1]}<span>${d[2]}</span></h3><div><strong>${d[5]}</strong><p>${d[7]}</p><ul class="dxy" aria-label="Do">${d[8].map(x=>`<li>${x}</li>`).join('')}</ul><ul class="dxn" aria-label="Avoid">${d[9].map(x=>`<li>${x}</li>`).join('')}</ul></div></section>`).join('')}</div>
+<h3 class="dxh">Know the chart</h3><p class="musub">Words above the color bar describe someone high in that color. Words below it describe someone low in it.</p>
+<div class="dxc">${IM.dx.map(d=>`<div style="--c:${d[3]};--k:${d[4]}"><ul aria-label="High ${d[1]}">${d[10].map(x=>`<li>${x}</li>`).join('')}</ul><p>${d[1]}<span>${d[2]}</span></p><ul class="lo" aria-label="Low ${d[1]}">${d[11].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>
+<p class="mun"><b>What each color measures:</b> ${IM.dx.map(d=>`${d[1]}: ${d[6].replace(/^H/,'h')}`).join('. ')}.</p><p class="mun"><b>Where it fits:</b> These colors are the HOW of the Talent Index: behavior.</p><a class="lnk mul" href="#impact-guide" data-mg="M" data-mj="4">See the four styles in the Workbook</a></article>`;if(!c.k)return `<article class="card mus bti" id="mu-${i}"><span class="muw">Talent Index</span><h2>${esc(c.t)}</h2><p class="musub">${esc(c.s)}</p><div class="btig">${B.tiles.map(([k,n,d,col])=>`<div style="--c:${col}"><b>THE<br>${k}</b><span><strong>${n}</strong>${d}</span></div>`).join('')}</div><a class="lnk mul" href="#impact-bti">Practice HOW, WHY or WILL</a></article>`;
 const R=c.x.map(muRow);return `<article class="card mus" id="mu-${i}"><span class="muw">${c.step>0&&c.step<7?`Step ${c.step} · `:''}${esc(c.m)}</span><h2>${esc(c.t)}</h2><p class="musub">${esc(c.s)}</p><ol class="mur">${R.map(x=>x.r||'').join('')}</ol>${R.map(x=>x.n||'').join('')}<a class="lnk mul" href="#impact-guide" data-mg="${c.k}" data-mj="${c.j}">See it in the Workbook</a></article>`}).join('')}`;
 $('muq').onclick=muQuiz;MUV.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>$('mu-'+b.dataset.j).scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}));
 MUV.querySelectorAll('[data-mg]').forEach(a=>a.onclick=()=>{gMod=a.dataset.mg;gGo=+a.dataset.mj})}
@@ -5047,6 +5087,12 @@ function wqNext(){if(mt.r!=='wq'||mt.you===null)return;mt.n++;mt.you=null;mt.opt
 
 /* ===== MUST KNOW: Brooks Talent Index page, and the five characteristics of a high-quality lead ===== */
 IM.hql=[['Need','They have a need and are aware of it.','What is the trigger event? Do they recognize the need?'],['Ability & authority','They have the legitimate ability and authority to qualify.','Can you reach the decision makers?'],['Urgency','They feel a sense of urgency about the decision.','Is there a set time frame?'],['Trust','They trust you and the Air Force.','Do you have credibility with them?'],['Will listen','They will listen to you.','Can you get in the door?']];
+/* Behavior colors: letter, color name, style, header color, header text, driven by, what it measures, how to spot them, do, avoid, words if high, words if low */
+IM.dx=[
+['D','Red','Dominance','#b3261a','#fff','Results-driven','How they handle problems and challenges','Ambitious, forceful, decisive, strong-willed, goal-oriented.',['Be clear, specific and brief','Stick to business','Bring well-organized support material'],['Going off topic','Leaving loopholes or vague points','Looking disorganized'],['Driving','Ambitious','Pioneering','Strong-willed','Determined','Competitive','Decisive','Venturesome'],['Calculating','Cooperative','Hesitant','Cautious','Agreeable','Modest','Peaceful','Unobtrusive']],
+['I','Yellow','Influence','#f0be3f','#1c1503','People-driven','How they influence other people','Enthusiastic, friendly, magnetic, demonstrative.',['Keep it warm and friendly','Skip the details unless they ask','Share testimonials from people they look up to'],['Being short, cold or closed off','Controlling the conversation','Pushing facts and figures'],['Inspiring','Magnetic','Enthusiastic','Persuasive','Convincing','Poised','Optimistic','Trusting'],['Reflective','Factual','Calculating','Skeptical','Logical','Suspicious','Matter-of-fact','Incisive']],
+['S','Green','Steadiness','#35792b','#fff','Low energy, steady pace','How they respond to the pace around them','Patient, relaxed, reliable, predictable, modest.',['Break the ice with something personal','Be soft, calm and logical','Earn their trust with proven products'],['Rushing into the interview','Being pushy or demanding','Forcing quick answers'],['Relaxed','Passive','Patient','Possessive','Predictable','Consistent','Steady','Stable'],['Mobile','Active','Restless','Impatient','Pressure-oriented','Eager','Flexible','Impulsive']],
+['C','Blue','Compliance','#2b5288','#fff','Driven by facts and accuracy','How they respond to rules and procedures','Careful, neat, conservative, perfectionist.',['Prepare ahead of time','Stick to business and back it with facts','Be accurate and realistic'],['Being loud, giddy or too casual','Wasting time on small talk','Being messy or disorganized'],['Cautious','Careful','Exacting','Systematic','Accurate','Open-minded','Balanced judgment','Diplomatic'],['Firm','Independent','Self-willed','Obstinate','Unsystematic','Uninhibited','Arbitrary','Unbending']]];
 IM.bti={tiles:[['HOW','Behaviors','How a person approaches problems, people, pace and procedure','#e0393e'],['WHY','Motivators','Why a person will do something','#4caf3e'],['WILL','Personal skills','Whether a person will do something, based on mental clarity and focus','#2f6fe0']],
 check:[['Behaviors','HOW'],['Motivators','WHY'],['Personal skills','WILL'],['How a person approaches problems, people, pace and procedure','HOW'],['Why a person will do something','WHY'],['Whether a person will do something, based on mental clarity and focus','WILL'],['Mental clarity and focus','WILL'],['Problems, people, pace and procedure','HOW']]};
 /* ===== Search: every benefit, workbook topic, acronym, fact, IMPACT step, workbook section and quiz question in one list ===== */
@@ -5062,7 +5108,8 @@ WB.flat.forEach(x=>{const it=x.it;add({g:'workbook',ty:'Topic',w:`Workbook · Un
 Object.entries(WB.gloss).forEach(([k,v])=>add({g:'workbook',ty:'Acronym',w:'Workbook · Acronyms',t:k,x:v,c:'#9aa7bd',go:()=>{nt.u='g';nt.q='';location.hash='#workbook-notes'}}));
 WB.facts.forEach(f=>add({g:'workbook',ty:'Fact quiz',w:`Workbook · ${f.it}${f.pg?' · p. '+f.pg:''}`,t:f.q,x:'Answer: '+f.o[0]+'. '+f.e,c:f.ui>=0&&wb?wb.cats[f.ui].c:'#9aa7bd',low2:1,go:()=>openTopic(f.it)}));
 IM.hql.forEach((h,i)=>add({g:'impact',ty:'Must know',w:'IMPACT · 5 characteristics of a high-quality lead',t:`${i+1}. ${h[0]}`,x:h[1]+' '+h[2],c:'#e0393e',mk:1,go:()=>{muGo=0;location.hash='#impact-must'}}));
-IM.bti.tiles.forEach(b=>add({g:'impact',ty:'Must know',w:'IMPACT · Brooks Talent Index',t:`${b[0]}: ${b[1]}`,x:b[2],c:b[3],mk:1,go:()=>{muGo=MUST.length-1;location.hash='#impact-must'}}));
+IM.bti.tiles.forEach(b=>add({g:'impact',ty:'Must know',w:'IMPACT · Brooks Talent Index',t:`${b[0]}: ${b[1]}`,x:b[2],c:b[3],mk:1,go:()=>{muGo=MUST.findIndex(c=>!c.k&&!c.dx);location.hash='#impact-must'}}));
+IM.dx.forEach(d=>add({g:'impact',ty:'Must know',w:'IMPACT · BTI color matrix',t:`${d[1]} = ${d[2]} (${d[0]})`,x:`${d[5]}. ${d[7]} Do: ${d[8].join('; ')}. Avoid: ${d[9].join('; ')}. High: ${d[10].join(', ')}. Low: ${d[11].join(', ')}.`,c:d[3],mk:1,go:()=>{muGo=MUST.findIndex(c=>c.dx);location.hash='#impact-must'}}));
 IM.steps.forEach((s,i)=>{add({g:'impact',ty:'Step '+(i+1),w:'IMPACT · Six steps',t:s.n,x:s.def,c:s.c,go:()=>{stGo=s.k;location.hash='#impact-steps'}});
 s.pts.forEach(p=>add({g:'impact',ty:p[2]===2?'Workbook tool':p[2]===1?'Purpose':'Key principle',w:'IMPACT · '+s.n,t:p[0],x:p[1],c:s.c,go:()=>{stGo=s.k;location.hash='#impact-steps'}}))});
 IM.guide.forEach(m=>m.sec.forEach(([t,x,mk],j)=>add({g:'impact',ty:'Workbook',w:'IMPACT Workbook · '+m.n,t:t.replace(/^MUST KNOW: /,''),x:Array.isArray(x)?x.map(gt).join(' · '):x,c:mk?'#e0393e':gColor(m.k),mk:mk?1:0,go:()=>{if(mk){muGo=MUST.findIndex(c=>c.k===m.k&&c.j===j);location.hash='#impact-must';return}gMod=m.k;gGo=j;location.hash='#impact-guide'}})));
