@@ -591,7 +591,7 @@ main.narrow .ptitle{flex-direction:column;align-items:flex-start}
 .hmodes>.hmode:last-child:nth-child(3n+1) p{margin:0 0 8px}}
 /* ===== Light mode: the header switch wins; without a pick it follows the device setting (or data-theme on the page). The blue hero band and the game boards stay as they are ===== */
 html.lt{color-scheme:light;--bg:#f3f5fa;--card:#fff;--card2:#eef2f8;--s1:#fff;--s2:#f1f4fa;--s3:#e3e9f3;--line:#d4dbe7;--text:#0e1930;--muted:#56637a;--hi:#2457d6;--ok:#13804c;--bad:#c42d43}
-html.lt :is(.card,.hmode,.hp,.hnext,.wbi,.impost,.gsec,.gcard,.sr,.hprog,.hgame,.mkc,.btilink,.hql){box-shadow:0 1px 2px rgba(14,25,48,.06),0 0 0 1px rgba(14,25,48,.08)}
+html.lt :is(.card,.hmode,.hp,.hnext,.wbi,.impost,.gsec,.gcard,.sr,.hprog,.hgame,.mkc,.btilink,.hql,.mus){box-shadow:0 1px 2px rgba(14,25,48,.06),0 0 0 1px rgba(14,25,48,.08)}
 html.lt .gsec.gmust,html.lt .sr.smk{box-shadow:0 0 0 1px color-mix(in srgb,#e0393e 50%,transparent),0 1px 2px rgba(14,25,48,.06)}
 html.lt :is(.ltr,.zone .L,.tag,.subt,.gkey b,.spectrum span,.hgo,.hmini b,.hp>b,.gst b,.wbp,.wbb h4,.wbin,.impost h4,.wsb,.gmh .hnk,.btig strong,.hgame .hnk){color:color-mix(in srgb,var(--c) 55%,#0b1220)}
 html.lt .gst b{background:color-mix(in srgb,var(--c) 16%,#fff)}
@@ -607,6 +607,23 @@ html.lt .mkl a{background:color-mix(in srgb,#e0393e 9%,#fff);box-shadow:0 0 0 1p
 html.lt .mkl a:hover{background:color-mix(in srgb,#e0393e 15%,#fff)}
 /* On the blue band (hero and the header above it) the dark-mode colours stay */
 html.lt :is(.hx,.ghero),html.lt body.band header{--bg:#0f2252;--text:#f2f5fa;--muted:#c3d0ea;--card:#17284f;--card2:#12224a;--s1:#17284f;--s2:#1d3060;--line:rgba(255,255,255,.22);--hi:#9dbcff;color:var(--text)}
+/* Must Know page */
+.mutop{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;margin:0 0 16px}
+.mus{margin:0 0 16px;scroll-margin-top:14px;border:0;border-left:5px solid #e0393e}
+.muw{display:block;font-size:13px;font-weight:700;color:var(--muted)}
+.mus h2{margin:2px 0 0;font-size:30px;line-height:1.1;color:var(--text)}
+.musub{margin:4px 0 0;color:var(--muted);font-size:16px}
+.mur{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:14px}
+.mur li{display:flex;gap:14px;align-items:flex-start}
+.mub{flex:none;min-width:44px;height:44px;padding:0 9px;border-radius:10px;display:grid;place-items:center;background:#d5343a;color:#fff;font-size:21px;font-weight:800;line-height:1}
+.mur strong{display:block;font-size:18px;line-height:1.3}
+.mur li>div>span:not(.mkip){font-size:16px;line-height:1.5;color:var(--muted)}
+.mur li>div{min-height:44px;display:flex;flex-direction:column;justify-content:center}
+.mun{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:15.5px;line-height:1.5;color:var(--muted)}
+.mun b{color:var(--text)}
+.mus .btig{margin-top:18px}
+.mul{display:inline-block;margin-top:18px;font-size:15px}
+.hsec .lnk{font-size:15px}
 /* Light/dark switch: the icon shows the mode a tap will give you */
 .thm{all:unset;box-sizing:border-box;cursor:pointer;display:grid;place-items:center;flex:none;width:39px;height:39px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--text);-webkit-tap-highlight-color:transparent}
 .thm:hover{border-color:var(--hi);color:var(--hi)}
@@ -632,7 +649,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 <section id="v-scenarios" hidden></section>
 <section id="v-jeopardy" hidden></section>
 <section id="v-game" hidden></section>
-<section id="v-steps" hidden></section><section id="v-guide" hidden></section><section id="v-bti" hidden></section><section id="v-match" hidden></section><section id="v-notes" hidden></section><section id="v-facts" hidden></section><section id="v-progress" hidden></section><section id="v-search" hidden></section>
+<section id="v-steps" hidden></section><section id="v-guide" hidden></section><section id="v-bti" hidden></section><section id="v-must" hidden></section><section id="v-match" hidden></section><section id="v-notes" hidden></section><section id="v-facts" hidden></section><section id="v-progress" hidden></section><section id="v-search" hidden></section>
 </main>
 <script>
 {
@@ -4217,7 +4234,7 @@ if(view==='hub')renderHome();else if(view==='home'){if(D.wb)wbHome();else if(D.i
 /* ===== Routing: #home, #<deck>-sort, #<deck>-quiz, #<deck>-cards, #<deck>-game, #<deck>-progress ===== */
 const MODES=[['sort','Drag & Drop'],['quiz','Quiz'],['cards','Flashcards'],['blank','Blank Sheet'],['scenarios','Scenarios'],['jeopardy','Jeopardy'],['game','Game'],['progress','Progress']];
 /* The workbook has its own home page, Notes and a Fact Quiz in place of Scenarios and Jeopardy */
-const IMMODES=[['steps','Steps'],['guide','Workbook'],['bti','Talent Index'],['match','Match'],['cards','Flashcards'],['quiz','Quiz'],['sort','Drag & Drop'],['blank','Blank Sheet'],['game','Game'],['progress','Progress']];
+const IMMODES=[['must','Must Know'],['steps','Steps'],['guide','Workbook'],['bti','Talent Index'],['match','Match'],['cards','Flashcards'],['quiz','Quiz'],['sort','Drag & Drop'],['blank','Blank Sheet'],['game','Game'],['progress','Progress']];
 const WBMODES=[['notes','Notes'],['facts','Fact Quiz'],['cards','Flashcards'],['quiz','Unit Quiz'],['sort','Drag & Drop'],['blank','Blank Sheet'],['game','Game'],['progress','Progress']];
 const modes=d=>d.wb?WBMODES:d.im?IMMODES:MODES.filter(m=>(m[0]!=='scenarios'&&m[0]!=='jeopardy')||d.scen);
 /* Words for each study guide: pillar and benefit for STAMPS, unit and topic for the workbook */
@@ -4226,13 +4243,13 @@ let D=null,view='hub',stDeck=null;
 function route(){const h=decodeURIComponent(location.hash.slice(1));if(h==='search'){showSearch();return}$('hsrch').removeAttribute('aria-current');const i=h.lastIndexOf('-');let id=h,m=null;if(i>0){id=h.slice(0,i);m=h.slice(i+1)}
 const d=DECKS.find(x=>x.id===id);if(d&&!m)m='home';if(!d||!(modes(d).some(x=>x[0]===m)||m==='home')){show('hub');return}
 D=d;if(stDeck!==d){stDeck=d;sortStart();startQuiz(d.every,'All');startCards('all');blankStart();scenStart();jeoStart();gameReset();factsStart();matchStart()}show(m)}
-function show(m){document.body.classList.toggle('band',m==='home'||m==='hub');if(m!=='game')gamePause();view=m;const vv=m==='home'?'hub':m;['hub','sort','quiz','cards','blank','scenarios','jeopardy','game','progress','notes','facts','steps','match','guide','bti','search'].forEach(v=>$('v-'+v).hidden=v!==vv);deckSw(m==='hub'?'':D.id);
-$('main').className=(m==='quiz'||m==='cards'||m==='scenarios'||m==='game'||m==='facts'||m==='match')?'narrow':m==='notes'?'read':'';const tabs=$('tabs');
+function show(m){document.body.classList.toggle('band',m==='home'||m==='hub');if(m!=='game')gamePause();view=m;const vv=m==='home'?'hub':m;['hub','sort','quiz','cards','blank','scenarios','jeopardy','game','progress','notes','facts','steps','match','guide','bti','must','search'].forEach(v=>$('v-'+v).hidden=v!==vv);deckSw(m==='hub'?'':D.id);
+$('main').className=(m==='quiz'||m==='cards'||m==='scenarios'||m==='game'||m==='facts'||m==='match')?'narrow':m==='notes'||m==='must'?'read':'';const tabs=$('tabs');
 if(m==='hub'){tabs.hidden=true;$('ptitle').hidden=true;$('crumb').textContent='';renderHome();document.title='Study Hub'}
 else{tabs.hidden=false;$('crumb').textContent='/ '+D.title;if(m!=='progress'&&m!=='home')try{localStorage.setItem(D.id==='stamps'?HUBLAST:HUBLAST+'-'+D.id,D.id+'-'+m)}catch(e){}document.title=D.title+' · Study Hub';
 document.documentElement.style.setProperty('--grad',D.grad);
 tabs.innerHTML=modes(D).map(([k,l])=>`<a role="tab" href="#${D.id}-${k}" aria-selected="${k===m}">${l}</a>`).join('');ptSet(m);{const sel=tabs.querySelector('[aria-selected=true]');requestAnimationFrame(()=>{if(!sel)return;const r=sel.getBoundingClientRect(),t=tabs.getBoundingClientRect();tabs.scrollLeft+=r.left-t.left-(t.width-r.width)/2})}
-if(m==='progress')renderProg();if(m==='home'){if(D.wb)wbHome();else if(D.im)imHome();else renderHub()}if(m==='steps')renderSteps();if(m==='guide')renderGuide();if(m==='bti')renderBti();if(m==='match')renderMatch();if(m==='notes')renderNotes();if(m==='facts')renderFacts();if(m==='quiz')renderQSet();if(m==='sort')renderPool();if(m==='blank')BV.querySelectorAll('textarea').forEach(blGrow);if(m==='game'){if(gm.st==='idle')gameIntro();else if(gm.st==='over')lbShow()}}scrollTo(0,0)}
+if(m==='progress')renderProg();if(m==='home'){if(D.wb)wbHome();else if(D.im)imHome();else renderHub()}if(m==='steps')renderSteps();if(m==='guide')renderGuide();if(m==='bti')renderBti();if(m==='must'){renderMust();if(muGo!==null){const el=$('mu-'+muGo);muGo=null;scrollTo(0,0);if(el){el.classList.add('sflash');requestAnimationFrame(()=>el.scrollIntoView({block:'start'}))}return}}if(m==='match')renderMatch();if(m==='notes')renderNotes();if(m==='facts')renderFacts();if(m==='quiz')renderQSet();if(m==='sort')renderPool();if(m==='blank')BV.querySelectorAll('textarea').forEach(blGrow);if(m==='game'){if(gm.st==='idle')gameIntro();else if(gm.st==='over')lbShow()}}scrollTo(0,0)}
 addEventListener('hashchange',route);
 
 /* ===== Hub: the home page. A hero of six pillar stamps, your progress, then every study mode and game ===== */
@@ -4246,6 +4263,7 @@ jeopardy:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14
 game:'<path d="M5 4h14v16H5z" stroke-dasharray="2 2"/><circle cx="12" cy="12" r="4"/><path d="M9 12h6"/>',
 progress:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
 notes:'<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/>',
+must:'<path d="M6 3h12v18l-6-4.5L6 21z"/><path d="m9 9.5 2.2 2.2L15.5 7.5"/>',
 bti:'<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8-4.3-4.1 5.9-.9z"/>',
 guide:'<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/>',
 steps:'<path d="M3 18h4v-4h4v-4h4V6h6"/><path d="M3 18v2M21 6V4"/>',
@@ -4733,8 +4751,6 @@ return `<article class="gcard" style="--c:${d.cats[0].c}"><a class="gtop" href="
 <div class="gbody"><span class="hnk">${kick}</span><h2><a href="#${d.id}">${esc(d.title)}</a></h2><p>${text}</p><p class="gmeta">${meta}</p>
 <div class="gmeter"><div class="pg gpg"><i style="width:${pct}%"></i></div><span><b>${pct}%</b> mastered</span></div>
 <div class="hx-cta">${lmd?`<a class="btn hbig" href="#${lm}">Continue: ${esc(lmd[1])} <span aria-hidden="true">→</span></a><a class="btn ghost hbig" href="#${d.id}">Open guide</a>`:`<a class="btn hbig" href="#${d.id}">Open ${esc(d.short||d.title)} <span aria-hidden="true">→</span></a>`}</div></div></article>`};
-/* Must know: everything highlighted in the IMPACT workbook. Module and section open that card in the Workbook tab */
-const MK=[['5 characteristics of a high-quality lead','Need, ability and authority, urgency, trust, will listen','F',0],['The threes of IMPACT','Three rules. IMP = understand, ACT = persuade','F',1],['Personal positioning','Perception, Choice, Primacy','I',1],['POP','Probe, Overcome, Proceed','A',1],['IIV','Identify, Isolate, Validate','A',2],['PAS','Problem, Agitation, Solution','P',1],['Brooks Talent Index','The HOW, the WHY and the WILL','',0]];
 $('v-hub').innerHTML=`<section class="ghero hx"><div><span class="eyebrow">Air Force recruiting study guides</span>
 <div class="afsc"><span>AFSC</span><b>8R000</b><span>Air Force Recruiter</span></div>
 <h1>Study Hub.<br><em>Pick a guide.</em></h1>
@@ -4744,10 +4760,10 @@ $('v-hub').innerHTML=`<section class="ghero hx"><div><span class="eyebrow">Air F
 <div class="gguides">${guide(S,'Study guide 1','All 48 Air Force benefits across the six STAMPS pillars. Learn them, then match real recruits to the right benefit.',`${S.items.length} benefits · ${S.cats.length} pillars · ${S.scen?S.scen.length:0} scenarios`)}
 ${guide(B,'Study guide 2','The Air Force Recruiter Course student workbook, unit by unit, with notes, acronyms and page numbers.',`${B.items.length} topics · ${B.cats.length} units · ${B.wb.facts.length} fact questions`)}
 ${guide(I,'Study guide 3','The six-step recruiter sales process, from Investigate to Tie-It-Up, with the IMPACT Match worksheet.',`${I.items.length} key points · 6 steps · ${I.im.sits.length} situations`)}</div>
-<div class="hsec"><h2>Must know</h2><span>The parts of IMPACT to know by heart</span></div>
-<div class="mkl">${MK.map(([t,x,gm,gs])=>`<a href="${gm?'#impact-guide':'#impact-bti'}"${gm?` data-gm="${gm}" data-gs="${gs}"`:''}><span class="mustk">Must know</span><b>${esc(t)}</b><span>${esc(x)}</span></a>`).join('')}</div>
+<div class="hsec"><h2>Must know</h2><span>The parts of IMPACT to know by heart</span><a class="lnk" href="#impact-must">See it all on one page</a></div>
+${muGrid()}
 <p class="hfoot"><span class="where"></span></p>`;
-$('v-hub').querySelectorAll('[data-gm]').forEach(x=>x.onclick=()=>{gMod=x.dataset.gm;gGo=+x.dataset.gs});setWhere()}
+muLinks($('v-hub'));setWhere()}
 
 /* ===== Workbook home: the same layout as the STAMPS home page, for the workbook's units ===== */
 function wbHome(){const d=D,p=prog(d.id),N=d.items.length,ms=mastered(d),m=ms.length,wk=weak(d).length,pct=Math.round(m/N*100),v=fx(),id=d.id,F=WB.facts.length,lq=p.q[p.q.length-1];
@@ -4872,7 +4888,7 @@ const next=!started?['steps','Start with the six steps','Read each step’s purp
 :(a.sit||0)<S?['match','Name the step in real situations',`Get all ${S} Which step? situations right.`]
 :m<N?['quiz','Push toward mastery',`${N-m} key points are not mastered yet. A quick quiz moves them along.`]
 :['game','You know IMPACT cold','Keep it sharp with a round of Stamp It.'];
-const study=[['steps','The six steps','Each step’s purpose, key principles, tools and one-line definition.',`${IM.steps.length} steps · ${N} key points`],['guide','Workbook','The IMPACT Selling workbook in plain words, module by module.',`${IM.guide.length} modules`],
+const study=[['must','Must Know','Everything to know by heart, on one page, with its own quiz.',`${MUST.length} topics · ${muQ().length} questions`],['steps','The six steps','Each step’s purpose, key principles, tools and one-line definition.',`${IM.steps.length} steps · ${N} key points`],['guide','Workbook','The IMPACT Selling workbook in plain words, module by module.',`${IM.guide.length} modules`],
 ['cards','Flashcards','Flip through every key point, or only the ones you miss.',wk?`${wk} need work`:`All ${N}`],
 ['quiz','Quiz','Name the step each key point belongs to, with instant feedback.',lq?`Last: ${Math.round(lq.sc/lq.n*100)}%`:'Not taken yet'],
 ['sort','Drag & Drop','Sort each key point into its step by dragging or tapping.',`${N} key points`],
@@ -4890,13 +4906,8 @@ $('v-hub').innerHTML=`<section class="hx">
 <div class="hkv"><div><b>${m}<small> / ${N}</small></b>key points mastered</div><div><b>${a.ws?a.ws+'<small> / 6</small>':'—'}</b>best worksheet</div><div><b>${a.sit?a.sit+'<small> / '+S+'</small>':'—'}</b>best Which step?</div><div><b>${a.wq?a.wq+'<small> / '+IM.quiz.length+'</small>':'—'}</b>best workbook quiz</div><div><b>${wk}</b>need work</div><div><b>${p.hi?p.hi.toLocaleString():'—'}</b>Stamp It high score</div></div>
 <a class="hnext" href="#${id}-${next[0]}"><span class="hnk">Up next</span><b>${next[1]}</b><span>${next[2]}</span><span class="harr" aria-hidden="true">→</span></a>
 </section>
-<div class="hsec"><h2>Must know</h2><span>The parts of IMPACT to know by heart</span></div>
-<a class="card hql" href="#${id}-guide" data-gm="F"><span class="mustk">Must know</span><h3>The 5 characteristics of a high-quality lead</h3><ol class="hqlg">${IM.hql.map(([w,t,q],i)=>`<li><b>${i+1}</b><div><strong>${esc(w)}</strong>${esc(t)}<small>Ask: ${esc(q)}</small></div></li>`).join('')}</ol><p class="hqlf">The more of the five a lead has, the higher the quality. <em>Most recruiters fail because they settle for #5 alone.</em></p></a>
-<div class="mk2"><a class="card mkc" href="#${id}-guide" data-gm="F"><span class="mustk">Must know</span><h3>The threes of IMPACT</h3><ol><li>Don’t skip a step.</li><li>Don’t leave a step until you have completed it.</li><li>You and your lead must be in the same step at the same time.</li></ol><div class="mkip"><span><b>IMP</b>UNDERSTAND</span><span><b>ACT</b>PERSUADE</span></div></a>
-<a class="card mkc" href="#${id}-guide" data-gm="I"><span class="mustk">Must know</span><h3>Personal positioning</h3><ol><li><b>Perception:</b> creating a perception in the marketplace that you are everywhere.</li><li><b>Choice:</b> making your target segments believe you and the Air Force are their best option.</li><li><b>Primacy:</b> being the expert they hear from first, last and always.</li></ol></a>
-<a class="card mkc" href="#${id}-guide" data-gm="P"><span class="mustk">Must know</span><h3>PAS: uncover the need in Probe</h3><div class="mkip iiv pas"><span><b>P</b>Problem</span><span><b>A</b>Agitation</span><span><b>S</b>Solution</span></div><ol><li><b>Problem:</b> confirm the need. “You need money for college, right?”</li><li><b>Agitation:</b> bring the feeling to the surface. “How would it affect you if you couldn’t pay for it?”</li><li><b>Solution:</b> plant the idea of solving it. “What have you tried so far?”</li></ol></a>
-<a class="card mkc" href="#${id}-guide" data-gm="A"><span class="mustk">Must know</span><h3>POP: objections and indifference</h3><ol><li><b>Probe:</b> “What causes you concern?” Then IIV:<div class="mkip iiv"><span><b>I</b>Identify</span><span><b>I</b>Isolate</span><span><b>V</b>Validate</span></div><small class="iivx">Identify the objection, Isolate any other concerns, Validate where they heard it.</small></li><li><b>Overcome:</b> show empathy, then give verifiable facts and data.</li><li><b>Proceed:</b> “Does that resolve your concern?”</li></ol></a></div>
-<a class="card btilink" href="#${id}-bti"><span class="mustk">Must know</span><b>Brooks Talent Index</b><span>The HOW, the WHY and the WILL, on its own page →</span></a>
+<div class="hsec"><h2>Must know</h2><span>The parts of IMPACT to know by heart</span><a class="lnk" href="#impact-must">See it all on one page</a></div>
+${muGrid()}
 <div class="hsec"><h2>Play</h2><span>Test yourself, or race the clock</span></div>
 <div class="hplay">
 <a class="hgame" href="#${id}-match" style="--c:#f2b84b"><div class="hgtxt"><span class="hnk">Four rounds</span><h3>IMPACT Match</h3><p>Match each definition to its step like the worksheet, put the steps in order, name the step in ${S} situations, then take the ${IM.quiz.length}-question workbook quiz.</p><span class="hgo">${a.ws?`Best worksheet: ${a.ws} / 6 →`:'Start matching →'}</span></div><div class="hmini" style="--n:6">${d.cats.map(c=>`<b style="--c:${c.c}">${esc(c.l)}</b>`).join('')}${d.cats.map((c,i)=>`<i>${i+1}</i>`).join('')}</div></a>
@@ -4908,7 +4919,7 @@ $('v-hub').innerHTML=`<section class="hx">
 <div class="hsec"><h2>The six steps</h2><span>Your mastery in each</span></div>
 <div class="hpil">${d.cats.map((c,i)=>{const n=c.items.length,k=ms.filter(x=>x.k===c.k).length;return `<a class="hp hpa" href="#${id}-steps" data-s="${c.k}" style="--c:${c.c}"><b>${esc(c.l)}</b><div><h3>${i+1}. ${esc(c.n)}</h3><span>${k} of ${n} mastered</span><div class="pg"><i style="width:${k/n*100}%"></i></div></div></a>`}).join('')}</div>
 <p class="hfoot">Written in plain words from the IMPACT step posters and the IMPACT Match worksheet. Progress saves separately for each study guide.</p>`;
-$('v-hub').querySelectorAll('[data-s]').forEach(x=>x.onclick=()=>{stGo=x.dataset.s});$('v-hub').querySelectorAll('[data-gm]').forEach(x=>x.onclick=()=>{gMod=x.dataset.gm});setWhere()}
+$('v-hub').querySelectorAll('[data-s]').forEach(x=>x.onclick=()=>{stGo=x.dataset.s});muLinks($('v-hub'));setWhere()}
 
 /* ===== The six steps: one study card per step, like the posters ===== */
 const STV=$('v-steps');let stGo=null;
@@ -4971,6 +4982,27 @@ function mPick(k){if(mt.r!=='sit'||mt.you!==null||mt.n>=mt.q.length)return;mt.yo
 function mNext(){if(mt.r!=='sit'||mt.you===null)return;mt.n++;mt.you=null;mSit();scrollTo(0,0)}
 
 /* ===== IMPACT Workbook: the participant workbook, module by module ===== */
+/* ===== Must Know: one page built from the must-know cards in the workbook modules, plus the Brooks Talent Index ===== */
+const MUV=$('v-must');let muGo=null;
+const MUN={F0:['5 characteristics of a high-quality lead','Need, ability and authority, urgency, trust, will listen'],F1:['The threes of IMPACT','Three rules. IMP = understand, ACT = persuade'],I1:['Personal positioning','Perception, Choice, Primacy'],P1:['PAS','Problem, Agitation, Solution'],A1:['POP','Probe, Overcome, Proceed'],A2:['IIV','Identify, Isolate, Validate']};
+const MUST=IM.guide.flatMap((m,mi)=>m.sec.flatMap(([t,x,mk],j)=>{if(!mk)return[];const n=MUN[m.k+j]||[t.replace(/^MUST KNOW: /,''),''];return[{k:m.k,j,m:m.n,step:mi,t:n[0],s:n[1],x}]})).concat({k:'',t:'Brooks Talent Index',s:'The HOW, the WHY and the WILL'});
+const muQ=()=>IM.quiz.map((q,i)=>i).filter(i=>IM.quiz[i][0].startsWith('MUST KNOW: '));
+function muQuiz(){mGo('wq');mt.q=shuf(muQ());mt.must=1;if(location.hash==='#impact-match')renderMatch();else location.hash='#impact-match'}
+const muGrid=()=>`<div class="mkl">${MUST.map((c,i)=>`<a href="#impact-must" data-mu="${i}"><span class="mustk">Must know</span><b>${esc(c.t)}</b><span>${esc(c.s)}</span></a>`).join('')}</div>`;
+const muLinks=el=>el.querySelectorAll('[data-mu]').forEach(a=>a.onclick=()=>{muGo=+a.dataset.mu});
+/* "P = Problem|text", "1. Need|text" and "Rule 1|text" get a red badge; anything else is a note under the list */
+function muRow(b){const i=b.indexOf('|'),h=i<0?'':b.slice(0,i),t=i<0?b:b.slice(i+1),r=h.match(/^(?:Rule (\d)|(\d)\. (.+)|([A-Z]{1,3}) = (.+))$/);
+if(!r)return{n:`<p class="mun">${h?`<b>${esc(h)}:</b> `:''}${esc(t)}</p>`};const k=r[1]||r[2]||r[4],w=r[3]||r[5]||'';
+const iiv=h==='P = Probe'?`<span class="mkip iiv"><span><b>I</b>Identify</span><span><b>I</b>Isolate</span><span><b>V</b>Validate</span></span>`:'';
+return{r:`<li><b class="mub">${k}</b><div>${w?`<strong>${esc(w)}</strong>`:''}<span>${esc(t)}</span>${iiv}</div></li>`}}
+function renderMust(){if(!D.im)return;const B=IM.bti,nq=muQ().length;
+MUV.innerHTML=`<div class="mutop"><button class="btn" id="muq">Take the Must Know quiz <span aria-hidden="true">→</span></button><span class="hint">${nq} questions, only on what is on this page</span></div>
+<nav class="pills mujump" aria-label="Jump to a topic">${MUST.map((c,i)=>`<button class="pill" data-j="${i}">${esc(i?c.t:'5 characteristics')}</button>`).join('')}</nav>
+${MUST.map((c,i)=>{if(!c.k)return `<article class="card mus bti" id="mu-${i}"><span class="muw">Talent Index</span><h2>${esc(c.t)}</h2><p class="musub">${esc(c.s)}</p><div class="btig">${B.tiles.map(([k,n,d,col])=>`<div style="--c:${col}"><b>THE<br>${k}</b><span><strong>${n}</strong>${d}</span></div>`).join('')}</div><a class="lnk mul" href="#impact-bti">Practice HOW, WHY or WILL</a></article>`;
+const R=c.x.map(muRow);return `<article class="card mus" id="mu-${i}"><span class="muw">${c.step>0&&c.step<7?`Step ${c.step} · `:''}${esc(c.m)}</span><h2>${esc(c.t)}</h2><p class="musub">${esc(c.s)}</p><ol class="mur">${R.map(x=>x.r||'').join('')}</ol>${R.map(x=>x.n||'').join('')}<a class="lnk mul" href="#impact-guide" data-mg="${c.k}" data-mj="${c.j}">See it in the Workbook</a></article>`}).join('')}`;
+$('muq').onclick=muQuiz;MUV.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>$('mu-'+b.dataset.j).scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}));
+MUV.querySelectorAll('[data-mg]').forEach(a=>a.onclick=()=>{gMod=a.dataset.mg;gGo=+a.dataset.mj})}
+
 const GV=$('v-guide');let gMod='F',gGo=null;
 function gColor(k){const s=IM.steps.find(x=>x.k===k);return s?s.c:'#9aa7bd'}
 function gLine(b){const i=b.indexOf('|');return i<0?esc(b):`<b>${esc(b.slice(0,i))}</b>${b.length>i+1?' '+esc(b.slice(i+1)):''}`}
@@ -4986,12 +5018,12 @@ if(gGo!==null){const el=$('gs-'+gGo);gGo=null;if(el){el.classList.add('sflash');
 /* ===== Workbook quiz round inside IMPACT Match ===== */
 function mWq(){const N=mt.q.length;
 if(mt.n>=N){const p=Math.round(mt.sc/N*100);if(N===IM.quiz.length)mSave('wq',mt.sc);
-MV.innerHTML=mHead('Workbook quiz')+`<div class="card"><div class="qn">Workbook quiz</div><div class="big">${mt.sc} / ${N}</div><p class="hint" style="font-size:16px;margin:0">${p}% right.${mt.missed.length?' The ones you missed are below.':' A clean sweep.'}</p>
-<div class="row" style="justify-content:flex-start">${mt.missed.length?`<button class="btn" id="wretry">Retry the ${mt.missed.length} missed</button>`:''}<button class="btn ghost" id="wall">Shuffle all ${IM.quiz.length}</button></div>
+MV.innerHTML=mHead(mt.must?'Must Know quiz':'Workbook quiz')+`<div class="card"><div class="qn">${mt.must?'Must Know quiz':'Workbook quiz'}</div><div class="big">${mt.sc} / ${N}</div><p class="hint" style="font-size:16px;margin:0">${p}% right.${mt.missed.length?' The ones you missed are below.':' A clean sweep.'}</p>
+<div class="row" style="justify-content:flex-start">${mt.missed.length?`<button class="btn" id="wretry">Retry the ${mt.missed.length} missed</button>`:''}<button class="btn ghost" id="wall">Shuffle all ${mt.must?muQ().length:IM.quiz.length}</button>${mt.must?'<a class="btn ghost" href="#impact-must">Back to Must Know</a>':''}</div>
 ${mt.missed.length?`<ul class="miss">${mt.missed.map(i=>`<li>${esc(IM.quiz[i][0])}<small>Answer: ${esc(IM.quiz[i][1])}</small></li>`).join('')}</ul>`:''}</div>`;mBack();
-const r=$('wretry');if(r)r.onclick=()=>{mt={r:'wq',q:shuf(mt.missed.slice()),n:0,sc:0,you:null,opts:null,missed:[]};mWq();scrollTo(0,0)};$('wall').onclick=()=>mGo('wq');return}
+const r=$('wretry');if(r)r.onclick=()=>{mt={r:'wq',must:mt.must,q:shuf(mt.missed.slice()),n:0,sc:0,you:null,opts:null,missed:[]};mWq();scrollTo(0,0)};$('wall').onclick=()=>mt.must?muQuiz():mGo('wq');return}
 const [q,ans,wr,ex]=IM.quiz[mt.q[mt.n]];if(!mt.opts)mt.opts=shuf([ans,...wr]);const a=mt.you!==null,ok=a&&mt.opts[mt.you]===ans;
-MV.innerHTML=mHead('Workbook quiz')+`<div class="bar"><i style="width:${(mt.n+(a?1:0))/N*100}%"></i></div><div class="card"><div class="qn">Question ${mt.n+1} of ${N} · Score ${mt.sc}</div>${q.startsWith('MUST KNOW: ')?'<span class="mustk">Must know</span>':''}<p class="q">${esc(q.replace(/^MUST KNOW: /,''))}</p>
+MV.innerHTML=mHead(mt.must?'Must Know quiz':'Workbook quiz')+`<div class="bar"><i style="width:${(mt.n+(a?1:0))/N*100}%"></i></div><div class="card"><div class="qn">Question ${mt.n+1} of ${N} · Score ${mt.sc}</div>${q.startsWith('MUST KNOW: ')?'<span class="mustk">Must know</span>':''}<p class="q">${esc(q.replace(/^MUST KNOW: /,''))}</p>
 <div class="opts wqopts">${mt.opts.map((o,j)=>`<button class="opt${a?(o===ans?' correct':j===mt.you?' wrong':' dim'):''}" data-j="${j}"${a?' disabled':''}><span class="ltr">${'ABCD'[j]}</span>${esc(o)}</button>`).join('')}</div>
 ${a?`<div class="fb ${ok?'ok':'bad'}" role="status">${ok?'Correct.':'Not quite. The answer is: '+esc(ans)}</div><p class="fxe">${esc(ex)}</p>`:''}
 <div class="row"><span class="hint mouse">Press 1–4 to answer, Enter for next</span><span></span><button class="btn" id="wnext"${a?'':' disabled'}>${mt.n+1<N?'Next question':'See results'}</button></div></div>`;
@@ -5015,11 +5047,11 @@ if(st)st.cats.forEach(c=>c.items.forEach(([n,d])=>add({g:'stamps',ty:'Benefit',w
 WB.flat.forEach(x=>{const it=x.it;add({g:'workbook',ty:'Topic',w:`Workbook · Unit ${x.u.L} · ${x.o.name}${it.pg?' · p. '+it.pg:''}`,t:it.n,x:[it.s,it.w?'Applies to '+it.w:'',...(it.k||[]),txt(it.d)].filter(Boolean).join(' · '),a:(it.a||[]).join(' '),c:wb?wb.cats[x.ui].c:'#9aa7bd',go:()=>openTopic(it.n)})});
 Object.entries(WB.gloss).forEach(([k,v])=>add({g:'workbook',ty:'Acronym',w:'Workbook · Acronyms',t:k,x:v,c:'#9aa7bd',go:()=>{nt.u='g';nt.q='';location.hash='#workbook-notes'}}));
 WB.facts.forEach(f=>add({g:'workbook',ty:'Fact quiz',w:`Workbook · ${f.it}${f.pg?' · p. '+f.pg:''}`,t:f.q,x:'Answer: '+f.o[0]+'. '+f.e,c:f.ui>=0&&wb?wb.cats[f.ui].c:'#9aa7bd',low2:1,go:()=>openTopic(f.it)}));
-IM.hql.forEach((h,i)=>add({g:'impact',ty:'Must know',w:'IMPACT · 5 characteristics of a high-quality lead',t:`${i+1}. ${h[0]}`,x:h[1]+' '+h[2],c:'#e0393e',mk:1,go:()=>{gMod='F';gGo=0;location.hash='#impact-guide'}}));
-IM.bti.tiles.forEach(b=>add({g:'impact',ty:'Must know',w:'IMPACT · Brooks Talent Index',t:`${b[0]}: ${b[1]}`,x:b[2],c:b[3],mk:1,go:()=>{location.hash='#impact-bti'}}));
+IM.hql.forEach((h,i)=>add({g:'impact',ty:'Must know',w:'IMPACT · 5 characteristics of a high-quality lead',t:`${i+1}. ${h[0]}`,x:h[1]+' '+h[2],c:'#e0393e',mk:1,go:()=>{muGo=0;location.hash='#impact-must'}}));
+IM.bti.tiles.forEach(b=>add({g:'impact',ty:'Must know',w:'IMPACT · Brooks Talent Index',t:`${b[0]}: ${b[1]}`,x:b[2],c:b[3],mk:1,go:()=>{muGo=MUST.length-1;location.hash='#impact-must'}}));
 IM.steps.forEach((s,i)=>{add({g:'impact',ty:'Step '+(i+1),w:'IMPACT · Six steps',t:s.n,x:s.def,c:s.c,go:()=>{stGo=s.k;location.hash='#impact-steps'}});
 s.pts.forEach(p=>add({g:'impact',ty:p[2]===2?'Workbook tool':p[2]===1?'Purpose':'Key principle',w:'IMPACT · '+s.n,t:p[0],x:p[1],c:s.c,go:()=>{stGo=s.k;location.hash='#impact-steps'}}))});
-IM.guide.forEach(m=>m.sec.forEach(([t,x,mk],j)=>add({g:'impact',ty:'Workbook',w:'IMPACT Workbook · '+m.n,t:t.replace(/^MUST KNOW: /,''),x:Array.isArray(x)?x.map(gt).join(' · '):x,c:mk?'#e0393e':gColor(m.k),mk:mk?1:0,go:()=>{gMod=m.k;gGo=j;location.hash='#impact-guide'}})));
+IM.guide.forEach(m=>m.sec.forEach(([t,x,mk],j)=>add({g:'impact',ty:'Workbook',w:'IMPACT Workbook · '+m.n,t:t.replace(/^MUST KNOW: /,''),x:Array.isArray(x)?x.map(gt).join(' · '):x,c:mk?'#e0393e':gColor(m.k),mk:mk?1:0,go:()=>{if(mk){muGo=MUST.findIndex(c=>c.k===m.k&&c.j===j);location.hash='#impact-must';return}gMod=m.k;gGo=j;location.hash='#impact-guide'}})));
 IM.quiz.forEach(([q,a,w,e])=>add({g:'impact',ty:'Quiz',w:'IMPACT · Workbook quiz',t:q.replace(/^MUST KNOW: /,''),x:'Answer: '+a+'. '+e,c:q.startsWith('MUST KNOW: ')?'#e0393e':'#9aa7bd',mk:q.startsWith('MUST KNOW: ')?1:0,low2:1,go:()=>{location.hash='#impact-match'}}));
 IM.sits.forEach(([k,x])=>{const s=IM.steps.find(y=>y.k===k);add({g:'impact',ty:'Situation',w:'IMPACT · Which step?',t:'Situation: '+s.n,x,c:s.c,low2:1,go:()=>{location.hash='#impact-match'}})});
 return L}
@@ -5032,7 +5064,7 @@ if(cut&&n.length>cut){const f=R.length?R[0][0]:0;from=Math.max(0,f-70);if(from>0
 let o='',p=from;R.forEach(([a,b])=>{a=Math.max(a,p);b=Math.min(b,to);if(b<=a)return;o+=esc(s.slice(p,a))+'<mark>'+esc(s.slice(a,b))+'</mark>';p=b});if(p<to)o+=esc(s.slice(p,to));return pre+o+post}
 const SG={all:'All',stamps:'STAMPS',workbook:'Recruiter Workbook',impact:'IMPACT',mk:'Must know'};
 /* Page header: the same title row on every study screen, with the guide it belongs to and what the screen is for */
-const PTX={sort:'Drag each item into its group, or tap an item then a group.',quiz:'Pick the right answer. Feedback is instant.',cards:'Flip each card. Mark what you know and what to review.',blank:'Write everything you remember, then check it.',scenarios:'Read what a recruit says and name the benefit they need.',jeopardy:'Solo or team game with real-world scenarios.',game:'Stamp each falling card with the right group.',progress:'What you have mastered and what still needs work.',notes:'Every unit and topic, with the workbook’s page numbers.',facts:'Questions straight from the workbook, with the page for each answer.',steps:'Each step’s purpose, key principles and workbook tools.',guide:'The IMPACT participant workbook in plain words, module by module.',bti:'The HOW, the WHY and the WILL of the Brooks Talent Index.',match:'Four rounds that test the six steps.','workbook-quiz':'Name the unit that covers each topic.'};
+const PTX={must:'Everything to know by heart, on one page.',sort:'Drag each item into its group, or tap an item then a group.',quiz:'Pick the right answer. Feedback is instant.',cards:'Flip each card. Mark what you know and what to review.',blank:'Write everything you remember, then check it.',scenarios:'Read what a recruit says and name the benefit they need.',jeopardy:'Solo or team game with real-world scenarios.',game:'Stamp each falling card with the right group.',progress:'What you have mastered and what still needs work.',notes:'Every unit and topic, with the workbook’s page numbers.',facts:'Questions straight from the workbook, with the page for each answer.',steps:'Each step’s purpose, key principles and workbook tools.',guide:'The IMPACT participant workbook in plain words, module by module.',bti:'The HOW, the WHY and the WILL of the Brooks Talent Index.',match:'Four rounds that test the six steps.','workbook-quiz':'Name the unit that covers each topic.'};
 function ptSet(m){const pt=$('ptitle');if(m==='home'||!D){pt.hidden=true;return}const lab=(modes(D).find(x=>x[0]===m)||[0,''])[1];pt.hidden=false;pt.className='ptitle pt-'+m;
 pt.innerHTML=`<h1>${esc(lab)}</h1><p><a href="#${D.id}">${esc(D.title)}</a><span>${esc(PTX[D.id+'-'+m]||PTX[m]||'')}</span></p>`}
 function showSearch(){gamePause();view='search';document.body.classList.remove('band');{const pt=$('ptitle');pt.hidden=false;pt.className='ptitle pt-search';pt.innerHTML='<h1>Search</h1><p><span>Every STAMPS benefit, workbook topic, acronym and IMPACT card in one place.</span></p>'}document.querySelectorAll('main > section').forEach(s=>s.hidden=s.id!=='v-search');deckSw('');$('tabs').hidden=true;$('crumb').textContent='/ Search';$('main').className='';$('hsrch').setAttribute('aria-current','page');document.title='Search · Study Hub';renderSearch();const q=$('sq');if(q)q.focus({preventScroll:true})}
